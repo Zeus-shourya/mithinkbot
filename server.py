@@ -1,11 +1,11 @@
 """
-YoPdfs local server — static site + accounts/data API that writes an Excel workbook.
+MiThinkBot local server — static site + accounts/data API that writes an Excel workbook.
 
     py server.py               # http://localhost:4431
     py server.py --port 8080
 
 Every signup, login, tool use, contact message, newsletter and waitlist entry is
-stored in data/store.json and mirrored to data/YoPdfs-Data.xlsx (one sheet each).
+stored in data/store.json and mirrored to data/MiThinkBot-Data.xlsx (one sheet each).
 Passwords are hashed in the browser (SHA-256) and hashed again here with a
 per-user salt; they are never written to the Excel file.
 
@@ -29,10 +29,72 @@ from xml.sax.saxutils import escape
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(ROOT, "data")
 STORE = os.path.join(DATA, "store.json")
-XLSX = os.path.join(DATA, "YoPdfs-Data.xlsx")
+XLSX = os.path.join(DATA, "MiThinkBot-Data.xlsx")
 ADMIN = os.path.join(DATA, "admin.json")
 LOCK = threading.Lock()
 SESSION_DAYS = 30
+FAILS = {}  # email -> recent failed-login timestamps (in memory)
+MAILCFG = os.path.join(DATA, "mail.json")
+
+
+# ---------------------------------------------------------------- email (password reset)
+def mail_config():
+    """SMTP settings from data/mail.json, or YOPDFS_SMTP_* environment variables. None if not set up."""
+    cfg = {}
+    if os.path.exists(MAILCFG):
+        with open(MAILCFG, encoding="utf-8") as f:
+            cfg = json.load(f)
+    cfg = {
+        "host": os.environ.get("YOPDFS_SMTP_HOST", cfg.get("host", "smtp.gmail.com")),
+        "port": int(os.environ.get("YOPDFS_SMTP_PORT", cfg.get("port", 587))),
+        "user": os.environ.get("YOPDFS_SMTP_USER", cfg.get("user", "")),
+        "password": os.environ.get("YOPDFS_SMTP_PASSWORD", cfg.get("app_password", "")),
+        "from_name": cfg.get("from_name", "MiThinkBot"),
+        "site": cfg.get("site", "https://zeus-shourya.github.io/yopdfs/"),
+    }
+    return cfg if cfg["user"] and cfg["password"] else None
+
+
+def reset_email_html(name, code, site):
+    first = escape((name or "there").split(" ")[0])
+    return f"""<!doctype html><html><body style="margin:0;background:#f5f0ff;font-family:Segoe UI,Arial,sans-serif;color:#1f1a3d">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:32px 12px">
+<table role="presentation" width="100%" style="max-width:480px;background:#ffffff;border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(84,19,136,.15)">
+<tr><td style="background:linear-gradient(115deg,#541388,#8A3FFC 45%,#FF2E97);padding:22px 28px;color:#fff;font-size:22px;font-weight:800">MiThinkBot</td></tr>
+<tr><td style="padding:28px">
+<p style="margin:0 0 12px;font-size:16px">Hi {first},</p>
+<p style="margin:0 0 18px;font-size:15px;color:#4f4a72">Use this code to reset your MiThinkBot password. It expires in 15 minutes.</p>
+<div style="font-size:34px;letter-spacing:10px;font-weight:800;text-align:center;padding:16px;border-radius:14px;background:#f5f0ff;color:#541388">{code}</div>
+<p style="margin:18px 0 0;font-size:13px;color:#827da3">Didn't ask for this? You can ignore this email — your password stays the same. Never share this code with anyone.</p>
+</td></tr>
+<tr><td style="padding:16px 28px;border-top:1px solid #eee;font-size:12px;color:#827da3"><a href="{escape(site)}" style="color:#8A3FFC;text-decoration:none">MiThinkBot</a> · free, private PDF &amp; image tools</td></tr>
+</table></td></tr></table></body></html>"""
+
+
+def send_reset_email(to, name, code):
+    cfg = mail_config()
+    if not cfg:
+        print(f"  >> Password reset code for {to}: {code}   (email not set up — see backend/SETUP.md, 'Reset emails')")
+        return False
+    import smtplib
+    from email.message import EmailMessage
+    from email.utils import formataddr
+    msg = EmailMessage()
+    msg["Subject"] = f"{code} is your MiThinkBot reset code"
+    msg["From"] = formataddr((cfg["from_name"], cfg["user"]))
+    msg["To"] = to
+    msg.set_content(f"Hi,\n\nYour MiThinkBot password reset code is {code}. It expires in 15 minutes.\n\nIf you didn't ask for this, ignore this email.\n\n— MiThinkBot\n{cfg['site']}")
+    msg.add_alternative(reset_email_html(name, code, cfg["site"]), subtype="html")
+    try:
+        with smtplib.SMTP(cfg["host"], cfg["port"], timeout=20) as s:
+            s.starttls()
+            s.login(cfg["user"], cfg["password"])
+            s.send_message(msg)
+        print(f"  >> Reset email sent to {to}")
+        return True
+    except Exception as e:  # noqa
+        print(f"  !! Could not send reset email to {to}: {e}. Code: {code}")
+        return False
 
 SHEETS = {
     "Users": ["User ID", "Name", "Email", "Role", "Organisation", "Phone", "Plan", "Signed up", "Last login", "Logins", "Marketing consent"],
@@ -69,7 +131,7 @@ def save(db):
     try:
         write_xlsx(sheet_rows(db), XLSX)
     except PermissionError:
-        print("  ! YoPdfs-Data.xlsx is open in Excel — data saved to store.json; the workbook updates on the next write after you close it.")
+        print("  ! MiThinkBot-Data.xlsx is open in Excel — data saved to store.json; the workbook updates on the next write after you close it.")
 
 
 def sheet_rows(db):
@@ -228,10 +290,16 @@ def handle(p):
         if action == "login":
             email = clean(p.get("email"), 120).lower()
             u = db["users"].get(email)
+            now_ts = dt.datetime.now().timestamp()
+            recent = [x for x in FAILS.get(email, []) if now_ts - x < 900]
+            if len(recent) >= 8:
+                raise ApiError("Too many wrong attempts. Please wait 15 minutes or reset your password.")
             if not u or not hmac.compare_digest(u["hash"], salted(u["salt"], clean(p.get("passHash"), 80))):
+                FAILS[email] = recent + [now_ts]
                 db["rows"]["Logins"].append([t, email, "failed login", dev, vid])
                 save(db)
                 raise ApiError("Wrong email or password.")
+            FAILS.pop(email, None)
             u["lastLogin"] = t
             u["logins"] = u.get("logins", 0) + 1
             db["rows"]["Logins"].append([t, email, "login", dev, vid])
@@ -302,17 +370,30 @@ def handle(p):
         if action == "reset_request":
             email = clean(p.get("email"), 120).lower()
             if email in db["users"]:
+                prev = db["resets"].get(email)
+                if prev and prev.get("sent", "") > (dt.datetime.now() - dt.timedelta(seconds=60)).isoformat():
+                    raise ApiError("A code was just sent — please wait a minute before asking again.")
                 code = f"{secrets.randbelow(10 ** 6):06d}"
-                db["resets"][email] = {"code": code, "expires": (dt.datetime.now() + dt.timedelta(minutes=15)).isoformat()}
+                db["resets"][email] = {"code": code, "tries": 0, "sent": dt.datetime.now().isoformat(),
+                                       "expires": (dt.datetime.now() + dt.timedelta(minutes=15)).isoformat()}
                 save(db)
-                print(f"  >> Password reset code for {email}: {code}  (connect an email service to send this automatically)")
-            return {"ok": True, "message": "If that email has an account, a reset code has been issued."}
+                name = db["users"][email]["name"]
+                threading.Thread(target=send_reset_email, args=(email, name, code), daemon=True).start()
+            return {"ok": True, "message": "If that email has an account, a reset code has been sent."}
 
         if action == "reset_confirm":
             email = clean(p.get("email"), 120).lower()
             r = db["resets"].get(email)
-            if not r or r["expires"] < dt.datetime.now().isoformat() or not hmac.compare_digest(r["code"], clean(p.get("code"), 10)):
+            if not r or r["expires"] < dt.datetime.now().isoformat():
                 raise ApiError("That code is invalid or has expired.")
+            if not hmac.compare_digest(r["code"], clean(p.get("code"), 10)):
+                r["tries"] = r.get("tries", 0) + 1
+                if r["tries"] >= 5:  # stop guessing: 5 wrong tries burns the code
+                    db["resets"].pop(email, None)
+                save(db)
+                raise ApiError("That code is invalid or has expired." + (" Request a new code." if r["tries"] >= 5 else ""))
+            if len(clean(p.get("passHash"), 80)) != 64:
+                raise ApiError("Invalid password.")
             u = db["users"][email]
             u["salt"] = secrets.token_hex(8)
             u["hash"] = salted(u["salt"], clean(p.get("passHash"), 80))
@@ -364,7 +445,7 @@ class Handler(SimpleHTTPRequestHandler):
                 body = f.read()
             self.send_response(200)
             self.send_header("Content-Type", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
-            self.send_header("Content-Disposition", 'attachment; filename="YoPdfs-Data.xlsx"')
+            self.send_header("Content-Disposition", 'attachment; filename="MiThinkBot-Data.xlsx"')
             self.send_header("Content-Length", str(len(body)))
             self.end_headers()
             self.wfile.write(body)
@@ -406,12 +487,18 @@ class Handler(SimpleHTTPRequestHandler):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--port", type=int, default=4431)
+    ap.add_argument("--test-email", metavar="ADDRESS", help="send a sample reset email to ADDRESS and exit")
     a = ap.parse_args()
+    if a.test_email:
+        ok = send_reset_email(a.test_email, "MiThinkBot tester", "123456")
+        sys.exit(0 if ok else 1)
     key = admin_key()
     with LOCK:
         db = load()
         save(db)
-    print(f"YoPdfs running at http://localhost:{a.port}/")
+    print(f"MiThinkBot running at http://localhost:{a.port}/")
     print(f"  Excel data file : {XLSX}")
     print(f"  Admin page      : http://localhost:{a.port}/admin/   (admin key: {key})")
+    mc = mail_config()
+    print(f"  Reset emails    : {'sent from ' + mc['user'] if mc else 'NOT set up (codes print here) — see backend/SETUP.md'}")
     ThreadingHTTPServer(("127.0.0.1", a.port), Handler).serve_forever()

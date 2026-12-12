@@ -1,6 +1,6 @@
 <!--meta {"path":"","page":"home","priority":"1.0",
-"title":"YoPdfs — Free PDF & Image Tools Online | Merge, Compress, Convert",
-"desc":"25 free PDF and image tools that run in your browser: merge, split, compress, edit, convert PDF to Word, Excel, JPG and more. No uploads, no watermark, no sign-up."} -->
+"title":"MiThinkBot — Your Smart Bot for PDF & Image Tools | Free & Private",
+"desc":"MiThinkBot is your smart document bot: 40+ free PDF and image tools that run in your browser. Merge, compress to any KB, convert PDF to Word, make exam photos, invoices and resumes. No uploads, no sign-up."} -->
 <main id="main">
   <section class="hero">
     <div class="hero-bg" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><span class="grid"></span></div>
@@ -11,14 +11,17 @@
       <div class="fcard cat-convert" style="right:6%;bottom:10px;--r:-6deg;animation-delay:-1s"><span class="mini-ico">{{i_word}}</span><b>PDF → Word</b><i></i><i></i></div>
     </div>
     <div class="container hero-inner">
-      <span class="eyebrow"><span class="pill">100% private</span> Your files never leave your device</span>
-      <h1>Every PDF &amp; image tool,<br><span class="grad-text">fast, free &amp; private.</span></h1>
-      <p class="lead">Merge, compress, convert, edit and sign PDFs. Resize, crop and remove backgrounds from images. {{tool_count}} pro-grade tools that work right in your browser — no uploads, no watermark, no sign-up.</p>
-      <div class="searchbox" data-hero-search>
-        {{i_search}}
-        <label class="sr-only" for="hero-q">Search tools</label>
-        <input class="input" id="hero-q" type="search" placeholder="What do you want to do? Try “compress”, “word”, “sign”…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hero-results">
-        <span class="kbd-hint"><kbd>/</kbd> to search</span>
+      <div class="bot-hero">
+        {{mascot}}
+        <div class="bot-say" aria-live="polite"><span class="bot-say-hi">Hi, I'm MiThinkBot!</span> <span data-bot-typed>I can compress your PDF to 200 KB</span><span class="caret"></span></div>
+      </div>
+      <h1>Tell the bot what you need. <br><span class="grad-text">It thinks, you're done.</span></h1>
+      <p class="lead">{{tool_count}} smart PDF &amp; image tools in one friendly bot — merge, compress to any size, convert, sign, scan, make exam photos, invoices and résumés. Everything runs on your device: no uploads, no watermark, no sign-up.</p>
+      <div class="searchbox ask-bot" data-hero-search>
+        <span class="ask-ico" aria-hidden="true">{{logo}}</span>
+        <label class="sr-only" for="hero-q">Ask MiThinkBot</label>
+        <input class="input" id="hero-q" type="search" placeholder="Ask me: “compress my PDF to 500 KB”, “SSC photo”, “PDF to Word”…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hero-results">
+        <span class="kbd-hint"><kbd>/</kbd> to ask</span>
         <div class="search-results" id="hero-results" role="listbox" hidden></div>
       </div>
       <div class="quick-chips">
@@ -29,6 +32,11 @@
         <a class="chip" href="edit-pdf/">{{i_signature}} Sign PDF</a>
         <a class="chip" href="background-remover/">{{i_wand}} Remove background</a>
       </div>
+      <div class="anydrop" id="anydrop" tabindex="0" role="button" aria-label="Drop any file to see matching tools">
+        <span class="dz-icon">{{i_upload}}</span>
+        <div><b>Or just drop a file — I'll figure it out.</b><span>PDF, photo, Word, Excel or HEIC — we'll suggest the right tools. Nothing is uploaded.</span></div>
+      </div>
+      <div class="anydrop-out" id="anydrop-out" hidden aria-live="polite"></div>
       <div class="hero-stats">
         <div><b>{{tool_count}}</b><span>tools in one place</span></div>
         <div><b>0</b><span>files uploaded to us</span></div>
@@ -41,10 +49,11 @@
   <section class="section" id="tools" style="padding-top:20px">
     <div class="container">
       <div class="section-head reveal">
-        <span class="kicker">The toolkit</span>
-        <h2>All the tools you need, beautifully simple</h2>
+        <span class="kicker">The bot's toolkit</span>
+        <h2>Everything MiThinkBot can do for you</h2>
         <p>Pick a tool, drop your file, download the result. That's it.</p>
       </div>
+      <div id="mine"></div>
       <div class="cat-tabs" role="tablist" aria-label="Tool categories">
         <button class="cat-tab" role="tab" aria-selected="true" data-cat="all">All <span class="count">{{tool_count}}</span></button>
         <button class="cat-tab" role="tab" aria-selected="false" data-cat="pdf">PDF <span class="count">{{count_pdf}}</span></button>
@@ -52,6 +61,7 @@
         <button class="cat-tab" role="tab" aria-selected="false" data-cat="convert">Convert <span class="count">{{count_convert}}</span></button>
         <button class="cat-tab" role="tab" aria-selected="false" data-cat="edit">Edit <span class="count">{{count_edit}}</span></button>
         <button class="cat-tab" role="tab" aria-selected="false" data-cat="compress">Compress <span class="count">{{count_compress}}</span></button>
+        <button class="cat-tab" role="tab" aria-selected="false" data-cat="business">Business <span class="count">{{count_business}}</span></button>
       </div>
       <div class="tool-grid" id="tool-grid">{{tool_cards}}</div>
     </div>
@@ -65,7 +75,7 @@
         <div>
           <span class="kicker" style="color:#FF7AB8">Privacy by design</span>
           <h2>Your documents stay yours. Always.</h2>
-          <p>Most online PDF sites upload your files to their servers. YoPdfs doesn't. Every tool runs inside your browser with open-source engines — so contracts, IDs, bank statements and résumés never touch the internet.</p>
+          <p>Most online PDF sites upload your files to their servers. MiThinkBot doesn't. Every tool runs inside your browser with open-source engines — so contracts, IDs, bank statements and résumés never touch the internet.</p>
           <ul>
             <li>{{i_shield}} <span><b>No uploads.</b> Processing happens on your phone or computer.</span></li>
             <li>{{i_zap}} <span><b>No waiting in queues.</b> Speed depends on your device, not our servers.</span></li>
@@ -96,13 +106,13 @@
 
   <section class="section tint">
     <div class="container">
-      <div class="section-head reveal"><span class="kicker">Why YoPdfs</span><h2>Built to beat the big names</h2><p>Everything you expect from premium PDF software — without the paywall, the uploads or the clutter.</p></div>
+      <div class="section-head reveal"><span class="kicker">Why MiThinkBot</span><h2>A bot that thinks for you</h2><p>Everything premium PDF software does — plus smart extras built for India's students, job seekers and small businesses.</p></div>
       <div class="features">
         <div class="feature reveal" style="--c:var(--pink-neon)"><span class="f-ico">{{i_zap}}</span><h3>Lightning fast</h3><p>No upload, no download wait. Files are processed the moment you drop them.</p></div>
         <div class="feature reveal" style="--c:var(--violet-neon)"><span class="f-ico">{{i_layers}}</span><h3>Batch everything</h3><p>Drop dozens of files at once — convert, compress or resize them together and grab a ZIP.</p></div>
-        <div class="feature reveal" style="--c:var(--peri-neon)"><span class="f-ico">{{i_sparkles}}</span><h3>AI built in</h3><p>Background removal and OCR run with AI models directly on your device.</p></div>
+        <div class="feature reveal" style="--c:var(--peri-neon)"><span class="f-ico">{{i_sparkles}}</span><h3>Just ask the bot</h3><p>Type “compress PDF to 500 KB” or “SSC signature” — MiThinkBot opens the right tool with everything set up.</p></div>
         <div class="feature reveal" style="--c:var(--teal)"><span class="f-ico">{{i_gift}}</span><h3>Free, no watermark</h3><p>No sign-up walls, no stamped pages, no “3 files per day” limits.</p></div>
-        <div class="feature reveal" style="--c:var(--amber)"><span class="f-ico">{{i_globe}}</span><h3>Works everywhere</h3><p>Phone, tablet, laptop — Windows, Mac, Android or iPhone. Nothing to install.</p></div>
+        <div class="feature reveal" style="--c:var(--amber)"><span class="f-ico">{{i_grad}}</span><h3>Form-ready in KB</h3><p>Exact KB and pixel sizes for SSC, UPSC, IBPS, NEET, JEE and Railway forms — photos, signatures and PDFs.</p></div>
         <div class="feature reveal" style="--c:var(--pink)"><span class="f-ico">{{i_lock}}</span><h3>Bank-grade security</h3><p>Protect PDFs with AES-256 encryption — the same standard used by Adobe Acrobat.</p></div>
       </div>
     </div>
@@ -113,11 +123,11 @@
       <div class="section-head reveal"><span class="kicker">Made for you</span><h2>For classrooms, careers &amp; companies</h2></div>
       <div class="audience">
         <div class="aud reveal" style="--c:var(--violet-neon)"><span class="f-ico">{{i_grad}}</span><h3>Students</h3><p>Submit assignments in the right format, merge notes, scan handwritten pages and pull text from slides.</p>
-          <ul><li><a href="jpg-to-pdf/">{{i_arrow}} Photos of notes → PDF</a></li><li><a href="merge-pdf/">{{i_arrow}} Merge assignment files</a></li><li><a href="ocr-image-to-text/">{{i_arrow}} Copy text from images</a></li></ul></div>
+          <ul><li><a href="jpg-to-pdf/">{{i_arrow}} Photos of notes → PDF</a></li><li><a href="merge-pdf/">{{i_arrow}} Merge assignment files</a></li><li><a href="ocr-image-to-text/">{{i_arrow}} Copy text from images</a></li><li><a href="document-scanner/">{{i_arrow}} Scan notes with your phone</a></li></ul></div>
         <div class="aud reveal" style="--c:var(--pink-neon)"><span class="f-ico">{{i_briefcase}}</span><h3>Job seekers &amp; professionals</h3><p>Polish your résumé, compress documents for job portals, make passport photos and sign offer letters.</p>
-          <ul><li><a href="compress-pdf/">{{i_arrow}} Shrink PDFs for upload limits</a></li><li><a href="passport-photo-maker/">{{i_arrow}} Passport &amp; ID photos</a></li><li><a href="edit-pdf/">{{i_arrow}} Sign documents</a></li></ul></div>
+          <ul><li><a href="compress-pdf/">{{i_arrow}} Shrink PDFs for upload limits</a></li><li><a href="exam-photo-resizer/">{{i_arrow}} SSC / UPSC / IBPS photo &amp; signature</a></li><li><a href="resume-builder/">{{i_arrow}} Build a résumé PDF</a></li><li><a href="edit-pdf/">{{i_arrow}} Sign documents</a></li></ul></div>
         <div class="aud reveal" style="--c:var(--peri-neon)"><span class="f-ico">{{i_building}}</span><h3>Businesses</h3><p>Convert invoices to Excel, watermark proposals, protect contracts and keep sensitive files off third-party servers.</p>
-          <ul><li><a href="pdf-to-excel/">{{i_arrow}} Statements → Excel</a></li><li><a href="protect-pdf/">{{i_arrow}} Password-protect contracts</a></li><li><a href="add-watermark/">{{i_arrow}} Brand with a watermark</a></li></ul></div>
+          <ul><li><a href="pdf-to-excel/">{{i_arrow}} Statements → Excel</a></li><li><a href="protect-pdf/">{{i_arrow}} Password-protect contracts</a></li><li><a href="invoice-generator/">{{i_arrow}} GST invoices with UPI QR</a></li></ul></div>
       </div>
     </div>
   </section>
@@ -137,9 +147,9 @@
     <div class="narrow">
       <div class="section-head reveal"><span class="kicker">FAQ</span><h2>Good questions</h2></div>
       <div class="faq-list reveal">
-        <details><summary>Is YoPdfs really free?</summary><p>Yes. Every tool is free to use with no watermark and no sign-up. Optional accounts let you keep a history of the tools you use, and future Pro plans will add extras for heavy users — the core tools stay free.</p></details>
-        <details><summary>Are my files uploaded to your servers?</summary><p>No. YoPdfs processes files inside your browser using open-source engines (pdf-lib, PDF.js, qpdf, Tesseract and an on-device AI model). Your files never reach our servers.</p></details>
-        <details><summary>Does it work on my phone?</summary><p>Yes — YoPdfs is fully responsive and works in modern mobile browsers on Android and iPhone. Very large files are faster on a computer.</p></details>
+        <details><summary>Is MiThinkBot really free?</summary><p>Yes. Every tool is free to use with no watermark and no sign-up. Optional accounts let you keep a history of the tools you use, and future Pro plans will add extras for heavy users — the core tools stay free.</p></details>
+        <details><summary>Are my files uploaded to your servers?</summary><p>No. MiThinkBot processes files inside your browser using open-source engines (pdf-lib, PDF.js, qpdf, Tesseract and an on-device AI model). Your files never reach our servers.</p></details>
+        <details><summary>Does it work on my phone?</summary><p>Yes — MiThinkBot is fully responsive and works in modern mobile browsers on Android and iPhone. Very large files are faster on a computer.</p></details>
         <details><summary>Why should I create an account?</summary><p>An account is optional. It saves your tool history and preferences across visits, and it will unlock Pro features when they launch.</p></details>
         <details><summary>Is there a file size limit?</summary><p>There's no server limit because nothing is uploaded. Practical limits depend on your device's memory — files of a few hundred MB work well on most computers.</p></details>
       </div>

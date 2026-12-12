@@ -1,5 +1,5 @@
 /* ==========================================================================
-   YoPdfs core — helpers, theme, navigation, search, toasts, analytics, ads
+   MiThinkBot core — helpers, theme, navigation, search, toasts, analytics, ads
    ========================================================================== */
 (function () {
   "use strict";
@@ -139,6 +139,8 @@
   YP.searchTools = function (q) {
     q = (q || "").toLowerCase().trim();
     if (!q) return TOOLS.slice(0, 8);
+    // original words, then synonyms; the first synonym listed is the preferred tool (small bonus)
+    const prefer = q.split(/\s+/).map((w) => (SYN[w] || "").split(" ")[0]).filter(Boolean);
     const words = q.split(/\s+/).flatMap((w) => [w].concat((SYN[w] || "").split(" ").filter(Boolean)));
     return TOOLS.map((t) => {
       const name = t.name.toLowerCase(), hay = (t.name + " " + t.short + " " + t.cats.join(" ") + " " + (t.kw || "")).toLowerCase();
@@ -150,30 +152,99 @@
         const re = new RegExp("\\b" + w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
         if (re.test(name)) s += 10; else if (re.test(hay)) s += 3;
       });
+      prefer.forEach((p) => { if (t.slug.startsWith(p) || name.startsWith(p)) s += 4; });
       return { t, s };
     }).filter((x) => x.s > 0).sort((a, b) => b.s - a.s).map((x) => x.t);
   };
+  /* ---------- Ask MiThinkBot: plain-language requests → tool + pre-filled settings ---------- */
+  const EXAMS = { ssc: "ssc", upsc: "upsc", ibps: "ibps", sbi: "sbi", neet: "neet", jee: "jee", rrb: "rrb", railway: "rrb", cuet: "cuet" };
+  const COUNTRY = { india: "in-pass", indian: "in-pass", us: "us", usa: "us", america: "us", uk: "uk", britain: "uk", canada: "ca", australia: "au", schengen: "eu", europe: "eu", china: "cn", oci: "in-visa", visa: "in-visa" };
+  const FMT = { pdf: "pdf", word: "word", docx: "word", doc: "word", excel: "excel", xlsx: "excel", xls: "excel", jpg: "jpg", jpeg: "jpg", png: "png", webp: "webp", heic: "heic", text: "text", txt: "text", image: "jpg", images: "jpg", photo: "jpg", photos: "jpg" };
+  const PAIR = { "jpg>pdf": "jpg-to-pdf", "png>pdf": "png-to-pdf", "pdf>jpg": "pdf-to-jpg", "pdf>png": "pdf-to-png", "word>pdf": "word-to-pdf", "pdf>word": "pdf-to-word", "excel>pdf": "excel-to-pdf", "pdf>excel": "pdf-to-excel", "jpg>png": "jpg-to-png", "png>jpg": "png-to-jpg", "heic>jpg": "heic-to-jpg", "pdf>text": "pdf-to-text", "text>pdf": "text-to-pdf", "jpg>webp": "image-converter", "png>webp": "image-converter", "webp>jpg": "image-converter", "webp>png": "image-converter" };
+  YP.intent = function (q) {
+    q = (q || "").toLowerCase().trim();
+    if (q.length < 3) return null;
+    const has = (re) => re.test(q);
+    const find = (slug) => TOOLS.find((t) => t.slug === slug);
+    const out = (slug, params, label) => (find(slug) ? { slug, params: params || {}, label, tool: find(slug) } : null);
+    const word = (k) => new RegExp("\\b" + k + "\\b").test(q);
+    const exam = Object.keys(EXAMS).find(word);
+    if (exam) {
+      const kind = has(/sign/) ? "sign" : has(/thumb/) ? "thumb" : "photo";
+      return out("exam-photo-resizer", { preset: EXAMS[exam], kind }, `${exam.toUpperCase()} ${kind === "sign" ? "signature" : kind === "thumb" ? "thumb impression" : "photo"} — exact size & KB`);
+    }
+    const size = q.match(/(\d+(?:\.\d+)?)\s*(kb|mb|k\b)/);
+    if (size) {
+      const kb = Math.round(parseFloat(size[1]) * (size[2] === "mb" ? 1024 : 1));
+      if (has(/pdf/)) return out("compress-pdf", { target: kb }, "Compress PDF to under " + (kb >= 1024 ? (kb / 1024).toFixed(kb % 1024 ? 1 : 0) + " MB" : kb + " KB"));
+      return out("compress-image-to-kb", { kb }, `Resize photo to ${kb} KB`);
+    }
+    if (has(/passport|visa photo|id photo/)) {
+      const c = Object.keys(COUNTRY).find(word);
+      return out("passport-photo-maker", c ? { size: COUNTRY[c] } : {}, "Passport photo" + (c ? " — " + c[0].toUpperCase() + c.slice(1) : ""));
+    }
+    const m = q.match(/\b(\w+)\s+(?:to|into|2|->|→)\s+(\w+)/);
+    if (m && FMT[m[1]] && FMT[m[2]]) {
+      const slug = PAIR[FMT[m[1]] + ">" + FMT[m[2]]];
+      if (slug && find(slug)) return out(slug, slug === "image-converter" ? { fmt: FMT[m[2]] } : {}, find(slug).name);
+    }
+    const rules = [[/\bscan|camera|scanner/, "document-scanner"], [/resume|\bcv\b|biodata/, "resume-builder"], [/invoice|\bbill\b/, "invoice-generator"], [/\bqr\b|upi/, "qr-code-generator"],
+      [/signature|e-?sign/, has(/pdf/) ? "edit-pdf" : "signature-maker"], [/heic|iphone/, "heic-to-jpg"], [/background|\bbg\b|cut ?out/, "background-remover"],
+      [/exif|location|gps|metadata/, has(/pdf/) ? "edit-pdf-metadata" : "remove-exif"], [/reorder|organi[sz]e|rearrange/, "organize-pdf"], [/delete pages?|remove pages?/, "delete-pdf-pages"],
+      [/password|lock|encrypt/, has(/remove|unlock|open|forgot/) ? "unlock-pdf" : "protect-pdf"], [/\bocr\b|extract text|copy text/, "ocr-image-to-text"]];
+    for (const [re, slug] of rules) if (re.test(q) && find(slug)) return out(slug, {}, find(slug).name);
+    return null;
+  };
+  YP.intentUrl = (it) => ROOT + it.slug + "/" + (Object.keys(it.params).length ? "?" + Object.entries(it.params).map(([k, v]) => "o_" + k + "=" + encodeURIComponent(v)).join("&") : "");
   function resultItem(t, i) {
     return `<a class="sr-item cat-${t.primary}${i === 0 ? " active" : ""}" role="option" href="${ROOT}${t.slug}/"><span class="mini-ico">${YP.icon(t.icon)}</span><span><b>${YP.esc(t.name)}</b><small>${YP.esc(t.short)}</small></span></a>`;
   }
+  function intentItem(it) {
+    return `<a class="sr-item intent cat-${it.tool.primary} active" role="option" href="${YP.intentUrl(it)}"><span class="mini-ico">${YP.icon(it.tool.icon)}</span><span><b>${YP.esc(it.label)}</b><small>MiThinkBot opens ${YP.esc(it.tool.name)} with this set up</small></span><span class="intent-tag">Do it</span></a>`;
+  }
   function bindSearch(input, list, onPick) {
-    let items = [], idx = 0;
+    let items = [], idx = 0, intent = null;
     const draw = () => {
+      intent = YP.intent(input.value);
       items = YP.searchTools(input.value);
+      if (intent) items = items.filter((t) => t.slug !== intent.slug);
+      items = items.slice(0, 8);
       idx = 0;
-      list.innerHTML = items.length ? items.map(resultItem).join("") : `<div class="sr-empty">No tool matches “${YP.esc(input.value)}”. Try “pdf”, “image” or “convert”.</div>`;
+      const rows = (intent ? intentItem(intent) : "") + items.map((t, i) => resultItem(t, intent ? i + 1 : i)).join("");
+      list.innerHTML = rows || `<div class="sr-empty">Hmm, I don't have a tool for “${YP.esc(input.value)}” yet. Try “compress pdf”, “jpg to pdf” or “passport photo”.</div>`;
       list.hidden = false; input.setAttribute("aria-expanded", "true");
     };
+    const total = () => items.length + (intent ? 1 : 0);
     const mark = () => YP.$$(".sr-item", list).forEach((el, i) => el.classList.toggle("active", i === idx));
     input.addEventListener("input", draw);
     input.addEventListener("focus", draw);
     input.addEventListener("keydown", (e) => {
-      if (e.key === "ArrowDown") { idx = Math.min(idx + 1, items.length - 1); mark(); e.preventDefault(); }
+      if (e.key === "ArrowDown") { idx = Math.min(idx + 1, total() - 1); mark(); e.preventDefault(); }
       else if (e.key === "ArrowUp") { idx = Math.max(idx - 1, 0); mark(); e.preventDefault(); }
-      else if (e.key === "Enter" && items[idx]) { e.preventDefault(); YP.track("search", { q: input.value, pick: items[idx].slug }); location.href = ROOT + items[idx].slug + "/"; }
+      else if (e.key === "Enter" && total()) {
+        e.preventDefault();
+        if (intent && idx === 0) { YP.track("ask_bot", { q: input.value, pick: intent.slug }); location.href = YP.intentUrl(intent); return; }
+        const t = items[intent ? idx - 1 : idx];
+        if (!t) return;
+        YP.track("search", { q: input.value, pick: t.slug }); location.href = ROOT + t.slug + "/";
+      }
       else if (e.key === "Escape") { list.hidden = true; input.blur(); onPick && onPick(); }
     });
     return draw;
+  }
+  /* typing suggestions in the mascot's speech bubble */
+  const typed = YP.$("[data-bot-typed]");
+  if (typed && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const lines = ["I can compress your PDF to 200 KB", "Need an SSC photo in 20–50 KB?", "Turn these photos into one PDF?", "Scan notes with your camera", "Make a GST invoice in 1 minute", "Remove a background — on your device", "Convert PDF to Word for you"];
+    let li = 0, ci = typed.textContent.length, del = false;
+    const step = () => {
+      const L = lines[li];
+      if (!del) { ci++; if (ci > L.length) { del = true; return setTimeout(step, 1800); } }
+      else { ci--; if (ci === 0) { del = false; li = (li + 1) % lines.length; } }
+      typed.textContent = L.slice(0, ci);
+      setTimeout(step, del ? 22 : 48);
+    };
+    setTimeout(() => { del = true; step(); }, 2200);
   }
   const heroBox = YP.$("[data-hero-search]");
   if (heroBox) {
@@ -290,4 +361,113 @@
   });
 
   document.addEventListener("DOMContentLoaded", () => setTimeout(() => YP.renderAds && YP.renderAds(), 50));
+
+  /* ---------- speed: offline-capable cache (live site only) + hover prefetch for browsers without speculation rules ---------- */
+  if ("serviceWorker" in navigator && location.protocol === "https:") {
+    window.addEventListener("load", () => navigator.serviceWorker.register(ROOT + "sw.js").catch(() => {}));
+  }
+  if (!(HTMLScriptElement.supports && HTMLScriptElement.supports("speculationrules"))) {
+    const done = new Set();
+    document.addEventListener("pointerover", (e) => {
+      const a = e.target.closest && e.target.closest("a[href]");
+      if (!a || a.origin !== location.origin || done.has(a.href) || a.href.includes("#")) return;
+      done.add(a.href);
+      document.head.appendChild(YP.h("link", { rel: "prefetch", href: a.href }));
+    }, { passive: true });
+  }
+
+  /* ======================================================================
+     Hand-off between tools (IndexedDB; never leaves the device)
+     ====================================================================== */
+  const handoff = (YP.handoff = {
+    db() {
+      return new Promise((res, rej) => {
+        const r = indexedDB.open("yopdfs", 1);
+        r.onupgradeneeded = () => r.result.createObjectStore("handoff");
+        r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+      });
+    },
+    async put(files) {
+      const db = await handoff.db();
+      await new Promise((res, rej) => { const tx = db.transaction("handoff", "readwrite"); tx.objectStore("handoff").put(files.map((f) => ({ name: f.name, type: f.blob.type, blob: f.blob })), "files"); tx.oncomplete = res; tx.onerror = () => rej(tx.error); });
+    },
+    async take() {
+      const db = await handoff.db();
+      return new Promise((res) => {
+        const tx = db.transaction("handoff", "readwrite"), st = tx.objectStore("handoff");
+        const g = st.get("files");
+        g.onsuccess = () => { st.delete("files"); res((g.result || []).map((f) => new File([f.blob], f.name, { type: f.type }))); };
+        g.onerror = () => res([]);
+      });
+    }
+  });
+
+  /* ---------- homepage: drop any file → suggested tools (file handed over locally via IndexedDB) ---------- */
+  const anyDrop = YP.$("#anydrop");
+  if (anyDrop) {
+    const out = YP.$("#anydrop-out");
+    const picker = YP.h("input", { type: "file", multiple: true, hidden: true });
+    document.body.appendChild(picker);
+    const KIND = [
+      [/\.pdf$/i, "pdf", ["compress-pdf", "merge-pdf", "split-pdf", "pdf-to-word", "edit-pdf", "organize-pdf", "pdf-to-jpg", "protect-pdf"]],
+      [/\.(heic|heif)$/i, "heic", ["heic-to-jpg", "image-converter"]],
+      [/\.(jpe?g|png|webp|avif|gif|bmp)$/i, "image", ["image-compressor", "jpg-to-pdf", "background-remover", "image-resizer", "image-cropper", "image-converter", "passport-photo-maker", "ocr-image-to-text"]],
+      [/\.docx$/i, "word", ["word-to-pdf"]],
+      [/\.(xlsx|xls|csv|ods)$/i, "sheet", ["excel-to-pdf"]],
+      [/\.(txt|md|log)$/i, "text", ["text-to-pdf"]]
+    ];
+    const LABEL = { pdf: "PDF", heic: "iPhone photo", image: "image", word: "Word document", sheet: "spreadsheet", text: "text file" };
+    const show = (files) => {
+      files = Array.from(files || []);
+      if (!files.length) return;
+      const kinds = files.map((f) => KIND.find(([re]) => re.test(f.name)) || null);
+      const k = kinds[0];
+      out.hidden = false;
+      if (!k || kinds.some((x) => !x || x[1] !== k[1])) {
+        out.innerHTML = `<p class="muted" style="margin:0">${k ? "Please drop files of one type at a time." : "We don't have a tool for that file type yet — try a PDF, image, Word or Excel file."}</p>`;
+        return;
+      }
+      const tools = k[2].map((s) => TOOLS.find((t) => t.slug === s)).filter(Boolean);
+      out.innerHTML = `<p style="margin:0;font-weight:600;color:var(--text)">${files.length} ${LABEL[k[1]]}${files.length > 1 ? "s" : ""} ready — what would you like to do?</p>`;
+      const row = YP.h("div", { class: "quick-chips" });
+      tools.forEach((t) => row.appendChild(YP.h("button", { class: "chip", type: "button", html: YP.icon(t.icon) + " " + YP.esc(t.name), onclick: async () => {
+        try { await YP.handoff.put(files.map((f) => ({ name: f.name, blob: f }))); location.href = ROOT + t.slug + "/?from=handoff"; }
+        catch (e) { location.href = ROOT + t.slug + "/"; }
+      } })));
+      out.appendChild(row);
+      YP.track("anydrop", { kind: k[1], files: files.length });
+    };
+    anyDrop.addEventListener("click", () => picker.click());
+    anyDrop.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); picker.click(); } });
+    picker.addEventListener("change", () => { show(picker.files); picker.value = ""; });
+    ["dragenter", "dragover"].forEach((ev) => anyDrop.addEventListener(ev, (e) => { e.preventDefault(); anyDrop.classList.add("drag"); }));
+    ["dragleave", "drop"].forEach((ev) => anyDrop.addEventListener(ev, () => anyDrop.classList.remove("drag")));
+    anyDrop.addEventListener("drop", (e) => { e.preventDefault(); show(e.dataTransfer.files); });
+  }
+
+  /* ---------- recent tools & favourites (stored only in this browser) ---------- */
+  YP.recent = () => YP.store.get("recent", []);
+  YP.favs = () => YP.store.get("favs", []);
+  const ws0 = document.getElementById("workspace");
+  if (ws0) {
+    const slug = ws0.dataset.tool;
+    YP.store.set("recent", [slug].concat(YP.recent().filter((s) => s !== slug)).slice(0, 8));
+    const head = YP.$(".tool-hero-head > div");
+    if (head) {
+      const isFav = () => YP.favs().includes(slug);
+      const btn = YP.h("button", { class: "fav-btn", type: "button", "aria-pressed": isFav(), title: "Add to favourites" });
+      const paint = () => { btn.setAttribute("aria-pressed", isFav()); btn.innerHTML = YP.icon("star") + (isFav() ? " Favourite" : " Add to favourites"); };
+      btn.onclick = () => { const f = YP.favs(); YP.store.set("favs", isFav() ? f.filter((s) => s !== slug) : [slug].concat(f).slice(0, 12)); paint(); YP.track("favourite", { tool: slug }); };
+      paint(); head.appendChild(btn);
+    }
+  }
+  const mine = YP.$("#mine");
+  if (mine) {
+    const row = (title, ic, slugs) => {
+      const tools = slugs.map((s) => TOOLS.find((t) => t.slug === s)).filter(Boolean);
+      if (!tools.length) return "";
+      return `<div class="mine-row"><h3>${YP.icon(ic)} ${title}</h3><div class="quick-chips" style="justify-content:flex-start;margin:0">${tools.map((t) => `<a class="chip cat-${t.primary}" href="${ROOT}${t.slug}/">${YP.icon(t.icon)} ${YP.esc(t.name)}</a>`).join("")}</div></div>`;
+    };
+    mine.innerHTML = row("Your favourites", "star", YP.favs()) + row("Recently used", "clock", YP.recent().filter((s) => !YP.favs().includes(s)).slice(0, 6));
+  }
 })();

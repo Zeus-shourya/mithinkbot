@@ -1,5 +1,5 @@
 /* ==========================================================================
-   YoPdfs — Office conversions (all in-browser)
+   MiThinkBot — Office conversions (all in-browser)
      Word → PDF  : docx-preview renders the document, html2canvas + jsPDF paginate
      PDF → Word  : PDF.js text layout → paragraphs → .docx (built with JSZip)
      Excel → PDF : SheetJS reads the workbook, jsPDF-AutoTable draws real text tables
@@ -76,7 +76,7 @@
           await ctx.tick();
         }
         host.remove();
-        pdf.setProperties({ title: YP.baseName(f.name), creator: "YoPdfs" });
+        pdf.setProperties({ title: YP.baseName(f.name), creator: "MiThinkBot" });
         outs.push({ name: YP.baseName(f.name) + ".pdf", blob: pdf.output("blob") });
       }
       return outs;
@@ -179,7 +179,7 @@
       <w:style w:type="paragraph" w:styleId="Heading2"><w:name w:val="heading 2"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:qFormat/><w:pPr><w:keepNext/><w:spacing w:before="200" w:after="80"/><w:outlineLvl w:val="1"/></w:pPr><w:rPr><w:b/><w:color w:val="541388"/></w:rPr></w:style></w:styles>`;
     z.file("[Content_Types].xml", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="jpeg" ContentType="image/jpeg"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/><Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/></Types>`);
     z.file("_rels/.rels", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/></Relationships>`);
-    z.file("docProps/core.xml", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><dc:title>${X(opts.title)}</dc:title><dc:creator>YoPdfs</dc:creator><dcterms:created xsi:type="dcterms:W3CDTF">${new Date().toISOString().slice(0, 19)}Z</dcterms:created></cp:coreProperties>`);
+    z.file("docProps/core.xml", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><dc:title>${X(opts.title)}</dc:title><dc:creator>MiThinkBot</dc:creator><dcterms:created xsi:type="dcterms:W3CDTF">${new Date().toISOString().slice(0, 19)}Z</dcterms:created></cp:coreProperties>`);
     z.file("word/document.xml", doc);
     z.file("word/styles.xml", styles);
     z.file("word/_rels/document.xml.rels", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rIdStyles" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>${media.map((m) => `<Relationship Id="${m.id}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/${m.name}"/>`).join("")}</Relationships>`);
@@ -278,7 +278,7 @@
           await ctx.tick();
         }
         if (!drawn) throw new Error(`“${f.name}” has no data to convert.`);
-        pdf.setProperties({ title: YP.baseName(f.name), creator: "YoPdfs" });
+        pdf.setProperties({ title: YP.baseName(f.name), creator: "MiThinkBot" });
         outs.push({ name: YP.baseName(f.name) + ".pdf", blob: pdf.output("blob") });
       }
       return outs;

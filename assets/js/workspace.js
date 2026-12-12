@@ -1,5 +1,5 @@
 /* ==========================================================================
-   YoPdfs workspace — the shared tool runner
+   MiThinkBot workspace — the shared tool runner
    upload → preview/options → progress → results/download
    Tool modules call YP.registerTool(slug, definition).
    ========================================================================== */
@@ -38,7 +38,8 @@
       return await PDFLib.PDFDocument.load(await lib.buffer(file), Object.assign({ updateMetadata: false }, opts));
     } catch (e) {
       if (/encrypt/i.test(e.message)) throw new Error(`“${file.name}” is password-protected. Unlock it first with Unlock PDF, then try again.`);
-      throw new Error(`“${file.name}” doesn't look like a valid PDF (${e.message}).`);
+      console.warn("PDF parse failed:", file.name, e);
+      throw new Error(`“${file.name}” doesn't look like a valid PDF — it may be damaged or not really a PDF. Try re-saving it and upload again.`);
     }
   };
   lib.renderPage = async (page, scale, canvas) => {
@@ -182,31 +183,7 @@
     return o;
   };
 
-  /* ======================================================================
-     Hand-off between tools (IndexedDB; never leaves the device)
-     ====================================================================== */
-  const handoff = (YP.handoff = {
-    db() {
-      return new Promise((res, rej) => {
-        const r = indexedDB.open("yopdfs", 1);
-        r.onupgradeneeded = () => r.result.createObjectStore("handoff");
-        r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
-      });
-    },
-    async put(files) {
-      const db = await handoff.db();
-      await new Promise((res, rej) => { const tx = db.transaction("handoff", "readwrite"); tx.objectStore("handoff").put(files.map((f) => ({ name: f.name, type: f.blob.type, blob: f.blob })), "files"); tx.oncomplete = res; tx.onerror = () => rej(tx.error); });
-    },
-    async take() {
-      const db = await handoff.db();
-      return new Promise((res) => {
-        const tx = db.transaction("handoff", "readwrite"), st = tx.objectStore("handoff");
-        const g = st.get("files");
-        g.onsuccess = () => { st.delete("files"); res((g.result || []).map((f) => new File([f.blob], f.name, { type: f.type }))); };
-        g.onerror = () => res([]);
-      });
-    }
-  });
+  const handoff = YP.handoff; // defined in core.js
 
   /* ======================================================================
      Workspace
@@ -221,7 +198,7 @@
     ws.root = root; ws.def = def; ws.slug = root.dataset.tool;
     ws.accept = def.accept || root.dataset.accept || "*";
     ws.multiple = def.multiple != null ? def.multiple : root.dataset.multiple === "true";
-    ws.min = def.minFiles || +root.dataset.min || 1;
+    ws.min = def.noFiles ? 0 : def.minFiles || +root.dataset.min || 1;
     ws.files = []; ws.state = "empty"; ws.opts = {};
     ws.name = $("h1") ? $("h1").textContent : ws.slug;
     ws.input = h("input", { type: "file", accept: ws.accept, hidden: true, multiple: ws.multiple || null });
@@ -255,6 +232,10 @@
   }
   const hasFiles = (e) => Array.from(e.dataTransfer?.types || []).includes("Files");
 
+  Workspace.prototype.prefillParams = function () {
+    return Array.from(new URLSearchParams(location.search)).filter(([k]) => k.startsWith("o_")).map(([k, v]) => [k.slice(2).replace(/[^\w-]/g, ""), v]);
+  };
+
   Workspace.prototype.limits = function () {
     const plan = (YP.auth?.user?.plan) || "free";
     return (YP.config.PLANS || {})[plan] || { maxFileMB: 250, maxFiles: 50 };
@@ -269,9 +250,10 @@
 
   Workspace.prototype.add = function (list) {
     const ws = this, lim = ws.limits();
-    let rejected = 0, big = 0;
+    let rejected = 0, big = 0, empty = 0;
     for (const f of list) {
       if (!ws.accepts(f)) { rejected++; continue; }
+      if (!f.size) { empty++; continue; }
       if (f.size > lim.maxFileMB * 1048576) { big++; continue; }
       if (!ws.multiple) ws.files = [];
       ws.files.push({ id: Math.random().toString(36).slice(2), file: f, name: f.name, size: f.size });
@@ -279,6 +261,7 @@
     }
     if (ws.files.length > lim.maxFiles) { ws.files = ws.files.slice(0, lim.maxFiles); YP.toast(`Your plan handles up to ${lim.maxFiles} files at once.`, "err"); }
     if (rejected) YP.toast(`${rejected} file${rejected > 1 ? "s" : ""} skipped — ${ws.name} accepts ${(this.root.dataset.formats || ws.accept).replace(/,/g, ", ")}.`, "err", 6000);
+    if (empty) YP.toast(`${empty} empty file${empty > 1 ? "s were" : " was"} skipped (0 bytes).`, "err");
     if (big) YP.toast(`${big} file${big > 1 ? "s are" : " is"} larger than ${lim.maxFileMB} MB.`, "err");
     if (!ws.files.length) return;
     ws.def.onFiles ? Promise.resolve(ws.def.onFiles(ws)).then(() => ws.renderFiles()).catch((e) => { YP.toast(e.message, "err"); ws.files = []; ws.renderEmpty(); }) : ws.renderFiles();
@@ -286,6 +269,8 @@
 
   Workspace.prototype.renderEmpty = function () {
     const ws = this;
+    // tools that start without a file (QR codes, invoices, typing text) open their editor straight away
+    if (ws.def.noFiles) return ws.renderFiles();
     ws.state = "empty";
     let dz = ws.root.querySelector(".dropzone");
     if (!dz || ws.root.children.length > 2) {
@@ -297,9 +282,21 @@
       ws.root.appendChild(dz);
     }
     dz.onclick = () => ws.input.click();
+    if (ws.prefillParams().length && !dz.querySelector(".dz-bot")) {
+      dz.querySelector("h2").insertAdjacentHTML("afterend", `<p class="dz-bot opt-note" style="margin:0">🤖 MiThinkBot has set this up for you (${ws.prefillParams().map(([k, v]) => esc(k) + ": " + esc(v)).join(", ")}) — just drop your file.</p>`);
+    }
     dz.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); ws.input.click(); } };
-    // warm up engines while the user picks files
-    if (ws.def.preload) setTimeout(() => ws.def.preload().catch(() => {}), 600);
+    // warm up engines only when the user shows intent (hover, focus, drag, touch) or the
+    // browser is idle on a good connection — keeps first paint light on mobile data
+    if (ws.def.preload && !ws._warm) {
+      const conn = navigator.connection || {};
+      const warm = () => { if (ws._warm) return; ws._warm = true; ws.def.preload().catch(() => {}); };
+      ["pointerenter", "focusin", "dragenter", "touchstart"].forEach((ev) => ws.root.addEventListener(ev, warm, { once: true, passive: true }));
+      if (!conn.saveData && !/2g/.test(conn.effectiveType || "")) {
+        const idle = window.requestIdleCallback || ((f) => setTimeout(f, 1));
+        setTimeout(() => idle(warm), 3500);
+      }
+    }
   };
 
   /* -------------------- files + options view -------------------- */
@@ -325,6 +322,21 @@
       <button class="btn btn-primary btn-lg btn-block" type="button" data-run>${esc(def.actionLabel || "Convert")} ${icon("arrow")}</button>`;
     ws.form = $(".ws-opts", side);
     if (def.bind) def.bind(ws, ws.form);
+    // settings handed over by "Ask MiThinkBot" (?o_name=value) are applied once
+    if (!ws._prefilled) {
+      ws._prefilled = true;
+      let any = false;
+      ws.prefillParams().forEach(([name, v]) => {
+        $$(`[name="${name}"]`, ws.form).forEach((el) => {
+          if (el.type === "radio") el.checked = el.value === v;
+          else if (el.type === "checkbox") el.checked = v === "1" || v === "true";
+          else el.value = v;
+          if (el.type === "range" && el.nextElementSibling) el.nextElementSibling.value = v;
+          any = true;
+        });
+      });
+      if (any) { ws.form.dispatchEvent(new Event("change", { bubbles: true })); ws.form.dispatchEvent(new Event("input", { bubbles: true })); }
+    }
     $("[data-run]", side).addEventListener("click", () => ws.run());
     ws.updateSummary();
   };
@@ -332,6 +344,7 @@
   Workspace.prototype.updateSummary = function () {
     const s = this.side && $(".ws-summary", this.side);
     if (!s) return;
+    if (this.def.noFiles) { s.textContent = this.files.length ? `Loaded ${this.files[0].name}` : ""; return; }
     const total = this.files.reduce((a, f) => a + f.size, 0);
     s.textContent = `${this.files.length} file${this.files.length === 1 ? "" : "s"} · ${bytes(total)}`;
     const btn = $("[data-run]", this.side);
@@ -408,6 +421,8 @@
     if (lib.isImage(file)) {
       f.thumbUrl = URL.createObjectURL(file);
       el.innerHTML = `<img alt="Preview of ${esc(f.name)}" src="${f.thumbUrl}">`;
+      // formats the browser can't preview (e.g. iPhone HEIC) get a labelled placeholder instead of a broken image
+      el.querySelector("img").onerror = () => { el.innerHTML = `<span class="ph">${icon("image")}${esc(YP.ext(f.name).toUpperCase() || "IMAGE")}</span>`; f.thumbUrl = null; };
       return;
     }
     const ext = YP.ext(f.name).toUpperCase() || "FILE";
@@ -441,7 +456,7 @@
     ws.state = "processing";
     const box = h("div", { class: "progress-wrap", role: "status", "aria-live": "polite" });
     box.innerHTML = `<div class="progress-ring"><svg viewBox="0 0 120 120"><defs><linearGradient id="pgrad" x1="0" x2="1"><stop stop-color="#8A3FFC"/><stop offset="1" stop-color="#FF2E97"/></linearGradient></defs><circle class="track" cx="60" cy="60" r="50"/><circle class="val" cx="60" cy="60" r="50" stroke-dasharray="314.16" stroke-dashoffset="314.16"/></svg><b>0%</b></div>
-      <div class="progress-label">Starting…</div><div class="progress-bar"><i></i></div>
+      <div class="progress-label">MiThinkBot is thinking…</div><div class="progress-bar"><i></i></div>
       <button class="btn btn-sm btn-ghost" type="button" style="margin-top:18px" data-cancel>Cancel</button>`;
     ws.root.replaceChildren(ws.input, box);
     const ring = $(".val", box), pct = $("b", box), label = $(".progress-label", box), bar = $(".progress-bar i", box);
@@ -501,7 +516,7 @@
     } else if (outs.length > 1) {
       acts.appendChild(h("button", { class: "btn btn-primary btn-xl", type: "button", html: icon("download") + ` Download all (ZIP)`, onclick: async (e) => {
         const b = e.currentTarget; b.disabled = true;
-        try { const z = await lib.zip(outs, res.zipName || `yopdfs-${ws.slug}.zip`); ws.dl(z); } catch (err) { YP.toast(err.message, "err"); }
+        try { const z = await lib.zip(outs, res.zipName || `mithinkbot-${ws.slug}.zip`); ws.dl(z); } catch (err) { YP.toast(err.message, "err"); }
         b.disabled = false;
       } }));
     }

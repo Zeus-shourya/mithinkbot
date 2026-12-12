@@ -1,11 +1,11 @@
 /* ==========================================================================
-   YoPdfs — site configuration (edit this file, no build needed)
+   MiThinkBot — site configuration (edit this file, no build needed)
    ========================================================================== */
 window.YP_CONFIG = {
   /* ---------------------------------------------------------------------
      BACKEND (accounts + data collection into a spreadsheet)
        "auto"  → on localhost uses the Python dev server's /api
-                 (writes data/YoPdfs-Data.xlsx); elsewhere uses SHEETS_URL
+                 (writes data/MiThinkBot-Data.xlsx); elsewhere uses SHEETS_URL
                  if set, otherwise falls back to "local" (browser only).
        "sheets"→ always use the Google Apps Script web app in SHEETS_URL
        "api"   → always use API_URL (e.g. a hosted copy of server.py)
@@ -51,5 +51,5 @@ window.YP_CONFIG = {
     business: { name: "Business", price: { inr: 799, usd: 15 }, maxFileMB: 2048, maxFiles: 500, ads: false, history: 5000, seats: 5, available: false }
   },
 
-  CONTACT_EMAIL: "hello@yopdfs.com"
+  CONTACT_EMAIL: "hello@mithinkbot.com"
 };

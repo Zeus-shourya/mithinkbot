@@ -1,15 +1,37 @@
 {
-  "name": "YoPdfs",
+  "name": "MiThinkBot",
   "url": "https://zeus-shourya.github.io/yopdfs",
-  "tagline": "Every PDF & image tool you need — free, fast and private.",
-  "email": "hello@yopdfs.com",
-  "twitter": "@yopdfs",
+  "tagline": "Your smart bot for PDF & image tools — free, fast and private.",
+  "email": "hello@mithinkbot.com",
+  "twitter": "@mithinkbot",
   "categories": [
-    { "id": "all", "name": "All tools" },
-    { "id": "pdf", "name": "PDF" },
-    { "id": "image", "name": "Image" },
-    { "id": "convert", "name": "Convert" },
-    { "id": "edit", "name": "Edit" },
-    { "id": "compress", "name": "Compress" }
+    {
+      "id": "all",
+      "name": "All tools"
+    },
+    {
+      "id": "pdf",
+      "name": "PDF"
+    },
+    {
+      "id": "image",
+      "name": "Image"
+    },
+    {
+      "id": "convert",
+      "name": "Convert"
+    },
+    {
+      "id": "edit",
+      "name": "Edit"
+    },
+    {
+      "id": "compress",
+      "name": "Compress"
+    },
+    {
+      "id": "business",
+      "name": "Business"
+    }
   ]
 }

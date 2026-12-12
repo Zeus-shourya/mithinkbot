@@ -1,5 +1,5 @@
 """
-YoPdfs static site builder.
+MiThinkBot static site builder.
 
     py build.py
 
@@ -45,15 +45,39 @@ TODAY = datetime.date.today().isoformat()
 SITE_URL = SITE["url"].rstrip("/")
 BASE_PATH = urlparse(SITE_URL).path.rstrip("/") + "/"
 
-CAT_NAME = {"pdf": "PDF", "image": "Image", "convert": "Convert", "edit": "Edit", "compress": "Compress"}
+CAT_NAME = {"pdf": "PDF", "image": "Image", "convert": "Convert", "edit": "Edit", "compress": "Compress", "business": "Business"}
 
 LOGO = (
     '<svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="yplg" x1="0" y1="0" x2="1" y2="1">'
     '<stop offset="0" stop-color="#5B16A0"/><stop offset=".55" stop-color="#A41391"/><stop offset="1" stop-color="#FF2E97"/>'
     '</linearGradient></defs><rect width="40" height="40" rx="12" fill="url(#yplg)"/>'
-    '<path d="M13.5 9.5h9.5l6 6v14.5a2.5 2.5 0 0 1-2.5 2.5h-13a2.5 2.5 0 0 1-2.5-2.5v-18a2.5 2.5 0 0 1 2.5-2.5z" fill="#fff"/>'
-    '<path d="M23 9.5v6h6" fill="#E9D5FF"/>'
-    '<path d="m15.6 17.2 4.4 5 4.4-5M20 22.2v5.3" fill="none" stroke="#541388" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+    # MiThinkBot: friendly robot head with an antenna "idea" light and a thought dot
+    '<path d="M20 8.2v3.6" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle class="bot-bulb" cx="20" cy="7" r="2.4" fill="#FFE27A"/>'
+    '<rect x="6.3" y="18" width="3" height="7" rx="1.5" fill="#fff" opacity=".8"/><rect x="30.7" y="18" width="3" height="7" rx="1.5" fill="#fff" opacity=".8"/>'
+    '<rect x="8.5" y="11.6" width="23" height="19.4" rx="7" fill="#fff"/>'
+    '<g class="bot-eyes"><circle cx="15.4" cy="20" r="2.7" fill="#2E294E"/><circle cx="24.6" cy="20" r="2.7" fill="#2E294E"/>'
+    '<circle cx="16.3" cy="19.1" r=".9" fill="#fff"/><circle cx="25.5" cy="19.1" r=".9" fill="#fff"/></g>'
+    '<path d="M16.2 25.4c2.1 1.7 5.5 1.7 7.6 0" fill="none" stroke="#D90368" stroke-width="2" stroke-linecap="round"/>'
+    '<circle cx="33.6" cy="9" r="1.7" fill="#fff" opacity=".85"/><circle cx="36.4" cy="5.6" r="1" fill="#fff" opacity=".65"/></svg>'
+)
+
+# large animated mascot for the homepage hero (blinks, antenna glows, looks around)
+MASCOT = (
+    '<svg class="mascot" viewBox="0 0 160 150" aria-hidden="true"><defs>'
+    '<linearGradient id="mbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6A22D8"/><stop offset=".6" stop-color="#B0168F"/><stop offset="1" stop-color="#FF2E97"/></linearGradient>'
+    '<radialGradient id="mglow"><stop offset="0" stop-color="#FFE27A"/><stop offset="1" stop-color="#FFE27A" stop-opacity="0"/></radialGradient></defs>'
+    '<ellipse cx="80" cy="142" rx="44" ry="6" fill="#2E294E" opacity=".12" class="m-shadow"/>'
+    '<g class="m-body">'
+    '<circle cx="80" cy="20" r="16" fill="url(#mglow)" class="m-glow"/>'
+    '<path d="M80 26v14" stroke="#6A22D8" stroke-width="5" stroke-linecap="round"/><circle cx="80" cy="20" r="8" fill="#FFE27A" stroke="#fff" stroke-width="3"/>'
+    '<rect x="22" y="64" width="14" height="34" rx="7" fill="url(#mbg)"/><rect x="124" y="64" width="14" height="34" rx="7" fill="url(#mbg)"/>'
+    '<rect x="32" y="38" width="96" height="86" rx="32" fill="url(#mbg)"/>'
+    '<rect x="44" y="52" width="72" height="54" rx="22" fill="#fff"/>'
+    '<g class="m-eyes"><g class="m-eye"><circle cx="64" cy="76" r="9" fill="#2E294E"/><circle cx="67" cy="73" r="3" fill="#fff"/></g>'
+    '<g class="m-eye"><circle cx="96" cy="76" r="9" fill="#2E294E"/><circle cx="99" cy="73" r="3" fill="#fff"/></g></g>'
+    '<path d="M70 94c6 5 14 5 20 0" fill="none" stroke="#D90368" stroke-width="4.5" stroke-linecap="round"/>'
+    '<circle cx="54" cy="92" r="5" fill="#FF9CCB" opacity=".7"/><circle cx="106" cy="92" r="5" fill="#FF9CCB" opacity=".7"/>'
+    '</g></svg>'
 )
 
 
@@ -79,15 +103,15 @@ def tool_card(t, root, heading="h3"):
 
 
 MEGA_GROUPS = [
-    ("Organize & edit PDF", ["merge-pdf", "split-pdf", "compress-pdf", "edit-pdf", "rotate-pdf", "add-watermark", "add-page-numbers"]),
-    ("Convert", ["jpg-to-pdf", "pdf-to-jpg", "png-to-pdf", "pdf-to-png", "word-to-pdf", "pdf-to-word", "excel-to-pdf", "pdf-to-excel"]),
-    ("Image tools", ["image-compressor", "image-resizer", "image-cropper", "jpg-to-png", "png-to-jpg"]),
-    ("Security & AI", ["protect-pdf", "unlock-pdf", "background-remover", "passport-photo-maker", "ocr-image-to-text"]),
+    ("Organize & edit PDF", ["merge-pdf", "split-pdf", "compress-pdf", "edit-pdf", "organize-pdf", "delete-pdf-pages", "rotate-pdf", "add-watermark", "add-page-numbers", "edit-pdf-metadata"]),
+    ("Convert", ["jpg-to-pdf", "pdf-to-jpg", "png-to-pdf", "pdf-to-png", "word-to-pdf", "pdf-to-word", "excel-to-pdf", "pdf-to-excel", "pdf-to-text", "text-to-pdf"]),
+    ("Image tools", ["image-compressor", "image-resizer", "image-cropper", "image-converter", "heic-to-jpg", "jpg-to-png", "png-to-jpg", "rotate-image", "watermark-image", "remove-exif", "compress-image-to-kb", "exam-photo-resizer", "signature-maker"]),
+    ("Smart, AI & business", ["document-scanner", "resume-builder", "invoice-generator", "qr-code-generator", "protect-pdf", "unlock-pdf", "background-remover", "passport-photo-maker", "ocr-image-to-text"]),
 ]
 FOOT = {
-    "foot_pdf": ["merge-pdf", "split-pdf", "compress-pdf", "edit-pdf", "rotate-pdf", "protect-pdf", "unlock-pdf", "add-watermark", "add-page-numbers"],
-    "foot_convert": ["jpg-to-pdf", "pdf-to-jpg", "png-to-pdf", "pdf-to-png", "word-to-pdf", "pdf-to-word", "excel-to-pdf", "pdf-to-excel"],
-    "foot_image": ["image-compressor", "image-resizer", "image-cropper", "jpg-to-png", "png-to-jpg", "background-remover", "passport-photo-maker", "ocr-image-to-text"],
+    "foot_pdf": ["merge-pdf", "split-pdf", "compress-pdf", "edit-pdf", "organize-pdf", "delete-pdf-pages", "rotate-pdf", "protect-pdf", "unlock-pdf", "add-watermark", "add-page-numbers", "edit-pdf-metadata"],
+    "foot_convert": ["jpg-to-pdf", "pdf-to-jpg", "png-to-pdf", "pdf-to-png", "word-to-pdf", "pdf-to-word", "excel-to-pdf", "pdf-to-excel", "pdf-to-text", "text-to-pdf", "heic-to-jpg"],
+    "foot_image": ["image-compressor", "image-resizer", "image-cropper", "image-converter", "jpg-to-png", "png-to-jpg", "rotate-image", "watermark-image", "remove-exif", "background-remover", "passport-photo-maker", "ocr-image-to-text", "qr-code-generator", "invoice-generator", "compress-image-to-kb", "exam-photo-resizer", "signature-maker", "document-scanner", "resume-builder"],
 }
 
 
@@ -142,6 +166,7 @@ def base_ctx(root, page, title, desc, path, robots="index,follow", jsonld=None, 
         "ver": VER,
         "year": YEAR,
         "logo": LOGO,
+        "mascot": MASCOT,
         "mega": mega_html(root),
         "drawer": drawer_html(root),
         "extra_head": extra_head,
@@ -173,7 +198,7 @@ def build_tools():
             "@graph": [
                 {
                     "@type": "WebApplication",
-                    "name": f'{t["name"]} — YoPdfs',
+                    "name": f'{t["name"]} — MiThinkBot',
                     "url": url,
                     "applicationCategory": "UtilitiesApplication",
                     "operatingSystem": "Any (runs in the browser)",
@@ -217,6 +242,7 @@ def build_tools():
                 "formats": esc(",".join(exts)),
                 "formats_html": formats_html,
                 "drop_word": "your files" if t.get("multiple") else "your file",
+                "no_files": "true" if t.get("noFiles") else "false",
                 "group": t["group"],
                 "steps_html": "".join(f"<li>{esc(s)}</li>" for s in t["steps"]),
                 "faq_html": "".join(f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in t["faqs"]),
@@ -251,14 +277,14 @@ def build_pages():
                 "@graph": [
                     {
                         "@type": "WebSite",
-                        "name": "YoPdfs",
+                        "name": "MiThinkBot",
                         "url": SITE_URL + "/",
                         "potentialAction": {"@type": "SearchAction", "target": SITE_URL + "/?q={search_term_string}", "query-input": "required name=search_term_string"},
                     },
-                    {"@type": "Organization", "name": "YoPdfs", "url": SITE_URL + "/", "logo": SITE_URL + "/assets/img/icon-512.png"},
+                    {"@type": "Organization", "name": "MiThinkBot", "url": SITE_URL + "/", "logo": SITE_URL + "/assets/img/icon-512.png"},
                     {
                         "@type": "ItemList",
-                        "name": "YoPdfs tools",
+                        "name": "MiThinkBot tools",
                         "itemListElement": [
                             {"@type": "ListItem", "position": i + 1, "name": t["name"], "url": f'{SITE_URL}/{t["slug"]}/'} for i, t in enumerate(TOOLS)
                         ],
@@ -269,7 +295,7 @@ def build_pages():
                        robots=meta.get("robots", "index,follow"), jsonld=jsonld, extra_head=meta.get("extra_head", ""))
         ctx["tool_cards"] = "".join(tool_card(t, root) for t in TOOLS)
         ctx["tool_count"] = str(len(TOOLS))
-        for c in ["pdf", "image", "convert", "edit", "compress"]:
+        for c in ["pdf", "image", "convert", "edit", "compress", "business"]:
             ctx["count_" + c] = str(sum(1 for t in TOOLS if c in t["cats"]))
         doc = "{{> head}}\n{{> header}}\n" + body + "\n{{> footer}}\n{{> scripts}}\n" + "".join(
             f'<script src="{{{{root}}}}{s}?v={{{{ver}}}}" defer></script>\n' for s in meta.get("scripts", [])
@@ -297,6 +323,46 @@ def build_registry():
     write(os.path.join(ROOT, "assets", "js", "registry.js"), js)
 
 
+SW = r"""/* generated by build.py — MiThinkBot service worker
+   • app shell precached          • engines (assets/vendor) cache-first, kept across deploys
+   • pages / css / js: stale-while-revalidate (instant repeat visits, refresh in background)
+   Files the user processes never touch this cache — only the site's own code. */
+const VER = "__VER__";
+const SHELL = "yp-shell-" + VER, PAGES = "yp-pages-" + VER, VENDOR = "yp-vendor-v1", FONTS = "yp-fonts-v1";
+const PRECACHE = __PRECACHE__;
+self.addEventListener("install", (e) => {
+  e.waitUntil(caches.open(SHELL).then((c) => c.addAll(PRECACHE)).then(() => self.skipWaiting()));
+});
+self.addEventListener("activate", (e) => {
+  e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => ![SHELL, PAGES, VENDOR, FONTS].includes(k)).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+});
+const swr = (cacheName, req) => caches.open(cacheName).then((c) => c.match(req, { ignoreSearch: false }).then((hit) => {
+  const net = fetch(req).then((res) => { if (res && res.ok) c.put(req, res.clone()); return res; }).catch(() => hit);
+  return hit || net;
+}));
+self.addEventListener("fetch", (e) => {
+  const req = e.request;
+  if (req.method !== "GET") return;
+  const url = new URL(req.url);
+  if (url.origin === location.origin) {
+    if (url.pathname.includes("/assets/vendor/")) {
+      e.respondWith(caches.open(VENDOR).then((c) => c.match(req).then((hit) => hit || fetch(req).then((res) => { if (res.ok) c.put(req, res.clone()); return res; }))));
+      return;
+    }
+    if (url.pathname.includes("/admin/") || url.pathname.endsWith("sw.js") || url.pathname.includes("/api")) return;
+    e.respondWith(swr(req.mode === "navigate" ? PAGES : SHELL, req));
+    return;
+  }
+  if (/fonts\.(googleapis|gstatic)\.com$/.test(url.hostname)) e.respondWith(swr(FONTS, req));
+});
+"""
+
+
+def build_sw():
+    shell = ["./", "assets/css/app.css?v=" + VER] + [f"assets/js/{n}.js?v={VER}" for n in ("config", "registry", "core", "auth", "workspace")] + ["assets/img/favicon.svg", "manifest.webmanifest"]
+    write(os.path.join(ROOT, "sw.js"), SW.replace("__VER__", VER).replace("__PRECACHE__", json.dumps(shell)))
+
+
 def build_sitemap(pages):
     urls = [(f"{SITE_URL}/{p}", pr) for p, pr in pages]
     urls += [(f'{SITE_URL}/{t["slug"]}/', "0.9") for t in TOOLS]
@@ -306,9 +372,10 @@ def build_sitemap(pages):
 
 
 if __name__ == "__main__":
-    print("Building YoPdfs…")
+    print("Building MiThinkBot…")
     build_registry()
     build_tools()
     pages = build_pages()
     build_sitemap(pages)
+    build_sw()
     print("Done.")

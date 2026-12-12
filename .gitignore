@@ -1,5 +1,4 @@
-# private user data written by server.py — never publish
+# private user data written by server.py (accounts, Excel file, admin key, mail.json) - never publish
 data/
 __pycache__/
 *.tmp
-dev/test-helpers.js

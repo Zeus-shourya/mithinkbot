@@ -1,5 +1,5 @@
 /* ==========================================================================
-   YoPdfs — AI tools that run on-device
+   MiThinkBot — AI tools that run on-device
      Background remover : @imgly/background-removal (ONNX model in the browser)
      Passport photo     : Cropper.js + optional background replacement
      OCR                : Tesseract.js (WebAssembly)
@@ -64,7 +64,7 @@
         const cut = await removeBg(input, o.quality, modelStep(ctx, i * span, span));
         outs.push({ name: YP.baseName(files[i].name) + "-no-bg.png", blob: cut, cut, original: files[i] });
       }
-      return { outputs: outs, zipName: "yopdfs-no-background.zip", title: "Background removed!" };
+      return { outputs: outs, zipName: "mithinkbot-no-background.zip", title: "Background removed!" };
     },
     resultView(ws, wrap) {
       const first = ws.outputs[0];
@@ -196,7 +196,7 @@
           if (o.lines) { x.strokeStyle = "#B8B4C8"; x.lineWidth = 1; x.setLineDash([8, 6]); x.strokeRect(px - 0.5, py - 0.5, W + 1, H + 1); }
         }
         x.setLineDash([]); x.fillStyle = "#9A96AE"; x.font = "22px Arial";
-        x.fillText(`${rows * cols} × ${s ? s[1].replace(/ \(.*/, "") : "Custom"} ${wmm} × ${hmm} mm · print at 100% · YoPdfs`, margin, SH - 14);
+        x.fillText(`${rows * cols} × ${s ? s[1].replace(/ \(.*/, "") : "Custom"} ${wmm} × ${hmm} mm · print at 100% · MiThinkBot`, margin, SH - 14);
         const sheetBlob = await lib.toBlob(sheet, "image/jpeg", 0.95);
         outs.push({ name: `passport-sheet-${o.sheet}-${rows * cols}-copies.jpg`, blob: sheetBlob });
         // PDF version of the sheet at exact physical size

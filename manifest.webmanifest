@@ -1,6 +1,6 @@
 {
-  "name": "YoPdfs — PDF & Image Tools",
-  "short_name": "YoPdfs",
+  "name": "MiThinkBot — PDF & Image Tools",
+  "short_name": "MiThinkBot",
   "description": "Free, private PDF and image tools that run in your browser.",
   "start_url": "./",
   "scope": "./",

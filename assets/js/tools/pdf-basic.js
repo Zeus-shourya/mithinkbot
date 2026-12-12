@@ -1,5 +1,5 @@
 /* ==========================================================================
-   YoPdfs — core PDF tools (pdf-lib + PDF.js, all in-browser)
+   MiThinkBot — core PDF tools (pdf-lib + PDF.js, all in-browser)
    ========================================================================== */
 (function () {
   "use strict";
@@ -77,8 +77,8 @@
         }
         if (o.out !== "each") {
           ctx.progress(0.95, "Saving PDF…");
-          doc.setTitle(YP.baseName(files[0].name)); doc.setProducer("YoPdfs"); doc.setCreator("YoPdfs — yopdfs.com");
-          outs.push(pdfOut(await doc.save(), (files.length === 1 ? YP.baseName(files[0].name) : "yopdfs-images") + ".pdf"));
+          doc.setTitle(YP.baseName(files[0].name)); doc.setProducer("MiThinkBot"); doc.setCreator("MiThinkBot — mithinkbot.com");
+          outs.push(pdfOut(await doc.save(), (files.length === 1 ? YP.baseName(files[0].name) : "mithinkbot-images") + ".pdf"));
         }
         return outs;
       }
@@ -156,8 +156,8 @@
         await ctx.tick();
       }
       ctx.progress(0.95, "Saving…");
-      out.setProducer("YoPdfs"); out.setCreator("YoPdfs — yopdfs.com");
-      return [pdfOut(await out.save(), "yopdfs-merged.pdf")];
+      out.setProducer("MiThinkBot"); out.setCreator("MiThinkBot — mithinkbot.com");
+      return [pdfOut(await out.save(), "mithinkbot-merged.pdf")];
     }
   });
 
@@ -241,24 +241,27 @@
   YP.registerTool("compress-pdf", {
     actionLabel: "Compress PDF", preload: pdfPreload, optionsTitle: "Compression level",
     options: () =>
-      ui.seg("level", "", [["low", "Light"], ["rec", "Recommended"], ["high", "Strong"], ["max", "Maximum"]], "rec") +
+      ui.seg("level", "", [["low", "Light"], ["rec", "Recommended"], ["high", "Strong"], ["max", "Maximum"], ["target", "Target size"]], "rec") +
       `<div data-lv="low" hidden>${ui.note("Best quality. Re-compresses only very large images.")}</div>
        <div data-lv="rec">${ui.note("Great quality, much smaller. Text and vector graphics stay sharp and selectable.")}</div>
        <div data-lv="high" hidden>${ui.note("Smallest size while keeping text selectable. Images get softer.")}</div>
-       <div data-lv="max" hidden>${ui.note("Turns every page into an optimised image — best for scanned PDFs. Text will no longer be selectable.", true)}${ui.seg("mdpi", "Resolution", [["96", "96 DPI"], ["130", "130 DPI"], ["160", "160 DPI"]], "130")}</div>`,
+       <div data-lv="max" hidden>${ui.note("Turns every page into an optimised image — best for scanned PDFs. Text will no longer be selectable.", true)}${ui.seg("mdpi", "Resolution", [["96", "96 DPI"], ["130", "130 DPI"], ["160", "160 DPI"]], "130")}</div>
+       <div data-lv="target" hidden>${ui.input("target", "Make it smaller than (KB)", "500", 'type="number" min="20" step="1"', "e.g. 200 KB, 500 KB, 1024 = 1 MB. MiThinkBot tries the best quality that fits.")}</div>`,
     bind(ws, form) { const u = () => { const l = ui.read(form).level; $$("[data-lv]", form).forEach((d) => (d.hidden = d.dataset.lv !== l)); }; form.addEventListener("change", u); u(); },
+    validate: (f, o) => (o.level === "target" && !(+o.target >= 20) ? "Enter a target size of at least 20 KB." : null),
     async process(files, o, ctx) {
-      const outs = [];
+      const outs = [], notes = [];
       for (let i = 0; i < files.length; i++) {
         const f = files[i];
         const sub = (fr, t) => ctx.progress((i + fr) / files.length, (files.length > 1 ? `File ${i + 1}/${files.length} · ` : "") + t);
-        let bytesOut = o.level === "max" ? await rasterCompress(f, +o.mdpi, sub, ctx) : await smartCompress(f, LEVELS[o.level], sub, ctx);
+        let bytesOut = o.level === "target" ? await targetCompress(f, +o.target * 1024, sub, ctx, notes)
+          : o.level === "max" ? await rasterCompress(f, +o.mdpi, sub, ctx) : await smartCompress(f, LEVELS[o.level], sub, ctx);
         const better = bytesOut.length < f.size;
         outs.push({ name: YP.baseName(f.name) + "-compressed.pdf", blob: better ? lib.pdfBlob(bytesOut) : new Blob([await lib.buffer(f)], { type: "application/pdf" }), before: f.size });
       }
       const tot0 = files.reduce((a, f) => a + f.size, 0), tot1 = outs.reduce((a, o) => a + o.blob.size, 0);
       const pct = Math.round((1 - tot1 / tot0) * 100);
-      return { outputs: outs, title: pct > 0 ? `Your PDF is ${pct}% smaller!` : "Already well optimised", summary: `${YP.bytes(tot0)} → <b>${YP.bytes(tot1)}</b>` + (pct <= 0 ? " · try the Maximum level for scanned files" : "") };
+      return { outputs: outs, title: pct > 0 ? `Your PDF is ${pct}% smaller!` : "Already well optimised", summary: `${YP.bytes(tot0)} → <b>${YP.bytes(tot1)}</b>` + (notes.length ? " · " + notes.join(" ") : pct <= 0 ? " · try the Maximum level for scanned files" : "") };
     }
   });
 
@@ -367,11 +370,27 @@
       (await target.copyPages(doc, doc.getPageIndices())).forEach((p) => target.addPage(p));
       const t = doc.getTitle(); if (t) target.setTitle(t);
     }
-    target.setProducer("YoPdfs");
+    target.setProducer("MiThinkBot");
     return target.save({ useObjectStreams: true });
   }
 
-  async function rasterCompress(file, dpi, sub, ctx) {
+  /* try gentle → strong → page-image levels until the file fits under the target */
+  async function targetCompress(file, target, sub, ctx, notes) {
+    if (file.size <= target) { notes.push("Already under your target."); return new Uint8Array(await lib.buffer(file)); }
+    const steps = [["smart", LEVELS.low], ["smart", LEVELS.rec], ["smart", LEVELS.high], ["smart", { max: 800, q: 0.38 }], ["raster", 130, 0.6], ["raster", 100, 0.5], ["raster", 80, 0.42], ["raster", 60, 0.35]];
+    let best = null;
+    for (let k = 0; k < steps.length; k++) {
+      ctx.check();
+      const st = steps[k], part = (fr, t) => sub((k + fr) / steps.length, `Trying level ${k + 1} of ${steps.length} · ${t}`);
+      const out = st[0] === "smart" ? await smartCompress(file, st[1], part, ctx) : await rasterCompress(file, st[1], part, ctx, st[2]);
+      if (!best || out.length < best.length) best = out;
+      if (out.length <= target) { if (st[0] === "raster") notes.push("To reach this size pages were turned into images (text no longer selectable)."); return out; }
+    }
+    notes.push(`Couldn't get under ${YP.bytes(target)} without making it unreadable — this is the smallest version.`);
+    return best;
+  }
+
+  async function rasterCompress(file, dpi, sub, ctx, q = 0.6) {
     const PDFLib = await lib.pdfLib();
     let src;
     try { src = await lib.openPdfjs(file); } catch (e) { throw new Error(e.name === "PasswordException" ? "This PDF is password-protected — unlock it first." : e.message); }
@@ -382,13 +401,13 @@
       const page = await src.getPage(i);
       const vp = page.getViewport({ scale: 1 });
       const cv = await lib.renderPage(page, dpi / 72);
-      const jpg = await out.embedJpg(new Uint8Array(await (await lib.toBlob(cv, "image/jpeg", 0.6)).arrayBuffer()));
+      const jpg = await out.embedJpg(new Uint8Array(await (await lib.toBlob(cv, "image/jpeg", q)).arrayBuffer()));
       cv.width = cv.height = 0; page.cleanup();
       out.addPage([vp.width, vp.height]).drawImage(jpg, { x: 0, y: 0, width: vp.width, height: vp.height });
       await ctx.tick();
     }
     src.destroy();
-    out.setProducer("YoPdfs");
+    out.setProducer("MiThinkBot");
     return out.save();
   }
 

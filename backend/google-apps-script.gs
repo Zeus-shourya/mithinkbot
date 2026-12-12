@@ -1,5 +1,5 @@
 /**
- * YoPdfs backend for Google Sheets (Apps Script web app)
+ * MiThinkBot backend for Google Sheets (Apps Script web app)
  * -------------------------------------------------------
  * Same JSON protocol as server.py. Every signup, login, tool use, contact
  * message, newsletter and waitlist entry is written to this spreadsheet
@@ -27,7 +27,7 @@ var HEADERS = {
 };
 
 function doGet() {
-  return json_({ ok: true, backend: 'google-sheets', message: 'YoPdfs backend is running.' });
+  return json_({ ok: true, backend: 'google-sheets', message: 'MiThinkBot backend is running.' });
 }
 
 function doPost(e) {
@@ -136,7 +136,10 @@ function handle_(p) {
     case 'login': {
       var em = clean_(p.email, 120).toLowerCase();
       var u = userByEmail_(em);
-      if (!u || !checkPassword_(em, clean_(p.passHash, 80))) { append_('Logins', [t, em, 'failed login', dev, vid]); fail_('Wrong email or password.'); }
+      var cache = CacheService.getScriptCache(), fk = 'fail:' + em, fails = Number(cache.get(fk) || 0);
+      if (fails >= 8) fail_('Too many wrong attempts. Please wait 15 minutes or reset your password.');
+      if (!u || !checkPassword_(em, clean_(p.passHash, 80))) { cache.put(fk, String(fails + 1), 900); append_('Logins', [t, em, 'failed login', dev, vid]); fail_('Wrong email or password.'); }
+      cache.remove(fk);
       sheet_('Users').getRange(u.row, 9, 1, 2).setValues([[t, (Number(u.logins) || 0) + 1]]);
       append_('Logins', [t, em, 'login', dev, vid]);
       return { ok: true, token: newSession_(em), user: pub_(userByEmail_(em)) };
@@ -183,7 +186,7 @@ function handle_(p) {
       if (!validEmail_(ce) || !clean_(p.message)) fail_('Please add your email and a message.');
       append_('Contact', [t, clean_(p.name, 80), ce, clean_(p.subject, 120), clean_(p.message, 4000), me ? me.email : '']);
       var notify = PropertiesService.getScriptProperties().getProperty('NOTIFY_EMAIL');
-      if (notify) { try { MailApp.sendEmail(notify, 'YoPdfs contact: ' + clean_(p.subject, 80), clean_(p.message, 4000) + '\n\nFrom: ' + clean_(p.name, 80) + ' <' + ce + '>'); } catch (x) {} }
+      if (notify) { try { MailApp.sendEmail(notify, 'MiThinkBot contact: ' + clean_(p.subject, 80), clean_(p.message, 4000) + '\n\nFrom: ' + clean_(p.name, 80) + ' <' + ce + '>'); } catch (x) {} }
       return { ok: true };
     }
 
@@ -203,12 +206,17 @@ function handle_(p) {
 
     case 'reset_request': {
       var re = clean_(p.email, 120).toLowerCase();
-      if (userByEmail_(re)) {
+      var ru = userByEmail_(re);
+      if (ru) {
+        var rc = CacheService.getScriptCache();
+        if (rc.get('reset:' + re)) fail_('A code was just sent - please wait a minute before asking again.');
+        rc.put('reset:' + re, '1', 60);
         var code = ('00000' + Math.floor(Math.random() * 1e6)).slice(-6);
         var exp = Date.now() + 15 * 60000;
         var rr = findRow_('_Resets', 1, re);
         if (rr) sheet_('_Resets').getRange(rr, 2, 1, 2).setValues([["'" + code, exp]]); else append_('_Resets', [re, "'" + code, exp]);
-        MailApp.sendEmail(re, 'Your YoPdfs password reset code', 'Your reset code is ' + code + '. It expires in 15 minutes.\n\nIf you did not request this, you can ignore this email.');
+        rc.remove('tries:' + re);
+        sendResetEmail_(re, ru.name, code);
       }
       return { ok: true };
     }
@@ -217,7 +225,14 @@ function handle_(p) {
       var ce2 = clean_(p.email, 120).toLowerCase();
       var r2 = findRow_('_Resets', 1, ce2);
       var v2 = r2 ? sheet_('_Resets').getRange(r2, 1, 1, 3).getValues()[0] : null;
-      if (!v2 || String(v2[1]).replace(/^'/, '') !== String(p.code || '').trim() || Number(v2[2]) < Date.now()) fail_('That code is invalid or has expired.');
+      if (!v2 || Number(v2[2]) < Date.now()) fail_('That code is invalid or has expired.');
+      if (String(v2[1]).replace(/^'/, '') !== String(p.code || '').trim()) {
+        var tc = CacheService.getScriptCache(), tries = Number(tc.get('tries:' + ce2) || 0) + 1;
+        tc.put('tries:' + ce2, String(tries), 900);
+        if (tries >= 5) { sheet_('_Resets').deleteRow(r2); fail_('Too many wrong codes. Request a new code.'); }
+        fail_('That code is invalid or has expired.');
+      }
+      if (clean_(p.passHash, 80).length !== 64) fail_('Invalid password.');
       setPassword_(ce2, clean_(p.passHash, 80));
       sheet_('_Resets').deleteRow(r2);
       append_('Logins', [t, ce2, 'password reset', dev, vid]);
@@ -238,6 +253,24 @@ function handle_(p) {
     }
   }
   fail_('Unknown action.');
+}
+
+/** Branded password-reset email. It is sent FROM the Google account that deployed this script,
+ *  so deploy it from your brand Gmail (e.g. mithinkbot.help@gmail.com). */
+function sendResetEmail_(to, name, code) {
+  var first = String(name || 'there').split(' ')[0].replace(/[<>&"]/g, '');
+  var props = PropertiesService.getScriptProperties();
+  var site = props.getProperty('SITE_URL') || 'https://zeus-shourya.github.io/yopdfs/';
+  var brand = props.getProperty('BRAND') || 'MiThinkBot';
+  var html = '<div style="font-family:Segoe UI,Arial,sans-serif;background:#f5f0ff;padding:28px 10px"><div style="max-width:480px;margin:auto;background:#fff;border-radius:18px;overflow:hidden">' +
+    '<div style="background:linear-gradient(115deg,#541388,#8A3FFC 45%,#FF2E97);padding:20px 26px;color:#fff;font-size:22px;font-weight:800">' + brand + '</div>' +
+    '<div style="padding:26px;color:#1f1a3d"><p style="margin:0 0 12px;font-size:16px">Hi ' + first + ',</p>' +
+    '<p style="margin:0 0 18px;color:#4f4a72">Use this code to reset your ' + brand + ' password. It expires in 15 minutes.</p>' +
+    '<div style="font-size:34px;letter-spacing:10px;font-weight:800;text-align:center;padding:16px;border-radius:14px;background:#f5f0ff;color:#541388">' + code + '</div>' +
+    '<p style="margin:18px 0 0;font-size:13px;color:#827da3">Did not ask for this? Ignore this email - your password stays the same. Never share this code.</p></div>' +
+    '<div style="padding:14px 26px;border-top:1px solid #eee;font-size:12px;color:#827da3"><a href="' + site + '" style="color:#8A3FFC;text-decoration:none">' + brand + '</a> - free, private PDF &amp; image tools</div></div></div>';
+  MailApp.sendEmail({ to: to, subject: code + ' is your ' + brand + ' reset code', name: brand,
+    body: 'Your ' + brand + ' password reset code is ' + code + '. It expires in 15 minutes.\n\nIf you did not request this, ignore this email.\n\n' + site, htmlBody: html });
 }
 
 /** Run once from the editor (▶ Run → setup) to create all sheets. */

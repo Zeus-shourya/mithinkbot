@@ -1,5 +1,5 @@
 /* ==========================================================================
-   YoPdfs — account, pricing, contact and admin page logic
+   MiThinkBot — account, pricing, contact and admin page logic
    ========================================================================== */
 (function () {
   "use strict";
@@ -199,7 +199,7 @@
         ws["!autofilter"] = { ref: ws["!ref"] };
         XLSX.utils.book_append_sheet(wb, ws, n.slice(0, 31));
       });
-      XLSX.writeFile(wb, `YoPdfs-Data-${new Date().toISOString().slice(0, 10)}.xlsx`);
+      XLSX.writeFile(wb, `MiThinkBot-Data-${new Date().toISOString().slice(0, 10)}.xlsx`);
     });
   }
 })();

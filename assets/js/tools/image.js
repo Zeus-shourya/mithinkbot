@@ -1,5 +1,5 @@
 /* ==========================================================================
-   YoPdfs — image tools (Canvas API, all in-browser)
+   MiThinkBot — image tools (Canvas API, all in-browser)
    ========================================================================== */
 (function () {
   "use strict";
@@ -78,7 +78,7 @@
       }
       const a = files.reduce((s, f) => s + f.size, 0), b = outs.reduce((s, o) => s + o.blob.size, 0);
       const pct = Math.round((1 - b / a) * 100);
-      return { outputs: outs, zipName: "yopdfs-compressed-images.zip", title: pct > 0 ? `Saved ${pct}%!` : "Already optimised", summary: `${YP.bytes(a)} → <b>${YP.bytes(b)}</b>` };
+      return { outputs: outs, zipName: "mithinkbot-compressed-images.zip", title: pct > 0 ? `Saved ${pct}%!` : "Already optimised", summary: `${YP.bytes(a)} → <b>${YP.bytes(b)}</b>` };
     }
   });
 
@@ -122,7 +122,7 @@
         c.width = c.height = out.width = out.height = 0;
         await ctx.tick();
       }
-      return { outputs: outs, zipName: "yopdfs-resized-images.zip" };
+      return { outputs: outs, zipName: "mithinkbot-resized-images.zip" };
     }
   });
 
@@ -188,7 +188,7 @@
         outs.push({ name: YP.baseName(files[i].name) + ".png", blob: await lib.toBlob(c, "image/png") });
         c.width = c.height = 0; await ctx.tick();
       }
-      return { outputs: outs, zipName: "yopdfs-png.zip" };
+      return { outputs: outs, zipName: "mithinkbot-png.zip" };
     }
   });
   YP.registerTool("png-to-jpg", {
@@ -202,7 +202,7 @@
         outs.push({ name: YP.baseName(files[i].name) + ".jpg", blob: await lib.toBlob(c, "image/jpeg", o.q / 100), before: files[i].size });
         c.width = c.height = 0; await ctx.tick();
       }
-      return { outputs: outs, zipName: "yopdfs-jpg.zip" };
+      return { outputs: outs, zipName: "mithinkbot-jpg.zip" };
     }
   });
 

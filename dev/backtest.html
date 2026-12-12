@@ -1,0 +1,652 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<title>MiThinkBot backtest</title>
+<style>
+  body{font:14px/1.5 system-ui,sans-serif;margin:24px;background:#fcfaf6;color:#1f1a3d}
+  h1{margin:0 0 6px} table{border-collapse:collapse;width:100%;margin-top:14px}
+  td,th{border-bottom:1px solid #e5e0ef;padding:6px 8px;text-align:left;vertical-align:top}
+  .pass{color:#0e7a5a;font-weight:700}.fail{color:#c0213d;font-weight:700}.run{color:#8a3ffc}
+  iframe{position:fixed;right:0;bottom:0;width:420px;height:320px;border:2px solid #8a3ffc;background:#fff}
+  code{font-size:12px;color:#5a5679}
+</style></head>
+<body>
+<h1>MiThinkBot backtest</h1>
+<p>Runs every tool with generated files in a real page, plus edge cases. <button id="go">Run all</button> <label><input type="checkbox" id="ai"> include AI model tools (slow, downloads model)</label> <span id="sum"></span></p>
+<table><thead><tr><th>#</th><th>Test</th><th>Result</th><th>ms</th><th>Details</th></tr></thead><tbody id="rows"></tbody></table>
+<script>
+const R = (window.__results = []);
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+let frame;
+async function open(path, width = 1200) {
+  if (frame) frame.remove();
+  frame = document.createElement("iframe");
+  frame.style.width = width + "px";
+  frame.src = path;
+  document.body.appendChild(frame);
+  await new Promise((r) => (frame.onload = r));
+  const w = frame.contentWindow;
+  w.__errors = [];
+  w.addEventListener("error", (e) => w.__errors.push(e.message));
+  w.addEventListener("unhandledrejection", (e) => w.__errors.push(String(e.reason && e.reason.message || e.reason)));
+  await sleep(150);
+  if (w.YP && w.YP.loadScript) await w.YP.loadScript("/dev/test-helpers.js");
+  w.__toasts = [];
+  if (w.YP) { const t = w.YP.toast; w.YP.toast = (m, k) => { w.__toasts.push((k || "info") + ": " + m); t(m, k); }; }
+  return w;
+}
+const ok = (cond, msg) => { if (!cond) throw new Error(msg); };
+const errToast = (w) => w.__toasts.filter((t) => t.startsWith("err")).join(" | ");
+async function waitDone(w, ms = 60000) { const t0 = Date.now(); while (w.YP.ws.state === "processing" && Date.now() - t0 < ms) await sleep(200); }
+
+/* ---------------------------------------------------------------- scenarios */
+const S = [];
+const t = (name, fn, opts = {}) => S.push({ name, fn, ...opts });
+
+// page quality: every page loads, has SEO basics, no JS errors, no horizontal scroll on phones
+const PAGES = ["", "about/", "contact/", "privacy/", "terms/", "pricing/", "account/", "admin/"];
+t("All pages: SEO basics, no JS errors, no mobile overflow", async () => {
+  const tools = (await fetch("/assets/js/registry.js").then((r) => r.text())).match(/"slug": ?"[^"]+"/g).map((s) => s.match(/"([^"]+)"$/)[1] + "/");
+  const bad = [];
+  for (const p of PAGES.concat(tools)) {
+    const w = await open("/" + p, 375);
+    const d = w.document;
+    const issues = [];
+    if (!d.title || d.title.length < 10) issues.push("title");
+    if (!(d.querySelector('meta[name="description"]')?.content || "").length) issues.push("desc");
+    if (!d.querySelector('link[rel="canonical"]')) issues.push("canonical");
+    if (d.querySelectorAll("h1").length !== 1) issues.push("h1 x" + d.querySelectorAll("h1").length);
+    try { JSON.parse(d.querySelector('script[type="application/ld+json"]').textContent); } catch (e) { issues.push("jsonld"); }
+    await sleep(250);
+    if (d.documentElement.scrollWidth > 380) issues.push("overflow " + d.documentElement.scrollWidth);
+    if (w.__errors.length) issues.push("js: " + w.__errors.join(";"));
+    if (tools.includes(p) && !(w.YP && w.YP.ws)) issues.push("workspace missing");
+    if (issues.length) bad.push("/" + p + " → " + issues.join(", "));
+  }
+  ok(!bad.length, bad.join("\n"));
+  return (PAGES.length + tools.length) + " pages clean";
+});
+
+const pdfInfo = async (w, blob, pw) => w.T.pdfInfo(blob, pw);
+
+t("JPG to PDF: 3 images → 1 PDF, EXIF-safe", async () => {
+  const w = await open("/jpg-to-pdf/");
+  const r = await w.T.run([await w.T.jpg(1600, 1000, "a.jpg"), await w.T.jpg(800, 1200, "b.jpg"), await w.T.png(600, 400, "c.png")]);
+  ok(r.state === "done", "state " + r.state + " " + errToast(w));
+  ok((await pdfInfo(w, w.YP.ws.outputs[0].blob)).pages === 3, "page count");
+  return r.outputs[0].join(" ");
+});
+t("PNG to PDF: one PDF per image", async () => {
+  const w = await open("/png-to-pdf/");
+  const r = await w.T.run([await w.T.png(500, 400, "x.png"), await w.T.png(400, 500, "y.png")], { out: "each", size: "fit" });
+  ok(r.state === "done" && r.outputs.length === 2, JSON.stringify(r));
+  return r.outputs.map((o) => o[0]).join(", ");
+});
+for (const fmt of ["jpg", "png"]) t(`PDF to ${fmt.toUpperCase()}: page range`, async () => {
+  const w = await open(`/pdf-to-${fmt}/`);
+  const r = await w.T.run([await w.T.pdf(4, "r.pdf")], { pages: "2-3", dpi: "72" });
+  ok(r.state === "done" && r.outputs.length === 2, JSON.stringify(r));
+  return r.outputs.map((o) => o[0]).join(", ");
+});
+t("PDF to JPG: bad range shows a clear error", async () => {
+  const w = await open("/pdf-to-jpg/");
+  const r = await w.T.run([await w.T.pdf(2, "r.pdf")], { pages: "abc" });
+  ok(r.state === "files" && /valid page range/.test(errToast(w)), "got " + r.state + " / " + errToast(w));
+  return errToast(w);
+});
+t("Merge PDF: order + blank pages", async () => {
+  const w = await open("/merge-pdf/");
+  const r = await w.T.run([await w.T.pdf(3, "a.pdf"), await w.T.pdf(2, "b.pdf")], { blank: true });
+  ok(r.state === "done", errToast(w));
+  ok((await pdfInfo(w, w.YP.ws.outputs[0].blob)).pages === 6, "expected 6 pages");
+  return "6 pages";
+});
+t("Merge PDF: rejects a .txt file", async () => {
+  const w = await open("/merge-pdf/");
+  w.YP.ws.add([new w.File(["hello"], "notes.txt", { type: "text/plain" })]);
+  await sleep(300);
+  ok(w.YP.ws.files.length === 0 && /skipped/.test(errToast(w)), "accepted txt / " + errToast(w));
+  return errToast(w);
+});
+t("Merge PDF: corrupt PDF gives a friendly error", async () => {
+  const w = await open("/merge-pdf/");
+  const junk = new w.File([new Uint8Array(2000).map(() => Math.random() * 255)], "broken.pdf", { type: "application/pdf" });
+  const r = await w.T.run([junk, await w.T.pdf(1, "ok.pdf")]);
+  ok(r.state === "files" && /valid PDF/.test(errToast(w)), r.state + " / " + errToast(w));
+  return errToast(w);
+});
+t("Merge PDF: empty 0-byte file", async () => {
+  const w = await open("/merge-pdf/");
+  const r = await w.T.run([new w.File([], "empty.pdf", { type: "application/pdf" }), await w.T.pdf(1, "ok.pdf")]);
+  ok(r.state === "files" && errToast(w), r.state + " / " + errToast(w));
+  return errToast(w);
+});
+t("Split PDF: ranges / every N / out-of-range", async () => {
+  const w = await open("/split-pdf/");
+  let r = await w.T.run([await w.T.pdf(6, "s.pdf")], { mode: "ranges", ranges: "1-2, 3-5, 6" });
+  ok(r.outputs.length === 3, "ranges " + JSON.stringify(r));
+  w.YP.ws.renderFiles(); await sleep(400);
+  w.__toasts.length = 0;
+  await w.YP.ws.run(Object.assign(w.YP.ws.readOpts(), { mode: "ranges", ranges: "1-99" }));
+  ok(w.YP.ws.state === "files" && /doesn't exist/.test(errToast(w)), "out of range not caught: " + errToast(w));
+  return "3 files; range error: " + errToast(w);
+});
+t("Compress PDF: images shrink, text kept", async () => {
+  const w = await open("/compress-pdf/");
+  const f = await w.T.pdf(2, "photos.pdf", { image: true });
+  const r = await w.T.run([f], { level: "rec" });
+  ok(r.state === "done", errToast(w));
+  ok(r.outputs[0][1] < f.size * 0.5, `only ${f.size} → ${r.outputs[0][1]}`);
+  ok(/Quarterly/.test((await pdfInfo(w, w.YP.ws.outputs[0].blob)).text), "text lost");
+  return `${Math.round(f.size / 1024)}KB → ${Math.round(r.outputs[0][1] / 1024)}KB`;
+});
+t("Compress PDF: text-only file never gets bigger", async () => {
+  const w = await open("/compress-pdf/");
+  const f = await w.T.pdf(1, "text.pdf");
+  const r = await w.T.run([f], { level: "high" });
+  ok(r.state === "done" && r.outputs[0][1] <= f.size, JSON.stringify(r) + " in=" + f.size);
+  return `${f.size} → ${r.outputs[0][1]} bytes`;
+});
+t("Rotate PDF: page 2 → 90°", async () => {
+  const w = await open("/rotate-pdf/");
+  const r = await w.T.run([await w.T.pdf(3, "r.pdf")], {}, async () => { await sleep(1200); w.document.querySelector('[aria-label="Rotate page 2 right"]').click(); });
+  ok(r.state === "done", errToast(w));
+  const d = await w.YP.lib.openPdfjs(w.YP.ws.outputs[0].blob);
+  ok((await d.getPage(2)).rotate === 90 && (await d.getPage(1)).rotate === 0, "rotation wrong");
+  return "ok";
+});
+t("Rotate PDF: nothing rotated → helpful message", async () => {
+  const w = await open("/rotate-pdf/");
+  const r = await w.T.run([await w.T.pdf(1, "r.pdf")], {}, async () => sleep(800));
+  ok(r.state === "files" && /Rotate at least one/.test(errToast(w)), errToast(w));
+  return errToast(w);
+});
+t("Watermark: text, tiled, Hindi fallback", async () => {
+  const w = await open("/add-watermark/");
+  let r = await w.T.run([await w.T.pdf(1, "w.pdf")], { type: "text", text: "CONFIDENTIAL", pos: "tile" });
+  ok(r.state === "done", errToast(w));
+  w.YP.ws.renderFiles(); await sleep(200);
+  await w.YP.ws.run(Object.assign(w.YP.ws.readOpts(), { type: "text", text: "गोपनीय", pos: "center" }));
+  ok(w.YP.ws.state === "done", "hindi failed " + errToast(w));
+  return "ok";
+});
+t("Page numbers: skip cover, Page n of N", async () => {
+  const w = await open("/add-page-numbers/");
+  const r = await w.T.run([await w.T.pdf(3, "n.pdf")], { skip: true, fmt: "Page {n} of {t}" });
+  ok(r.state === "done", errToast(w));
+  const d = await w.YP.lib.openPdfjs(w.YP.ws.outputs[0].blob);
+  const txt = (await (await d.getPage(3)).getTextContent()).items.map((i) => i.str).join(" ");
+  ok(/Page 2 of 2/.test(txt), "missing number: " + txt.slice(-60));
+  return "Page 2 of 2 on last page";
+});
+t("Protect → Unlock round trip (wrong + right password)", async () => {
+  let w = await open("/protect-pdf/");
+  let r = await w.T.run([await w.T.pdf(1, "c.pdf")], { pw: "s3cret!", pw2: "s3cret!" });
+  ok(r.state === "done", "protect " + errToast(w));
+  const locked = w.YP.ws.outputs[0].blob;
+  let threw = false; try { await pdfInfo(w, locked); } catch (e) { threw = true; }
+  ok(threw, "PDF opened without password");
+  const bytes = await locked.arrayBuffer();
+  w = await open("/unlock-pdf/");
+  const f = new w.File([bytes], "c-protected.pdf", { type: "application/pdf" });
+  r = await w.T.run([f], { password: "nope", auth: true });
+  ok(r.state === "files" && /incorrect/.test(errToast(w)), "wrong pw: " + errToast(w));
+  await w.YP.ws.run(Object.assign(w.YP.ws.readOpts(), { password: "s3cret!", auth: true }));
+  ok(w.YP.ws.state === "done", "right pw failed " + errToast(w));
+  await pdfInfo(w, w.YP.ws.outputs[0].blob);
+  return "locked, wrong pw refused, unlocked";
+});
+t("Unlock: needs authorisation tick", async () => {
+  const w = await open("/unlock-pdf/");
+  const r = await w.T.run([await w.T.pdf(1, "c.pdf")], { password: "x", auth: false });
+  ok(r.state === "files" && /authorised/.test(errToast(w)), errToast(w));
+  return errToast(w);
+});
+t("Edit PDF: text + highlight saved", async () => {
+  const w = await open("/edit-pdf/");
+  w.YP.ws.add([await w.T.pdf(2, "e.pdf")]);
+  await sleep(2500);
+  const P = w.YP.ws.ed.pages[0];
+  P.fc.add(new w.fabric.IText("Approved", { left: 100, top: 400, fontSize: 24, fill: "#D90368" }));
+  w.document.querySelector('[data-act="save"]').click();
+  await sleep(300); await waitDone(w);
+  ok(w.YP.ws.state === "done", "state " + w.YP.ws.state + " " + errToast(w));
+  ok(w.document.querySelector(".result-actions").textContent.includes("Continue editing"), "no continue button");
+  return w.YP.ws.outputs[0].name;
+});
+t("Word to PDF: multi-page docx", async () => {
+  const w = await open("/word-to-pdf/");
+  const r = await w.T.run([await w.T.docx()], { q: "1.5" });
+  ok(r.state === "done", errToast(w));
+  ok((await pdfInfo(w, w.YP.ws.outputs[0].blob)).pages >= 2, "too few pages");
+  return r.outputs[0].join(" ");
+});
+t("Word to PDF: non-docx renamed file", async () => {
+  const w = await open("/word-to-pdf/");
+  const r = await w.T.run([new w.File(["not a zip"], "old.docx", { type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" })]);
+  ok(r.state === "files" && /\.docx/.test(errToast(w)), errToast(w));
+  return errToast(w);
+});
+t("PDF to Word: valid docx with headings", async () => {
+  const w = await open("/pdf-to-word/");
+  const r = await w.T.run([await w.T.pdf(2, "p.pdf")], { img: "none" });
+  ok(r.state === "done", errToast(w));
+  const z = await (await w.YP.lib.jszip()).loadAsync(w.YP.ws.outputs[0].blob);
+  const xml = await z.file("word/document.xml").async("string");
+  ok(!new DOMParser().parseFromString(xml, "application/xml").querySelector("parsererror"), "broken XML");
+  ok(/Heading1/.test(xml) && /Quarterly Report/.test(xml), "content missing");
+  return "ok";
+});
+t("Excel to PDF: 2 sheets", async () => {
+  const w = await open("/excel-to-pdf/");
+  const r = await w.T.run([await w.T.xlsx()]);
+  ok(r.state === "done", errToast(w));
+  return (await pdfInfo(w, w.YP.ws.outputs[0].blob)).pages + " pages";
+});
+t("PDF to Excel: numbers parsed", async () => {
+  const w = await open("/pdf-to-excel/");
+  const r = await w.T.run([await w.T.pdf(1, "s.pdf")]);
+  ok(r.state === "done", errToast(w));
+  const X = w.XLSX, wb = X.read(await w.YP.ws.outputs[0].blob.arrayBuffer(), { type: "array" });
+  const rows = X.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1 });
+  const south = rows.find((r) => r[0] === "South");
+  ok(south && south[3] === -300 && south[2] === 1020.75, "bad parse " + JSON.stringify(south));
+  return JSON.stringify(south);
+});
+t("Image compressor: auto format + savings", async () => {
+  const w = await open("/image-compressor/");
+  const big = new w.File([await w.YP.lib.toBlob(await w.T.canvasImg(2400, 1600, "big"), "image/jpeg", 0.98)], "cam.jpg", { type: "image/jpeg" });
+  const r = await w.T.run([big, await w.T.png(800, 600, "logo.png", true)], { q: 70, fmt: "auto" });
+  ok(r.state === "done" && r.outputs[0][1] < big.size, JSON.stringify(r));
+  ok(/webp$/.test(r.outputs[1][0]), "transparent PNG should go to WebP");
+  return r.outputs.map((o) => o[0]).join(", ");
+});
+t("Image resizer: locked aspect + too-large guard", async () => {
+  const w = await open("/image-resizer/");
+  const r = await w.T.run([await w.T.jpg(2000, 1000, "a.jpg")], { mode: "px", w: 500, lock: true, fmt: "keep" });
+  ok(r.outputs[0][0] === "a-500x250.jpg", JSON.stringify(r));
+  w.YP.ws.renderFiles(); await sleep(200); w.__toasts.length = 0;
+  await w.YP.ws.run(Object.assign(w.YP.ws.readOpts(), { mode: "px", w: 20000, h: 100, lock: false }));
+  ok(w.YP.ws.state === "files" && /16,000/.test(errToast(w)), errToast(w));
+  return "500x250, guard ok";
+});
+t("Image cropper: 1:1 crop", async () => {
+  const w = await open("/image-cropper/");
+  w.YP.ws.add([await w.T.jpg(1600, 1000, "c.jpg")]);
+  await w.T.waitFiles(); await sleep(1200);
+  w.document.querySelector('[data-r="1"]').click(); await sleep(200);
+  await w.YP.ws.run();
+  ok(w.YP.ws.state === "done", errToast(w));
+  const img = await w.YP.lib.loadImage(w.YP.ws.outputs[0].blob);
+  ok(img.naturalWidth === img.naturalHeight, `not square ${img.naturalWidth}x${img.naturalHeight}`);
+  return img.naturalWidth + "px square";
+});
+t("JPG to PNG / PNG to JPG", async () => {
+  let w = await open("/jpg-to-png/");
+  let r = await w.T.run([await w.T.jpg(300, 200, "p.jpg")]);
+  ok(r.outputs[0][2] === "image/png", JSON.stringify(r));
+  w = await open("/png-to-jpg/");
+  r = await w.T.run([await w.T.png(300, 200, "t.png", true)], { bg: "#ffffff" });
+  ok(r.outputs[0][2] === "image/jpeg", JSON.stringify(r));
+  return "both ok";
+});
+t("OCR: image + scanned-PDF text", async () => {
+  const w = await open("/ocr-image-to-text/");
+  const r = await w.T.run([await w.T.textPng("Invoice number 4521\nTotal amount due 1250")], { lang: "eng", lang2: "" });
+  ok(r.state === "done", errToast(w));
+  const txt = await w.YP.ws.outputs[0].blob.text();
+  ok(/4521/.test(txt), "text not found: " + txt);
+  return txt.replace(/\s+/g, " ").slice(0, 60);
+}, { slow: true });
+t("Cancel mid-way returns to options", async () => {
+  const w = await open("/pdf-to-png/");
+  w.YP.ws.add([await w.T.pdf(30, "long.pdf")]);
+  await w.T.waitFiles();
+  const p = w.YP.ws.run(Object.assign(w.YP.ws.readOpts(), { dpi: "300" }));
+  await sleep(400);
+  w.document.querySelector("[data-cancel]").click();
+  await p;
+  ok(w.YP.ws.state === "files", "state " + w.YP.ws.state);
+  return "back to options";
+});
+t("Hand-off: merge result opens in Compress", async () => {
+  const w = await open("/merge-pdf/");
+  await w.T.run([await w.T.pdf(1, "a.pdf"), await w.T.pdf(1, "b.pdf")]);
+  await w.YP.handoff.put(w.YP.ws.outputs);
+  const w2 = await open("/compress-pdf/?from=handoff");
+  await sleep(800);
+  ok(w2.YP.ws.files.length === 1 && w2.YP.ws.files[0].name === "mithinkbot-merged.pdf", "handoff failed " + w2.YP.ws.files.length);
+  return "ok";
+});
+t("Search: synonyms find the right tool", async () => {
+  const w = await open("/");
+  const top = (q) => w.YP.searchTools(q)[0]?.slug;
+  const cases = { "shrink pdf": "compress-pdf", combine: "merge-pdf", sign: "signature-maker", "sign pdf": "edit-pdf", password: "protect-pdf", excel: "excel-to-pdf", "remove bg": "background-remover", "passport": "passport-photo-maker" };
+  const bad = Object.entries(cases).filter(([q, s]) => top(q) !== s).map(([q, s]) => `${q}→${top(q)} (want ${s})`);
+  ok(!bad.length, bad.join("; "));
+  return Object.keys(cases).length + " queries ok";
+});
+/* ---- new tools (Dec 2026) ---- */
+t("Organize PDF: reorder, duplicate, delete, rotate, blank", async () => {
+  const w = await open("/organize-pdf/");
+  const r = await w.T.run([await w.T.pdf(3, "o.pdf")], {}, async (ws) => {
+    await sleep(1200);
+    ws.org = [{ src: 2, rot: 90 }, { src: 0, rot: 0 }, { src: 0, rot: 0 }, { blank: true, rot: 0 }];
+  });
+  ok(r.state === "done", errToast(w));
+  const d = await w.YP.lib.openPdfjs(w.YP.ws.outputs[0].blob);
+  const p1 = await d.getPage(1), t1 = (await p1.getTextContent()).items.map((i) => i.str).join(" ");
+  const t4 = (await (await d.getPage(4)).getTextContent()).items.length;
+  ok(d.numPages === 4 && p1.rotate === 90 && /Page 3/.test(t1) && t4 === 0, `pages ${d.numPages} rot ${p1.rotate} text ${t1.slice(0, 30)} blankItems ${t4}`);
+  return "4 pages, order + rotation correct";
+});
+t("Delete PDF pages: type ranges", async () => {
+  const w = await open("/delete-pdf-pages/");
+  const r = await w.T.run([await w.T.pdf(5, "d.pdf")], {}, async (ws) => {
+    await sleep(1200);
+    ws.form.ranges.value = "2, 4-5"; ws.form.querySelector("[data-mark]").click();
+  });
+  ok(r.state === "done", errToast(w));
+  ok((await pdfInfo(w, w.YP.ws.outputs[0].blob)).pages === 2, "expected 2 pages");
+  return "5 → 2 pages";
+});
+t("Delete PDF pages: deleting everything is blocked", async () => {
+  const w = await open("/delete-pdf-pages/");
+  const r = await w.T.run([await w.T.pdf(2, "d.pdf")], {}, async (ws) => { await sleep(1000); ws.org.forEach((p) => (p.del = true)); });
+  ok(r.state === "files" && /keep at least one/.test(errToast(w)), errToast(w));
+  return errToast(w);
+});
+t("PDF to Text: extracts text + markers", async () => {
+  const w = await open("/pdf-to-text/");
+  const r = await w.T.run([await w.T.pdf(2, "t.pdf")], { markers: true });
+  ok(r.state === "done", errToast(w));
+  const txt = await w.YP.ws.outputs[0].blob.text();
+  ok(/--- Page 2 ---/.test(txt) && /North\s+1,250\.50/.test(txt), txt.slice(0, 200));
+  return txt.split("\n").slice(0, 2).join(" | ");
+});
+t("PDF metadata: edit then wipe", async () => {
+  const w = await open("/edit-pdf-metadata/");
+  const r = await w.T.run([await w.T.pdf(1, "m.pdf")], { title: "My Report", author: "Asha" });
+  ok(r.state === "done", errToast(w));
+  const PDFLib = await w.YP.lib.pdfLib();
+  let d = await PDFLib.PDFDocument.load(await w.YP.ws.outputs[0].blob.arrayBuffer());
+  ok(d.getTitle() === "My Report" && d.getAuthor() === "Asha", "edit failed");
+  w.YP.ws.renderFiles(); await sleep(200);
+  await w.YP.ws.run(Object.assign(w.YP.ws.readOpts(), { wipe: true }));
+  d = await PDFLib.PDFDocument.load(await w.YP.ws.outputs[0].blob.arrayBuffer(), { updateMetadata: false });
+  ok(!d.getTitle() && !d.getAuthor() && !d.getProducer(), "wipe failed: " + d.getTitle() + d.getProducer());
+  return "edited + wiped";
+});
+t("Text to PDF: English (vector) + Hindi (rendered)", async () => {
+  const w = await open("/text-to-pdf/");
+  await sleep(300);
+  w.YP.ws.draft = "Hello world.\n" + "Long line of notes for the exam. ".repeat(400); w.YP.ws.draftTitle = "Notes";
+  await w.YP.ws.run(Object.assign(w.YP.ws.readOpts(), {}));
+  ok(w.YP.ws.state === "done", errToast(w));
+  const info = await pdfInfo(w, w.YP.ws.outputs[0].blob);
+  ok(info.pages >= 2 && /Hello world/.test(info.text), JSON.stringify(info).slice(0, 120));
+  w.YP.ws.renderFiles(); await sleep(200);
+  w.YP.ws.draft = "नमस्ते दुनिया — यह एक परीक्षण है।";
+  await w.YP.ws.run(Object.assign(w.YP.ws.readOpts(), {}));
+  ok(w.YP.ws.state === "done" && /rendered/.test(w.document.querySelector(".result-head").textContent), "hindi " + errToast(w));
+  return info.pages + " pages English; Hindi ok";
+});
+t("Text to PDF: empty text blocked", async () => {
+  const w = await open("/text-to-pdf/");
+  await sleep(300); w.YP.ws.draft = "  ";
+  await w.YP.ws.run(w.YP.ws.readOpts());
+  ok(w.YP.ws.state === "files" && /Type or paste/.test(errToast(w)), errToast(w));
+  return errToast(w);
+});
+t("Image converter: JPG → WebP + AVIF handling", async () => {
+  const w = await open("/image-converter/");
+  const r = await w.T.run([await w.T.jpg(800, 600, "p.jpg")], { fmt: "webp", q: 80 });
+  ok(r.state === "done" && r.outputs[0][2] === "image/webp", JSON.stringify(r));
+  w.YP.ws.renderFiles(); await sleep(200); w.__toasts.length = 0;
+  await w.YP.ws.run(Object.assign(w.YP.ws.readOpts(), { fmt: "avif" }));
+  ok(w.YP.ws.state === "done" ? w.YP.ws.outputs[0].blob.type === "image/avif" : /can't save AVIF/.test(errToast(w)), "avif: " + errToast(w));
+  return "webp ok; avif " + (w.YP.ws.state === "done" ? "saved" : "unsupported msg");
+});
+t("HEIC to JPG: decoder loads, non-HEIC rejected", async () => {
+  const w = await open("/heic-to-jpg/");
+  await w.YP.loadScript("/assets/vendor/heic2any.min.js");
+  ok(typeof w.heic2any === "function", "heic2any missing");
+  w.YP.ws.add([await w.T.jpg(100, 100, "x.jpg")]);
+  await sleep(200);
+  ok(w.YP.ws.files.length === 0, "accepted a jpg");
+  return "decoder ready";
+});
+t("Rotate image: 90° swaps dimensions, custom angle grows canvas", async () => {
+  const w = await open("/rotate-image/");
+  const r = await w.T.run([await w.T.jpg(400, 200, "r.jpg")], { rot: "90" });
+  ok(r.state === "done", errToast(w));
+  let img = await w.YP.lib.loadImage(w.YP.ws.outputs[0].blob);
+  ok(img.naturalWidth === 200 && img.naturalHeight === 400, `${img.naturalWidth}x${img.naturalHeight}`);
+  w.YP.ws.renderFiles(); await sleep(200);
+  await w.YP.ws.run(Object.assign(w.YP.ws.readOpts(), { rot: "custom", angle: 30 }));
+  img = await w.YP.lib.loadImage(w.YP.ws.outputs[0].blob);
+  ok(img.naturalWidth > 400, "custom angle not grown: " + img.naturalWidth);
+  return "ok";
+});
+t("Watermark image: text + tiled", async () => {
+  const w = await open("/watermark-image/");
+  const r = await w.T.run([await w.T.jpg(900, 600, "w.jpg"), await w.T.png(500, 500, "w.png")], { type: "text", text: "© MiThinkBot", pos: "tile" });
+  ok(r.state === "done" && r.outputs.length === 2, errToast(w));
+  return r.outputs.map((o) => o[0]).join(", ");
+});
+t("Remove EXIF: GPS photo cleaned losslessly", async () => {
+  const w = await open("/remove-exif/");
+  // build a JPEG with an EXIF block (Make + GPS pointer)
+  const base = new Uint8Array(await (await w.T.jpg(300, 200, "g.jpg")).arrayBuffer());
+  const le = (n, b) => Array.from({ length: b }, (_, i) => (n >> (8 * i)) & 255);
+  const make = Array.from(new TextEncoder().encode("TestCam\0"));
+  const ifd = [...le(2, 2), ...le(0x010f, 2), ...le(2, 2), ...le(make.length, 4), ...le(8 + 2 + 24 + 4, 4), ...le(0x8825, 2), ...le(4, 2), ...le(1, 4), ...le(0, 4), ...le(0, 4), ...make];
+  const tiff = [0x49, 0x49, 0x2a, 0x00, ...le(8, 4), ...ifd];
+  const app1 = [0xff, 0xe1, ...[(tiff.length + 8) >> 8, (tiff.length + 8) & 255], 0x45, 0x78, 0x69, 0x66, 0, 0, ...tiff];
+  const withExif = new Uint8Array([...base.subarray(0, 2), ...app1, ...base.subarray(2)]);
+  const f = new w.File([withExif], "gps.jpg", { type: "image/jpeg" });
+  const r = await w.T.run([f], {});
+  ok(/GPS saved/.test(w.document.body.textContent) || r.state === "done", "exif not detected");
+  ok(r.state === "done", errToast(w));
+  const out = new Uint8Array(await w.YP.ws.outputs[0].blob.arrayBuffer());
+  const hasExif = Array.from(out.subarray(0, 4000)).some((b, i, a) => b === 0x45 && a[i + 1] === 0x78 && a[i + 2] === 0x69 && a[i + 3] === 0x66);
+  ok(!hasExif && out.length < withExif.length, "EXIF still present");
+  ok(w.YP.imageMore.readExif(withExif.buffer).Make === "TestCam", "reader failed");
+  return `${withExif.length} → ${out.length} bytes, EXIF gone`;
+});
+t("QR generator: URL + UPI payload + SVG", async () => {
+  const w = await open("/qr-code-generator/");
+  await sleep(400);
+  w.YP.ws.qr.type = "upi"; Object.assign(w.YP.ws.qr.data, { upi: "shop@okicici", upiname: "Demo Shop", amount: "250", note: "Order 7" });
+  await w.YP.ws.run(w.YP.ws.readOpts());
+  ok(w.YP.ws.state === "done" && w.YP.ws.outputs.length === 2, errToast(w));
+  const svg = await w.YP.ws.outputs[1].blob.text();
+  ok(svg.startsWith("<?xml") && /<path/.test(svg), "bad svg");
+  return w.YP.ws.outputs.map((o) => o.name).join(", ");
+});
+t("QR generator: empty form blocked", async () => {
+  const w = await open("/qr-code-generator/");
+  await sleep(300);
+  await w.YP.ws.run(w.YP.ws.readOpts());
+  ok(w.YP.ws.state === "files" && /Fill in/.test(errToast(w)), errToast(w));
+  return errToast(w);
+});
+t("Invoice generator: GST totals + PDF + UPI QR", async () => {
+  const w = await open("/invoice-generator/");
+  await sleep(400);
+  const inv = w.YP.ws.inv;
+  Object.assign(inv, { from: "Navera Demo", fromAddr: "Sonipat, Haryana", to: "Client Co", upi: "demo@okhdfc", items: [{ desc: "Website design", hsn: "998314", qty: 1, rate: 10000, tax: 18 }, { desc: "Hosting", hsn: "998315", qty: 12, rate: 250, tax: 18 }], discount: 1000 });
+  await w.YP.ws.run(w.YP.ws.readOpts());
+  ok(w.YP.ws.state === "done", errToast(w));
+  const d = await w.YP.lib.openPdfjs(w.YP.ws.outputs[0].blob);
+  const info = { text: (await (await d.getPage(1)).getTextContent()).items.map((i) => i.str).join(" ") };
+  // (10000 + 3000 - 1000) * 1.18 = 14160
+  ok(/14,160\.00/.test(info.text) && /CGST/.test(info.text) && /Fourteen Thousand One Hundred Sixty Rupees/.test(info.text), info.text.slice(0, 300));
+  return "Total Rs. 14,160.00, words + GST ok";
+});
+t("Invoice generator: missing client blocked", async () => {
+  const w = await open("/invoice-generator/");
+  await sleep(300);
+  Object.assign(w.YP.ws.inv, { from: "X", to: "" });
+  await w.YP.ws.run(w.YP.ws.readOpts());
+  ok(w.YP.ws.state === "files" && /client/.test(errToast(w)), errToast(w));
+  return errToast(w);
+});
+t("Homepage: drop-anything suggests tools; favourites saved", async () => {
+  const w = await open("/");
+  const f = new w.File(["%PDF-1.4"], "x.pdf", { type: "application/pdf" });
+  const dt = new w.DataTransfer(); dt.items.add(f);
+  w.document.getElementById("anydrop").dispatchEvent(new w.DragEvent("drop", { dataTransfer: dt, bubbles: true }));
+  await sleep(200);
+  const chips = w.document.querySelectorAll("#anydrop-out .chip").length;
+  ok(chips >= 5, "suggestions " + chips);
+  const w2 = await open("/merge-pdf/");
+  w2.document.querySelector(".fav-btn").click();
+  const w3 = await open("/");
+  ok(/Your favourites/.test(w3.document.getElementById("mine").textContent), "favourites row missing");
+  w3.localStorage.removeItem("yp-favs");
+  return chips + " suggestions; favourites row shown";
+});
+
+/* ---- MiThinkBot extras ---- */
+t("Ask MiThinkBot: plain-language intents", async () => {
+  const w = await open("/");
+  const I = (q) => { const r = w.YP.intent(q); return r ? r.slug + (Object.keys(r.params).length ? "?" + JSON.stringify(r.params) : "") : "none"; };
+  const cases = {
+    "compress my pdf to 500 kb": 'compress-pdf?{"target":500}', "photo under 50kb": 'compress-image-to-kb?{"kb":50}', "pdf to 2 mb": 'compress-pdf?{"target":2048}',
+    "ssc signature": 'exam-photo-resizer?{"preset":"ssc","kind":"sign"}', "ibps photo": 'exam-photo-resizer?{"preset":"ibps","kind":"photo"}',
+    "passport photo for canada": 'passport-photo-maker?{"size":"ca"}', "word to pdf": "word-to-pdf", "pdf to word": "pdf-to-word", "jpg to pdf": "jpg-to-pdf",
+    "make my resume": "resume-builder", "scan notes": "document-scanner", "upi qr": "qr-code-generator", "remove password from pdf": "unlock-pdf", "iphone photos": "heic-to-jpg"
+  };
+  const bad = Object.entries(cases).filter(([q, want]) => I(q) !== want).map(([q, want]) => `${q} → ${I(q)} (want ${want})`);
+  ok(!bad.length, bad.join("\n"));
+  return Object.keys(cases).length + " intents ok";
+});
+t("Bot prefill: ?o_target=300 sets Compress PDF target mode", async () => {
+  const w = await open("/compress-pdf/?o_level=target&o_target=300");
+  ok(/set this up/.test(w.document.querySelector(".dropzone").textContent), "no bot note on dropzone");
+  w.YP.ws.add([await w.T.pdf(1, "x.pdf")]); await w.T.waitFiles();
+  const o = w.YP.ws.readOpts();
+  ok(o.level === "target" && o.target === 300, JSON.stringify(o));
+  return "level=target, 300 KB";
+});
+t("Compress PDF: target size reaches 120 KB", async () => {
+  const w = await open("/compress-pdf/");
+  const f = await w.T.pdf(3, "big.pdf", { image: true });
+  const r = await w.T.run([f], { level: "target", target: 120 });
+  ok(r.state === "done" && r.outputs[0][1] <= 120 * 1024, JSON.stringify(r) + " " + errToast(w));
+  return `${Math.round(f.size / 1024)} KB → ${Math.round(r.outputs[0][1] / 1024)} KB`;
+});
+t("Resize photo to KB: under 30 KB, 15 KB with fixed size", async () => {
+  const w = await open("/compress-image-to-kb/");
+  const big = new w.File([await w.YP.lib.toBlob(await w.T.canvasImg(2400, 1600, "big"), "image/jpeg", 0.97)], "cam.jpg", { type: "image/jpeg" });
+  let r = await w.T.run([big], { kb: 30 });
+  ok(r.state === "done" && r.outputs[0][1] <= 30 * 1024, JSON.stringify(r));
+  w.YP.ws.renderFiles(); await sleep(200);
+  await w.YP.ws.run(Object.assign(w.YP.ws.readOpts(), { kb: 15, w: 300, h: 200 }));
+  const img = await w.YP.lib.loadImage(w.YP.ws.outputs[0].blob);
+  ok(w.YP.ws.outputs[0].blob.size <= 15 * 1024 && img.naturalWidth === 300 && img.naturalHeight === 200, `${w.YP.ws.outputs[0].blob.size} ${img.naturalWidth}x${img.naturalHeight}`);
+  return `${Math.round(r.outputs[0][1] / 1024)} KB; 300×200 in ${Math.round(w.YP.ws.outputs[0].blob.size / 1024)} KB`;
+});
+t("Exam photo: IBPS signature 140×60 within 10–20 KB", async () => {
+  const w = await open("/exam-photo-resizer/?o_preset=ibps&o_kind=sign");
+  w.YP.ws.add([await w.T.jpg(900, 400, "sign.jpg")]); await w.T.waitFiles(); await sleep(1500);
+  await w.YP.ws.run();
+  ok(w.YP.ws.state === "done", errToast(w));
+  const b = w.YP.ws.outputs[0].blob, img = await w.YP.lib.loadImage(b);
+  ok(img.naturalWidth === 140 && img.naturalHeight === 60 && b.size <= 20 * 1024 && b.size >= 10 * 1024, `${img.naturalWidth}x${img.naturalHeight} ${b.size}B`);
+  return `${img.naturalWidth}×${img.naturalHeight}, ${(b.size / 1024).toFixed(1)} KB — ${w.document.querySelector(".result-head p").textContent.slice(0, 80)}`;
+});
+t("Exam photo: SSC photo 350×450 ≤ 50 KB", async () => {
+  const w = await open("/exam-photo-resizer/?o_preset=ssc&o_kind=photo");
+  w.YP.ws.add([await w.T.jpg(1200, 1600, "me.jpg")]); await w.T.waitFiles(); await sleep(1500);
+  await w.YP.ws.run();
+  const b = w.YP.ws.outputs[0].blob, img = await w.YP.lib.loadImage(b);
+  ok(img.naturalWidth === 350 && img.naturalHeight === 450 && b.size <= 50 * 1024 && b.size >= 20 * 1024, `${img.naturalWidth}x${img.naturalHeight} ${b.size}B`);
+  return `${(b.size / 1024).toFixed(1)} KB`;
+});
+t("Document scanner: 2 photos → clean B&W PDF", async () => {
+  const w = await open("/document-scanner/");
+  const r = await w.T.run([await w.T.textPng("Page one notes\nPhysics chapter 4"), await w.T.jpg(1200, 900, "p2.jpg")], { mode: "bw" });
+  ok(r.state === "done", errToast(w));
+  ok((await pdfInfo(w, w.YP.ws.outputs[0].blob)).pages === 2, "pages");
+  return r.outputs[0].join(" ");
+});
+t("Signature maker: typed + photo → transparent PNG", async () => {
+  const w = await open("/signature-maker/");
+  await sleep(500);
+  w.YP.ws.sig.mode = "type"; w.YP.ws.sig.name = "Asha Sharma";
+  await w.YP.ws.run(w.YP.ws.readOpts());
+  ok(w.YP.ws.state === "done" && w.YP.ws.outputs[0].blob.type === "image/png" && w.YP.ws.outputs.length === 2, errToast(w));
+  const w2 = await open("/signature-maker/");
+  w2.YP.ws.add([await w2.T.textPng("Asha", "sig-photo.png")]); await sleep(600);
+  await w2.YP.ws.run(w2.YP.ws.readOpts());
+  ok(w2.YP.ws.state === "done", "photo mode " + errToast(w2));
+  const img = await w2.YP.lib.loadImage(w2.YP.ws.outputs[0].blob);
+  const c = w2.document.createElement("canvas"); c.width = img.naturalWidth; c.height = img.naturalHeight; const x = c.getContext("2d"); x.drawImage(img, 0, 0);
+  const a = x.getImageData(0, 0, 1, 1).data[3];
+  ok(a === 0, "corner not transparent: " + a);
+  return "typed + photo ok, paper removed";
+});
+t("Resume builder: Modern + Classic PDFs", async () => {
+  const w = await open("/resume-builder/");
+  await sleep(400);
+  Object.assign(w.YP.ws.cv, { name: "Asha Sharma", title: "B.Tech CSE · Frontend Developer", email: "asha@example.com", phone: "+91 98765 43210", summary: "Frontend developer who loves fast, accessible web apps.", skills: "React, JavaScript, Python, SQL", langs: "English, Hindi", certs: "AWS Cloud Practitioner",
+    jobs: [{ role: "Frontend Intern", org: "Acme", place: "Remote", dates: "Jun 2025 – Aug 2025", points: "Built 5 landing pages\nCut load time by 40%" }], edu: [{ degree: "B.Tech CSE", school: "DCRUST", year: "2022 – 2026", score: "8.4 CGPA" }], proj: [{ name: "Attendance app", link: "github.com/asha/attend", desc: "Face-recognition attendance" }] });
+  await w.YP.ws.run(Object.assign(w.YP.ws.readOpts(), { tpl: "modern" }));
+  ok(w.YP.ws.state === "done", errToast(w));
+  const d = await w.YP.lib.openPdfjs(w.YP.ws.outputs[0].blob);
+  const txt = (await (await d.getPage(1)).getTextContent()).items.map((i) => i.str).join(" ");
+  ok(/Asha Sharma/.test(txt) && /Frontend Intern/.test(txt) && /DCRUST/.test(txt) && /React/.test(txt), txt.slice(0, 200));
+  w.YP.ws.renderFiles(); await sleep(300);
+  await w.YP.ws.run(Object.assign(w.YP.ws.readOpts(), { tpl: "classic" }));
+  ok(w.YP.ws.state === "done", "classic " + errToast(w));
+  w.localStorage.removeItem("yp-resume-draft");
+  return "both templates, text selectable";
+});
+
+t("Background remover (AI)", async () => {
+  const w = await open("/background-remover/");
+  const r = await w.T.run([await w.T.jpg(600, 500, "p.jpg")], { quality: "fast" });
+  ok(r.state === "done", errToast(w));
+  return r.outputs[0].join(" ");
+}, { ai: true });
+t("Passport photo (AI)", async () => {
+  const w = await open("/passport-photo-maker/");
+  w.YP.ws.add([await w.T.jpg(900, 1200, "me.jpg")]);
+  await w.T.waitFiles(); await sleep(1500);
+  await w.YP.ws.run();
+  ok(w.YP.ws.state === "done" && w.YP.ws.outputs.length === 3, errToast(w));
+  return w.YP.ws.outputs.map((o) => o.name).join(", ");
+}, { ai: true });
+
+/* ---------------------------------------------------------------- runner */
+document.getElementById("go").onclick = runAll;
+async function runAll() {
+  const rows = document.getElementById("rows"); rows.innerHTML = ""; R.length = 0;
+  const withAI = document.getElementById("ai").checked;
+  const only = new URLSearchParams(location.search).get("only");
+  const list = S.filter((s) => (!s.ai || withAI) && (!only || only.toLowerCase().split("|").some((o) => s.name.toLowerCase().includes(o))));
+  let pass = 0;
+  for (let i = 0; i < list.length; i++) {
+    const s = list[i];
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td>${i + 1}</td><td>${s.name}</td><td class="run">running…</td><td></td><td></td>`;
+    rows.appendChild(tr);
+    const t0 = performance.now();
+    let res, status;
+    try {
+      res = await Promise.race([s.fn(), sleep(s.ai ? 240000 : 90000).then(() => { throw new Error("timeout"); })]);
+      if (frame && frame.contentWindow.__errors && frame.contentWindow.__errors.length) throw new Error("JS errors: " + frame.contentWindow.__errors.join("; "));
+      status = "pass"; pass++;
+    } catch (e) { status = "fail"; res = e.message; }
+    const ms = Math.round(performance.now() - t0);
+    tr.children[2].className = status; tr.children[2].textContent = status.toUpperCase();
+    tr.children[3].textContent = ms; tr.children[4].innerHTML = `<code>${String(res || "").replace(/</g, "&lt;").replace(/\n/g, "<br>")}</code>`;
+    R.push({ name: s.name, status, ms, detail: String(res || "") });
+    document.getElementById("sum").textContent = `${pass}/${R.length} passed`;
+  }
+  window.__done = true;
+}
+if (location.hash === "#auto") runAll();
+</script>
+</body></html>

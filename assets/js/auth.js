@@ -1,7 +1,7 @@
 /* ==========================================================================
-   YoPdfs auth + data API
+   MiThinkBot auth + data API
    One protocol, three backends:
-     • Python dev server  (server.py → data/YoPdfs-Data.xlsx)
+     • Python dev server  (server.py → data/MiThinkBot-Data.xlsx)
      • Google Apps Script (backend/google-apps-script.gs → Google Sheet)
      • local              (browser localStorage, for offline/demo use)
    ========================================================================== */
@@ -48,7 +48,9 @@
       redirect: "follow"
     });
     if (!res.ok) throw Object.assign(new Error("Server error " + res.status), { network: true });
-    const data = await res.json();
+    let data;
+    try { data = await res.json(); }
+    catch (e) { throw Object.assign(new Error("The account server sent an unexpected reply. Please try again in a minute."), { network: true }); }
     if (!data.ok) throw new Error(data.error || "Something went wrong.");
     return data;
   }

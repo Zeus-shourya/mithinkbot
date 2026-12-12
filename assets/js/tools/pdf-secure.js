@@ -1,5 +1,5 @@
 /* ==========================================================================
-   YoPdfs — Protect / Unlock PDF
+   MiThinkBot — Protect / Unlock PDF
    Uses qpdf (Apache-2.0) compiled to WebAssembly, running in the browser.
    ========================================================================== */
 (function () {
@@ -40,7 +40,7 @@
     actionLabel: "Unlock PDF", preload: () => Promise.all([lib.pdfLib(), YP.loadScript(V + "qpdf.js").catch(() => {})]),
     options: () =>
       ui.input("password", "Document password", "", 'type="password" autocomplete="off" placeholder="Leave empty if the PDF opens without one"') +
-      ui.note("Only the correct password unlocks a file. YoPdfs does not crack or guess passwords.") +
+      ui.note("Only the correct password unlocks a file. MiThinkBot does not crack or guess passwords.") +
       authBox("I own this file or am authorised to remove its protection."),
     validate: (f, o) => (o.auth ? null : "Please confirm you're authorised to unlock this file."),
     async process(files, o, ctx) {

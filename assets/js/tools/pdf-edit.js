@@ -1,5 +1,5 @@
 /* ==========================================================================
-   YoPdfs — Edit PDF
+   MiThinkBot — Edit PDF
    PDF.js renders each page; a Fabric.js layer on top holds text, drawings,
    highlights, shapes, white-out, images and signatures. Saving flattens each
    page's layer at high resolution onto the original page with pdf-lib.
@@ -321,7 +321,7 @@
         await ctx.tick();
       }
       ctx.progress(0.95, "Saving…");
-      doc.setProducer("YoPdfs");
+      doc.setProducer("MiThinkBot");
       return { outputs: [{ name: YP.baseName(files[0].name) + "-edited.pdf", blob: lib.pdfBlob(await doc.save()) }], title: "Your edited PDF is ready!" };
     },
     resultView(ws, wrap) {
