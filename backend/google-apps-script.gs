@@ -273,10 +273,33 @@ function sendResetEmail_(to, name, code) {
     body: 'Your ' + brand + ' password reset code is ' + code + '. It expires in 15 minutes.\n\nIf you did not request this, ignore this email.\n\n' + site, htmlBody: html });
 }
 
-/** Run once from the editor (▶ Run → setup) to create all sheets. */
+/** Run once from the editor (▶ Run → setup). Creates every sheet and fills in the
+ *  settings automatically — nothing to type:
+ *   ADMIN_KEY    random key for the site's /admin/ page (shown in a cell on the "Setup" sheet)
+ *   NOTIFY_EMAIL this Gmail, so contact-form messages land in its inbox
+ *   BRAND, SITE_URL used in the password-reset email                                   */
 function setup() {
   Object.keys(HEADERS).forEach(sheet_);
   var ss = SpreadsheetApp.getActiveSpreadsheet();
   var blank = ss.getSheetByName('Sheet1');
   if (blank && ss.getSheets().length > 1 && blank.getLastRow() === 0) ss.deleteSheet(blank);
+  var props = PropertiesService.getScriptProperties();
+  if (!props.getProperty('ADMIN_KEY')) props.setProperty('ADMIN_KEY', (Utilities.getUuid() + Utilities.getUuid()).replace(/-/g, '').slice(0, 24));
+  if (!props.getProperty('NOTIFY_EMAIL')) props.setProperty('NOTIFY_EMAIL', Session.getEffectiveUser().getEmail());
+  if (!props.getProperty('BRAND')) props.setProperty('BRAND', 'MiThinkBot');
+  if (!props.getProperty('SITE_URL')) props.setProperty('SITE_URL', 'https://zeus-shourya.github.io/mithinkbot/');
+  // a small, visible "Setup" sheet so the owner can find the admin key without opening the script
+  var info = ss.getSheetByName('Setup') || ss.insertSheet('Setup', 0);
+  info.clear();
+  info.getRange(1, 1, 6, 2).setValues([
+    ['MiThinkBot backend', 'Status'],
+    ['Admin key (for the /admin/ page)', props.getProperty('ADMIN_KEY')],
+    ['Contact messages are emailed to', props.getProperty('NOTIFY_EMAIL')],
+    ['Reset emails are sent from', Session.getEffectiveUser().getEmail()],
+    ['Passwords', 'Stored only as salted hashes in the hidden _Auth sheet (never readable)'],
+    ['Next step', 'Deploy > New deployment > Web app (Execute as: Me, Who has access: Anyone), then send the /exec URL to your developer']
+  ]);
+  info.getRange(1, 1, 1, 2).setFontWeight('bold').setBackground('#541388').setFontColor('#ffffff');
+  info.setColumnWidth(1, 280); info.setColumnWidth(2, 520);
+  return 'Setup complete';
 }

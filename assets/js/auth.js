@@ -88,7 +88,7 @@
         case "contact": db.contact.push(Object.assign({ time: now }, p)); L.save(db); return { ok: true };
         case "newsletter": db.newsletter.push({ time: now, email: p.email }); L.save(db); return { ok: true };
         case "waitlist": db.waitlist.push({ time: now, email: p.email, plan: p.plan, name: p.name || "" }); L.save(db); return { ok: true };
-        case "reset_request": throw new Error("Password reset needs the online backend. Please contact us from your registered email.");
+        case "reset_request": throw Object.assign(new Error("Password reset needs the online backend. Please contact us from your registered email."), { noBackend: true });
         case "admin_export": {
           const users = Object.values(db.users).map((u) => [u.id, u.name, u.email, u.role, u.org, u.phone, u.plan, u.created, u.lastLogin, u.logins]);
           return { ok: true, sheets: {

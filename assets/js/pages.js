@@ -71,7 +71,15 @@
           const r = await YP.api("reset_confirm", { email: f.email.value.trim().toLowerCase(), code: f.code.value.trim(), passHash: await YP.auth.passHash(f.email.value, f.password.value), token: "" });
           YP.auth.setSession(r.token, r.user); YP.toast("Password updated — you're logged in.", "ok"); show();
         }
-      } catch (err) { msg(authV, err.message); }
+      } catch (err) {
+        if (err.noBackend) {
+          // no email backend connected yet: let the person reach support from their registered address
+          const em = f.email.value.trim(), sub = encodeURIComponent("Password reset request"), body = encodeURIComponent(`Hi MiThinkBot team,\n\nPlease reset the password for my account: ${em}\n\n(Sent from my registered email.)`);
+          const m = $("[data-msg]", authV);
+          m.hidden = false; m.className = "form-msg err";
+          m.innerHTML = `${esc(err.message)}<div class="row" style="margin-top:10px;gap:8px"><a class="btn btn-sm btn-primary" href="mailto:${esc(CFG.CONTACT_EMAIL)}?subject=${sub}&body=${body}">${icon("mail")} Email ${esc(CFG.CONTACT_EMAIL)}</a><a class="btn btn-sm btn-ghost" href="${YP.root}contact/?topic=reset&email=${encodeURIComponent(em)}">Use the contact form</a></div>`;
+        } else msg(authV, err.message);
+      }
       busy(btn, false);
     });
 
@@ -147,6 +155,12 @@
   if (page === "contact") {
     const form = $('[data-form="contact"]');
     if (YP.auth.user) { form.name.value = YP.auth.user.name; form.email.value = YP.auth.user.email; }
+    const qp = new URLSearchParams(location.search);
+    if (qp.get("topic") === "reset") {
+      form.subject.value = "Password reset";
+      if (qp.get("email")) form.email.value = qp.get("email");
+      form.message.value = "Please reset the password for my account. I'm writing from the email I registered with.";
+    }
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!form.name.value.trim()) return msg(form, "Please tell us your name.");
