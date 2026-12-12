@@ -252,7 +252,7 @@
       await YP.loadScript(V + "jspdf.umd.min.js"); await YP.loadScript(V + "jspdf.autotable.min.js");
       const inv = ctx.ws.inv, c = calc(inv), cur = o.cur;
       const { jsPDF } = window.jspdf;
-      const pdf = new jsPDF({ unit: "pt", format: "a4" });
+      const pdf = new jsPDF({ unit: "pt", format: "a4", compress: true });
       const W = pdf.internal.pageSize.getWidth(), M = 40;
       const acc = o.accent, rgb = [parseInt(acc.slice(1, 3), 16), parseInt(acc.slice(3, 5), 16), parseInt(acc.slice(5, 7), 16)];
       const clean = (s) => String(s || "").replace(/₹/g, "Rs.");

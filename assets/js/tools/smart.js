@@ -393,7 +393,7 @@
     async process(files, o, ctx) {
       await YP.loadScript(V + "jspdf.umd.min.js");
       const R = ctx.ws.cv, { jsPDF } = window.jspdf;
-      const pdf = new jsPDF({ unit: "pt", format: o.paper });
+      const pdf = new jsPDF({ unit: "pt", format: o.paper, compress: true });
       const W = pdf.internal.pageSize.getWidth(), H = pdf.internal.pageSize.getHeight();
       const A = [1, 3, 5].map((i) => parseInt(o.accent.slice(i, i + 2), 16));
       const T = (s) => String(s || "").replace(/[^\x09\x0A\x0D\x20-\x7E -ÿ–—‘’“”•€]/g, "");
