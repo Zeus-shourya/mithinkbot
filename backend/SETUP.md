@@ -74,7 +74,7 @@ Gmail's free limit is about 100 emails/day.
 
 ```json
 { "user": "mithinkbot.help@gmail.com", "app_password": "abcd efgh ijkl mnop", "from_name": "MiThinkBot",
-  "site": "https://zeus-shourya.github.io/yopdfs/" }
+  "site": "https://zeus-shourya.github.io/mithinkbot/" }
 ```
 
 Then test it: `py server.py --test-email you@example.com`. Until this file exists, reset codes

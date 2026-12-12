@@ -50,7 +50,7 @@ def mail_config():
         "user": os.environ.get("YOPDFS_SMTP_USER", cfg.get("user", "")),
         "password": os.environ.get("YOPDFS_SMTP_PASSWORD", cfg.get("app_password", "")),
         "from_name": cfg.get("from_name", "MiThinkBot"),
-        "site": cfg.get("site", "https://zeus-shourya.github.io/yopdfs/"),
+        "site": cfg.get("site", "https://zeus-shourya.github.io/mithinkbot/"),
     }
     return cfg if cfg["user"] and cfg["password"] else None
 

@@ -260,7 +260,7 @@ function handle_(p) {
 function sendResetEmail_(to, name, code) {
   var first = String(name || 'there').split(' ')[0].replace(/[<>&"]/g, '');
   var props = PropertiesService.getScriptProperties();
-  var site = props.getProperty('SITE_URL') || 'https://zeus-shourya.github.io/yopdfs/';
+  var site = props.getProperty('SITE_URL') || 'https://zeus-shourya.github.io/mithinkbot/';
   var brand = props.getProperty('BRAND') || 'MiThinkBot';
   var html = '<div style="font-family:Segoe UI,Arial,sans-serif;background:#f5f0ff;padding:28px 10px"><div style="max-width:480px;margin:auto;background:#fff;border-radius:18px;overflow:hidden">' +
     '<div style="background:linear-gradient(115deg,#541388,#8A3FFC 45%,#FF2E97);padding:20px 26px;color:#fff;font-size:22px;font-weight:800">' + brand + '</div>' +
