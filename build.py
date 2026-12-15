@@ -7,7 +7,7 @@ Reads src/ (site.json, tools.json, icons.json, partials, templates, pages) and
 writes the finished static site into this folder:
 
     index.html, <tool-slug>/index.html (one SEO page per tool),
-    about/, contact/, privacy/, terms/, pricing/, account/, admin/, 404.html,
+    about/, contact/, privacy/, terms/, account/, admin/, 404.html,
     assets/js/registry.js, sitemap.xml, robots.txt
 
 No dependencies beyond the Python standard library.

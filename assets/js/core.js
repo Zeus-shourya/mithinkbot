@@ -330,9 +330,7 @@
   /* ---------- ads ---------- */
   YP.renderAds = function () {
     const ads = CFG.ADS || {};
-    const plan = (YP.auth && YP.auth.user && YP.auth.user.plan) || "free";
-    const planCfg = (CFG.PLANS || {})[plan] || {};
-    if (!ads.ENABLED || !ads.ADSENSE_CLIENT || planCfg.ads === false) return;
+    if (!ads.ENABLED || !ads.ADSENSE_CLIENT) return;
     const slots = YP.$$(".ad-slot[data-ad]");
     if (!slots.length) return;
     YP.loadScript("https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" + encodeURIComponent(ads.ADSENSE_CLIENT)).catch(() => {});

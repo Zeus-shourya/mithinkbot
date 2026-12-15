@@ -1,5 +1,5 @@
 /* ==========================================================================
-   MiThinkBot — account, pricing, contact and admin page logic
+   MiThinkBot — account, contact and admin page logic
    ========================================================================== */
 (function () {
   "use strict";
@@ -87,7 +87,6 @@
       const u = YP.auth.user;
       $("[data-uname]").textContent = u.name.split(" ")[0];
       $("[data-usub]").textContent = `${u.role || "Member"}${u.org ? " · " + u.org : ""} · member since ${(u.created || "").slice(0, 10)}`;
-      $("[data-plan]").textContent = (CFG.PLANS[u.plan] || CFG.PLANS.free).name;
       const pf = $('[data-form="profile"]');
       pf.name.value = u.name || ""; pf.role.value = u.role || "Student"; pf.org.value = u.org || ""; pf.phone.value = u.phone || "";
       try {
@@ -115,40 +114,6 @@
     });
     document.addEventListener("yp:auth", () => { if (!YP.auth.user) show(); });
     show();
-  }
-
-  /* ============================================================ pricing */
-  if (page === "pricing") {
-    const P = CFG.PLANS;
-    const paint = (cur) => {
-      $$("[data-price]").forEach((el) => {
-        const p = P[el.dataset.price]; if (!p) return;
-        const v = p.price[cur];
-        el.innerHTML = (cur === "inr" ? "₹" : "$") + v + `<small> / ${v ? "month" : "forever"}</small>`;
-      });
-      $$("[data-cur]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.cur === cur));
-      YP.store.set("cur", cur);
-    };
-    $$("[data-cur]").forEach((b) => (b.onclick = () => paint(b.dataset.cur)));
-    paint(YP.store.get("cur", Intl.DateTimeFormat().resolvedOptions().timeZone === "Asia/Calcutta" || Intl.DateTimeFormat().resolvedOptions().timeZone === "Asia/Kolkata" ? "inr" : "usd"));
-    const modal = $("#wl-modal"), form = $('[data-form="waitlist"]');
-    const close = () => modal.classList.remove("open");
-    $$("[data-close]", modal).forEach((b) => (b.onclick = close));
-    document.addEventListener("keydown", (e) => e.key === "Escape" && close());
-    $$("[data-waitlist]").forEach((b) => (b.onclick = () => {
-      const plan = b.dataset.waitlist;
-      form.plan.value = plan; $("[data-wl-plan]").textContent = P[plan].name;
-      if (YP.auth.user) { form.name.value = YP.auth.user.name; form.email.value = YP.auth.user.email; }
-      modal.classList.add("open"); setTimeout(() => form.email.focus(), 50);
-    }));
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      if (!validEmail(form.email.value.trim())) return YP.toast("Please enter a valid email.", "err");
-      const btn = $("button[type=submit]", form); busy(btn, true);
-      try { await YP.api("waitlist", { name: form.name.value.trim(), email: form.email.value.trim(), plan: form.plan.value }); close(); YP.toast(`You're on the ${P[form.plan.value].name} waitlist!`, "ok"); YP.track("waitlist", { plan: form.plan.value }); }
-      catch (err) { YP.toast(err.message, "err"); }
-      busy(btn, false);
-    });
   }
 
   /* ============================================================ contact */

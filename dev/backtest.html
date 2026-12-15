@@ -43,7 +43,7 @@ const S = [];
 const t = (name, fn, opts = {}) => S.push({ name, fn, ...opts });
 
 // page quality: every page loads, has SEO basics, no JS errors, no horizontal scroll on phones
-const PAGES = ["", "about/", "contact/", "privacy/", "terms/", "pricing/", "account/", "admin/"];
+const PAGES = ["", "about/", "contact/", "privacy/", "terms/", "account/", "admin/"];
 t("All pages: SEO basics, no JS errors, no mobile overflow", async () => {
   const tools = (await fetch("/assets/js/registry.js").then((r) => r.text())).match(/"slug": ?"[^"]+"/g).map((s) => s.match(/"([^"]+)"$/)[1] + "/");
   const bad = [];

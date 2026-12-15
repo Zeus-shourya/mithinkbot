@@ -4,7 +4,7 @@ MiThinkBot local server — static site + accounts/data API that writes an Excel
     py server.py               # http://localhost:4431
     py server.py --port 8080
 
-Every signup, login, tool use, contact message, newsletter and waitlist entry is
+Every signup, login, tool use, contact message and newsletter entry is
 stored in data/store.json and mirrored to data/MiThinkBot-Data.xlsx (one sheet each).
 Passwords are hashed in the browser (SHA-256) and hashed again here with a
 per-user salt; they are never written to the Excel file.
@@ -97,12 +97,11 @@ def send_reset_email(to, name, code):
         return False
 
 SHEETS = {
-    "Users": ["User ID", "Name", "Email", "Role", "Organisation", "Phone", "Plan", "Signed up", "Last login", "Logins", "Marketing consent"],
+    "Users": ["User ID", "Name", "Email", "Role", "Organisation", "Phone", "Signed up", "Last login", "Logins", "Marketing consent"],
     "Logins": ["Time", "Email", "Event", "Device", "Visitor ID"],
     "ToolUsage": ["Time", "Email", "Visitor ID", "Tool", "Files", "Input KB", "Output KB", "Seconds", "Device", "Result"],
     "Contact": ["Time", "Name", "Email", "Subject", "Message", "Account email"],
     "Newsletter": ["Time", "Email", "Page"],
-    "Waitlist": ["Time", "Name", "Email", "Plan"],
 }
 
 
@@ -137,7 +136,7 @@ def save(db):
 def sheet_rows(db):
     out = {"Users": [SHEETS["Users"]]}
     for u in db["users"].values():
-        out["Users"].append([u["id"], u["name"], u["email"], u.get("role", ""), u.get("org", ""), u.get("phone", ""), u.get("plan", "free"),
+        out["Users"].append([u["id"], u["name"], u["email"], u.get("role", ""), u.get("org", ""), u.get("phone", ""),
                              u["created"], u.get("lastLogin", ""), u.get("logins", 0), "yes" if u.get("consent") else "no"])
     for k, header in SHEETS.items():
         if k != "Users":
@@ -223,7 +222,7 @@ def salted(salt, client_hash):
 
 
 def public(u):
-    return {k: u.get(k) for k in ("id", "name", "email", "role", "org", "phone", "plan", "created", "lastLogin", "logins")}
+    return {k: u.get(k) for k in ("id", "name", "email", "role", "org", "phone", "created", "lastLogin", "logins")}
 
 
 def clean(s, n=300):
@@ -279,7 +278,7 @@ def handle(p):
                 raise ApiError("An account with this email already exists. Try logging in.")
             salt = secrets.token_hex(8)
             u = {"id": "U" + secrets.token_hex(4).upper(), "name": name, "email": email, "role": clean(p.get("role"), 30),
-                 "org": clean(p.get("org"), 120), "phone": clean(p.get("phone"), 30), "plan": "free", "created": t, "lastLogin": t,
+                 "org": clean(p.get("org"), 120), "phone": clean(p.get("phone"), 30), "created": t, "lastLogin": t,
                  "logins": 1, "consent": bool(p.get("consent")), "salt": salt, "hash": salted(salt, p["passHash"])}
             db["users"][email] = u
             db["rows"]["Logins"].append([t, email, "signup", dev, vid])
@@ -357,14 +356,6 @@ def handle(p):
             if not any(r[1] == email for r in db["rows"]["Newsletter"]):
                 db["rows"]["Newsletter"].append([t, email, clean(p.get("page"), 120)])
                 save(db)
-            return {"ok": True}
-
-        if action == "waitlist":
-            email = clean(p.get("email"), 120).lower()
-            if "@" not in email:
-                raise ApiError("Please enter a valid email.")
-            db["rows"]["Waitlist"].append([t, clean(p.get("name"), 80), email, clean(p.get("plan"), 20)])
-            save(db)
             return {"ok": True}
 
         if action == "reset_request":

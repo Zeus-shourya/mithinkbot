@@ -2,25 +2,24 @@
  * MiThinkBot backend for Google Sheets (Apps Script web app)
  * -------------------------------------------------------
  * Same JSON protocol as server.py. Every signup, login, tool use, contact
- * message, newsletter and waitlist entry is written to this spreadsheet
+ * message and newsletter entry is written to this spreadsheet
  * (File → Download → Microsoft Excel gives you the .xlsx).
  *
  * Setup: see backend/SETUP.md (5 minutes, free).
  *
  * Sheets created automatically:
- *   Users, Logins, ToolUsage, Contact, Newsletter, Waitlist   (visible)
+ *   Users, Logins, ToolUsage, Contact, Newsletter   (visible)
  *   _Auth, _Sessions, _Resets                                 (hidden; password hashes + tokens)
  */
 
 var SESSION_DAYS = 30;
 
 var HEADERS = {
-  Users:      ['User ID', 'Name', 'Email', 'Role', 'Organisation', 'Phone', 'Plan', 'Signed up', 'Last login', 'Logins', 'Marketing consent'],
+  Users:      ['User ID', 'Name', 'Email', 'Role', 'Organisation', 'Phone', 'Signed up', 'Last login', 'Logins', 'Marketing consent'],
   Logins:     ['Time', 'Email', 'Event', 'Device', 'Visitor ID'],
   ToolUsage:  ['Time', 'Email', 'Visitor ID', 'Tool', 'Files', 'Input KB', 'Output KB', 'Seconds', 'Device', 'Result'],
   Contact:    ['Time', 'Name', 'Email', 'Subject', 'Message', 'Account email'],
   Newsletter: ['Time', 'Email', 'Page'],
-  Waitlist:   ['Time', 'Name', 'Email', 'Plan'],
   _Auth:      ['Email', 'Salt', 'Hash'],
   _Sessions:  ['Token', 'Email', 'Expires'],
   _Resets:    ['Email', 'Code', 'Expires']
@@ -81,9 +80,9 @@ function userByEmail_(email) {
   var r = findRow_('Users', 3, email);
   if (!r) return null;
   var v = sheet_('Users').getRange(r, 1, 1, HEADERS.Users.length).getValues()[0];
-  return { row: r, id: v[0], name: v[1], email: v[2], role: v[3], org: v[4], phone: v[5], plan: v[6] || 'free', created: fmt_(v[7]), lastLogin: fmt_(v[8]), logins: v[9] };
+  return { row: r, id: v[0], name: v[1], email: v[2], role: v[3], org: v[4], phone: v[5], created: fmt_(v[6]), lastLogin: fmt_(v[7]), logins: v[8] };
 }
-function pub_(u) { return { id: u.id, name: u.name, email: u.email, role: u.role, org: u.org, phone: u.phone, plan: u.plan, created: u.created, lastLogin: u.lastLogin, logins: u.logins }; }
+function pub_(u) { return { id: u.id, name: u.name, email: u.email, role: u.role, org: u.org, phone: u.phone, created: u.created, lastLogin: u.lastLogin, logins: u.logins }; }
 function newSession_(email) {
   var t = token_();
   append_('_Sessions', [t, email, Date.now() + SESSION_DAYS * 864e5]);
@@ -127,7 +126,7 @@ function handle_(p) {
       if (clean_(p.passHash, 80).length !== 64) fail_('Invalid password.');
       if (userByEmail_(email)) fail_('An account with this email already exists. Try logging in.');
       var id = 'U' + Utilities.getUuid().slice(0, 8).toUpperCase();
-      append_('Users', [id, name, email, clean_(p.role, 30), clean_(p.org, 120), clean_(p.phone, 30), 'free', t, t, 1, p.consent ? 'yes' : 'no']);
+      append_('Users', [id, name, email, clean_(p.role, 30), clean_(p.org, 120), clean_(p.phone, 30), t, t, 1, p.consent ? 'yes' : 'no']);
       setPassword_(email, p.passHash);
       append_('Logins', [t, email, 'signup', dev, vid]);
       return { ok: true, token: newSession_(email), user: pub_(userByEmail_(email)) };
@@ -140,7 +139,7 @@ function handle_(p) {
       if (fails >= 8) fail_('Too many wrong attempts. Please wait 15 minutes or reset your password.');
       if (!u || !checkPassword_(em, clean_(p.passHash, 80))) { cache.put(fk, String(fails + 1), 900); append_('Logins', [t, em, 'failed login', dev, vid]); fail_('Wrong email or password.'); }
       cache.remove(fk);
-      sheet_('Users').getRange(u.row, 9, 1, 2).setValues([[t, (Number(u.logins) || 0) + 1]]);
+      sheet_('Users').getRange(u.row, 8, 1, 2).setValues([[t, (Number(u.logins) || 0) + 1]]);
       append_('Logins', [t, em, 'login', dev, vid]);
       return { ok: true, token: newSession_(em), user: pub_(userByEmail_(em)) };
     }
@@ -197,13 +196,6 @@ function handle_(p) {
       return { ok: true };
     }
 
-    case 'waitlist': {
-      var we = clean_(p.email, 120).toLowerCase();
-      if (!validEmail_(we)) fail_('Please enter a valid email.');
-      append_('Waitlist', [t, clean_(p.name, 80), we, clean_(p.plan, 20)]);
-      return { ok: true };
-    }
-
     case 'reset_request': {
       var re = clean_(p.email, 120).toLowerCase();
       var ru = userByEmail_(re);
@@ -243,7 +235,7 @@ function handle_(p) {
       var key = PropertiesService.getScriptProperties().getProperty('ADMIN_KEY');
       if (!key || clean_(p.adminKey, 100) !== key) fail_('Wrong admin key.');
       var out = {};
-      ['Users', 'Logins', 'ToolUsage', 'Contact', 'Newsletter', 'Waitlist'].forEach(function (n) {
+      ['Users', 'Logins', 'ToolUsage', 'Contact', 'Newsletter'].forEach(function (n) {
         var s = sheet_(n);
         out[n] = s.getRange(1, 1, Math.max(1, s.getLastRow()), HEADERS[n].length).getValues().map(function (row) {
           return row.map(function (c) { return c instanceof Date ? Utilities.formatDate(c, Session.getScriptTimeZone(), 'yyyy-MM-dd HH:mm:ss') : c; });

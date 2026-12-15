@@ -11,7 +11,7 @@ py server.py          # http://localhost:4431  (admin key printed in the console
 ```
 
 `server.py` serves the site **and** the accounts/data API, writing everything to
-`data/MiThinkBot-Data.xlsx` (Users, Logins, ToolUsage, Contact, Newsletter, Waitlist).
+`data/MiThinkBot-Data.xlsx` (Users, Logins, ToolUsage, Contact, Newsletter).
 For the live site (GitHub Pages) use the Google Sheets backend — see
 [`backend/SETUP.md`](backend/SETUP.md).
 
@@ -27,9 +27,9 @@ py build.py
 | --- | --- |
 | `src/tools.json` | Every tool: name, SEO title/description, FAQs, steps, related tools |
 | `src/site.json` | Site name and canonical URL (change `url` when you get a domain) |
-| `src/pages/*.html` | Home, About, Contact, Pricing, Privacy, Terms, Account, Admin, 404 |
+| `src/pages/*.html` | Home, About, Contact, Privacy, Terms, Account, Admin, 404 |
 | `src/partials/*` | Shared `<head>`, header (mega menu), footer |
-| `assets/js/config.js` | Backend URL, plans/limits, ads, analytics — **no rebuild needed** |
+| `assets/js/config.js` | Backend URL, file limits, ads, analytics — **no rebuild needed** |
 | `assets/css/app.css` | Design system (light + dark) |
 
 ## Tools and engines

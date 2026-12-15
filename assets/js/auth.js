@@ -57,7 +57,7 @@
 
   /* ---------- local (browser-only) backend ---------- */
   const L = {
-    db() { return YP.store.get("db", { users: {}, sessions: {}, events: [], contact: [], newsletter: [], waitlist: [] }); },
+    db() { return YP.store.get("db", { users: {}, sessions: {}, events: [], contact: [], newsletter: [] }); },
     save(db) { YP.store.set("db", db); },
     pub(u) { const { passHash, ...rest } = u; return rest; },
     async call(action, p) {
@@ -69,7 +69,7 @@
         case "signup": {
           const email = p.email.toLowerCase();
           if (db.users[email]) throw new Error("An account with this email already exists. Try logging in.");
-          db.users[email] = { id: "U" + Date.now(), name: p.name, email, role: p.role, org: p.org || "", phone: p.phone || "", plan: "free", created: now, lastLogin: now, logins: 1, passHash: p.passHash };
+          db.users[email] = { id: "U" + Date.now(), name: p.name, email, role: p.role, org: p.org || "", phone: p.phone || "", created: now, lastLogin: now, logins: 1, passHash: p.passHash };
           const token = crypto.randomUUID(); db.sessions[token] = email; L.save(db);
           return { ok: true, token, user: L.pub(db.users[email]) };
         }
@@ -87,16 +87,14 @@
         case "event": db.events.push(Object.assign({ time: now, email: me ? me.email : "" }, p, { token: undefined })); if (db.events.length > 2000) db.events.splice(0, db.events.length - 2000); L.save(db); return { ok: true };
         case "contact": db.contact.push(Object.assign({ time: now }, p)); L.save(db); return { ok: true };
         case "newsletter": db.newsletter.push({ time: now, email: p.email }); L.save(db); return { ok: true };
-        case "waitlist": db.waitlist.push({ time: now, email: p.email, plan: p.plan, name: p.name || "" }); L.save(db); return { ok: true };
         case "reset_request": throw Object.assign(new Error("Password reset needs the online backend. Please contact us from your registered email."), { noBackend: true });
         case "admin_export": {
-          const users = Object.values(db.users).map((u) => [u.id, u.name, u.email, u.role, u.org, u.phone, u.plan, u.created, u.lastLogin, u.logins]);
+          const users = Object.values(db.users).map((u) => [u.id, u.name, u.email, u.role, u.org, u.phone, u.created, u.lastLogin, u.logins]);
           return { ok: true, sheets: {
-            Users: [["User ID", "Name", "Email", "Role", "Organisation", "Phone", "Plan", "Signed up", "Last login", "Logins"]].concat(users),
+            Users: [["User ID", "Name", "Email", "Role", "Organisation", "Phone", "Signed up", "Last login", "Logins"]].concat(users),
             ToolUsage: [["Time", "Email", "Visitor", "Tool", "Files", "Input bytes", "Output bytes", "Duration ms", "Device", "Result"]].concat(db.events.map((e) => [e.time, e.email, e.vid, e.tool, e.files, e.inBytes, e.outBytes, e.ms, e.device, e.ok ? "ok" : "error: " + (e.error || "")])),
             Contact: [["Time", "Name", "Email", "Subject", "Message"]].concat(db.contact.map((c) => [c.time, c.name, c.email, c.subject, c.message])),
-            Newsletter: [["Time", "Email"]].concat(db.newsletter.map((n) => [n.time, n.email])),
-            Waitlist: [["Time", "Email", "Name", "Plan"]].concat(db.waitlist.map((w) => [w.time, w.email, w.name, w.plan]))
+            Newsletter: [["Time", "Email"]].concat(db.newsletter.map((n) => [n.time, n.email]))
           } };
         }
       }
@@ -166,7 +164,6 @@
       <div class="user-pop" role="menu"><div class="who"><b>${YP.esc(u.name)}</b><span>${YP.esc(u.email)}</span></div>
       <a href="${ROOT}account/" role="menuitem">${YP.icon("user")} My account</a>
       <a href="${ROOT}account/#history" role="menuitem">${YP.icon("clock")} Tool history</a>
-      <a href="${ROOT}pricing/" role="menuitem">${YP.icon("star")} Plan: ${YP.esc((CFG.PLANS[u.plan] || CFG.PLANS.free).name)}</a>
       <button type="button" data-logout role="menuitem">${YP.icon("logout")} Log out</button></div></div>`;
     const menu = slot.querySelector(".user-menu"), btn = menu.querySelector(".avatar");
     btn.addEventListener("click", (e) => { e.stopPropagation(); const o = !menu.classList.contains("open"); menu.classList.toggle("open", o); btn.setAttribute("aria-expanded", o); });

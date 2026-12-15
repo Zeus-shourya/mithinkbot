@@ -237,8 +237,7 @@
   };
 
   Workspace.prototype.limits = function () {
-    const plan = (YP.auth?.user?.plan) || "free";
-    return (YP.config.PLANS || {})[plan] || { maxFileMB: 250, maxFiles: 50 };
+    return YP.config.LIMITS || { maxFileMB: 250, maxFiles: 50 };
   };
 
   Workspace.prototype.accepts = function (f) {
@@ -259,7 +258,7 @@
       ws.files.push({ id: Math.random().toString(36).slice(2), file: f, name: f.name, size: f.size });
       if (!ws.multiple) break;
     }
-    if (ws.files.length > lim.maxFiles) { ws.files = ws.files.slice(0, lim.maxFiles); YP.toast(`Your plan handles up to ${lim.maxFiles} files at once.`, "err"); }
+    if (ws.files.length > lim.maxFiles) { ws.files = ws.files.slice(0, lim.maxFiles); YP.toast(`You can add up to ${lim.maxFiles} files at once.`, "err"); }
     if (rejected) YP.toast(`${rejected} file${rejected > 1 ? "s" : ""} skipped — ${ws.name} accepts ${(this.root.dataset.formats || ws.accept).replace(/,/g, ", ")}.`, "err", 6000);
     if (empty) YP.toast(`${empty} empty file${empty > 1 ? "s were" : " was"} skipped (0 bytes).`, "err");
     if (big) YP.toast(`${big} file${big > 1 ? "s are" : " is"} larger than ${lim.maxFileMB} MB.`, "err");

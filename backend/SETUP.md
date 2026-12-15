@@ -1,8 +1,8 @@
 # MiThinkBot — accounts & data collection setup
 
 MiThinkBot keeps **files** on the user's device. Only **account and usage data**
-(sign-ups, logins, which tool was used, contact messages, newsletter and
-waitlist entries) is collected — into a spreadsheet.
+(sign-ups, logins, which tool was used, contact messages and
+newsletter sign-ups) is collected — into a spreadsheet.
 
 There are two backends that speak the same protocol:
 
@@ -23,7 +23,7 @@ py server.py
 ```
 
 * Site: <http://localhost:4431/>
-* Data: `data/MiThinkBot-Data.xlsx` — sheets **Users, Logins, ToolUsage, Contact, Newsletter, Waitlist**
+* Data: `data/MiThinkBot-Data.xlsx` — sheets **Users, Logins, ToolUsage, Contact, Newsletter**
 * Admin page: <http://localhost:4431/admin/> — the admin key is printed in the console
   (stored in `data/admin.json`).
 * If the workbook is open in Excel while someone signs up, the data is still saved
@@ -100,14 +100,6 @@ the same "code sent" reply so nobody can probe which emails have accounts.
 * For a large user base, move to a real database (the protocol in `server.py` is a
   ready template for any backend).
 
-## Future premium plans
-
-`assets/js/config.js → PLANS` defines Free / Pro / Business limits (max file size,
-files per batch, ads on/off). `workspace.js` enforces them through `YP.limits()`
-using the signed-in user's `plan` column. To upgrade a user today, change their
-**Plan** cell in the Users sheet to `pro` or `business`. Connect a payment
-provider (e.g. Razorpay/Stripe) later to set that value automatically.
-
 ## Ads & analytics
 
 Both are off by default. In `assets/js/config.js`:
@@ -116,4 +108,4 @@ Both are off by default. In `assets/js/config.js`:
   Every important action already pushes a `yp_*` event to `dataLayer`
   (`yp_tool_complete`, `yp_file_download`, `yp_sign_up`, `yp_search`, …).
 * `ADS.ENABLED`, `ADS.ADSENSE_CLIENT`, `ADS.SLOTS` — AdSense units render in the
-  `.ad-slot` placeholders (home page and below every tool). Paid plans never see ads.
+  `.ad-slot` placeholders (home page and below every tool).

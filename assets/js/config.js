@@ -32,7 +32,6 @@ window.YP_CONFIG = {
   /* ---------------------------------------------------------------------
      ADS — disabled by default. When enabled, slots marked
      <div class="ad-slot" data-ad="..."> render AdSense units.
-     Paid plans never see ads.
      --------------------------------------------------------------------- */
   ADS: {
     ENABLED: false,
@@ -40,16 +39,8 @@ window.YP_CONFIG = {
     SLOTS: { "home-mid": "", "tool-below": "" }   // ad unit ids
   },
 
-  /* ---------------------------------------------------------------------
-     PLANS — architecture for future premium tiers. Limits are enforced
-     by workspace.js (YP.limits()). Paid tiers show a waitlist until
-     payments are connected.
-     --------------------------------------------------------------------- */
-  PLANS: {
-    free:     { name: "Free",     price: { inr: 0,   usd: 0 },  maxFileMB: 250,  maxFiles: 50,  ads: true,  history: 20 },
-    pro:      { name: "Pro",      price: { inr: 199, usd: 4 },  maxFileMB: 1024, maxFiles: 200, ads: false, history: 500, available: false },
-    business: { name: "Business", price: { inr: 799, usd: 15 }, maxFileMB: 2048, maxFiles: 500, ads: false, history: 5000, seats: 5, available: false }
-  },
+  /* Per-visit limits (nothing is uploaded; these only protect the visitor's device memory) */
+  LIMITS: { maxFileMB: 250, maxFiles: 50 },
 
   CONTACT_EMAIL: "hello@mithinkbot.com"
 };
