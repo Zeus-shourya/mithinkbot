@@ -1,6 +1,6 @@
 <!--meta {"path":"","page":"home","priority":"1.0",
-"title":"MiThinkBot — Your Smart Bot for PDF & Image Tools | Free & Private",
-"desc":"MiThinkBot is your smart document bot: 40+ free PDF and image tools that run in your browser. Merge, compress to any KB, convert PDF to Word, make exam photos, invoices and resumes. No uploads, no sign-up."} -->
+"title":"MiThinkBot — Free PDF, Word, Excel & Image Tools | Private",
+"desc":"MiThinkBot is your smart document bot: 135 free PDF, Word, Excel, PowerPoint, image and office tools that run in your browser. No uploads, no watermark, no sign-up."} -->
 <main id="main">
   <section class="hero">
     <div class="hero-bg" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><span class="grid"></span></div>
@@ -16,7 +16,7 @@
         <div class="bot-say" aria-live="polite"><span class="bot-say-hi">Hi, I'm MiThinkBot!</span> <span data-bot-typed>I can compress your PDF to 200 KB</span><span class="caret"></span></div>
       </div>
       <h1>Tell the bot what you need. <br><span class="grad-text">It thinks, you're done.</span></h1>
-      <p class="lead">{{tool_count}} smart PDF &amp; image tools in one friendly bot — merge, compress to any size, convert, sign, scan, make exam photos, invoices and résumés. Everything runs on your device: no uploads, no watermark, no sign-up.</p>
+      <p class="lead">{{tool_count}} free tools for PDF, Word, Excel, PowerPoint, photos and office work in one friendly bot. Everything runs on your device: no uploads, no watermark, no sign-up.</p>
       <div class="searchbox ask-bot" data-hero-search>
         <span class="ask-ico" aria-hidden="true">{{logo}}</span>
         <label class="sr-only" for="hero-q">Ask MiThinkBot</label>
@@ -34,7 +34,7 @@
       </div>
       <div class="anydrop" id="anydrop" tabindex="0" role="button" aria-label="Drop any file to see matching tools">
         <span class="dz-icon">{{i_upload}}</span>
-        <div><b>Or just drop a file — I'll figure it out.</b><span>PDF, photo, Word, Excel or HEIC — we'll suggest the right tools. Nothing is uploaded.</span></div>
+        <div><b>Or just drop a file — I'll figure it out.</b><span>PDF, photo, Word, Excel, PowerPoint or ZIP. We'll suggest the right tools, and nothing is uploaded.</span></div>
       </div>
       <div class="anydrop-out" id="anydrop-out" hidden aria-live="polite"></div>
       <div class="hero-stats">
@@ -55,15 +55,10 @@
       </div>
       <div id="mine"></div>
       <div class="cat-tabs" role="tablist" aria-label="Tool categories">
-        <button class="cat-tab" role="tab" aria-selected="true" data-cat="all">All <span class="count">{{tool_count}}</span></button>
-        <button class="cat-tab" role="tab" aria-selected="false" data-cat="pdf">PDF <span class="count">{{count_pdf}}</span></button>
-        <button class="cat-tab" role="tab" aria-selected="false" data-cat="image">Image <span class="count">{{count_image}}</span></button>
-        <button class="cat-tab" role="tab" aria-selected="false" data-cat="convert">Convert <span class="count">{{count_convert}}</span></button>
-        <button class="cat-tab" role="tab" aria-selected="false" data-cat="edit">Edit <span class="count">{{count_edit}}</span></button>
-        <button class="cat-tab" role="tab" aria-selected="false" data-cat="compress">Compress <span class="count">{{count_compress}}</span></button>
-        <button class="cat-tab" role="tab" aria-selected="false" data-cat="business">Business <span class="count">{{count_business}}</span></button>
+        {{cat_tabs}}
       </div>
       <div class="tool-grid" id="tool-grid">{{tool_cards}}</div>
+      <div class="row" style="justify-content:center;margin-top:26px"><a class="btn btn-lg btn-ghost" href="all-tools/">See the full list of {{tool_count}} tools {{i_arrow}}</a></div>
     </div>
   </section>
 
@@ -127,7 +122,7 @@
         <div class="aud reveal" style="--c:var(--pink-neon)"><span class="f-ico">{{i_briefcase}}</span><h3>Job seekers &amp; professionals</h3><p>Polish your résumé, compress documents for job portals, make passport photos and sign offer letters.</p>
           <ul><li><a href="compress-pdf/">{{i_arrow}} Shrink PDFs for upload limits</a></li><li><a href="exam-photo-resizer/">{{i_arrow}} SSC / UPSC / IBPS photo &amp; signature</a></li><li><a href="resume-builder/">{{i_arrow}} Build a résumé PDF</a></li><li><a href="edit-pdf/">{{i_arrow}} Sign documents</a></li></ul></div>
         <div class="aud reveal" style="--c:var(--peri-neon)"><span class="f-ico">{{i_building}}</span><h3>Businesses</h3><p>Convert invoices to Excel, watermark proposals, protect contracts and keep sensitive files off third-party servers.</p>
-          <ul><li><a href="pdf-to-excel/">{{i_arrow}} Statements → Excel</a></li><li><a href="protect-pdf/">{{i_arrow}} Password-protect contracts</a></li><li><a href="invoice-generator/">{{i_arrow}} GST invoices with UPI QR</a></li></ul></div>
+          <ul><li><a href="pdf-to-excel/">{{i_arrow}} Statements → Excel</a></li><li><a href="protect-pdf/">{{i_arrow}} Password-protect contracts</a></li><li><a href="invoice-generator/">{{i_arrow}} GST invoices with UPI QR</a></li><li><a href="quotation-maker/">{{i_arrow}} Quotations, POs and challans</a></li><li><a href="salary-slip-maker/">{{i_arrow}} Salary slips</a></li></ul></div>
       </div>
     </div>
   </section>
@@ -136,7 +131,7 @@
     <div class="container">
       <div class="section-head reveal"><span class="kicker">Three steps</span><h2>From file to finished in seconds</h2></div>
       <div class="steps-3">
-        <div class="step reveal"><h3>Choose a tool</h3><p>Search or browse {{tool_count}} tools for PDFs and images.</p></div>
+        <div class="step reveal"><h3>Choose a tool</h3><p>Search or browse {{tool_count}} tools for PDFs, Office files, photos and more.</p></div>
         <div class="step reveal"><h3>Drop your files</h3><p>Drag &amp; drop, browse, or paste. Preview everything before you start.</p></div>
         <div class="step reveal"><h3>Download</h3><p>Get your result instantly — single files or a ZIP for batches.</p></div>
       </div>
@@ -162,7 +157,7 @@
         <h2>Ready to get things done?</h2>
         <p>Join students, job seekers and teams who handle documents the private way.</p>
         <div class="row" style="justify-content:center;margin-top:20px">
-          <a class="btn btn-lg" href="#tools">Explore all tools {{i_arrow}}</a>
+          <a class="btn btn-lg" href="all-tools/">Explore all tools {{i_arrow}}</a>
           <a class="btn btn-lg" href="account/?mode=signup" style="--b-bg:rgba(255,255,255,.14);--b-fg:#fff;border:1px solid rgba(255,255,255,.35)">Create free account</a>
         </div>
       </div>

@@ -577,13 +577,14 @@
   ]
  },
  {
-  "slug": "word-to-pdf",
+  "slug": "word-to-pdf", "deps": ["lib/kit"],
   "name": "Word to PDF",
   "icon": "word",
   "primary": "convert",
   "cats": [
    "pdf",
-   "convert"
+   "convert",
+   "word"
   ],
   "badge": "Popular",
   "from": "DOCX",
@@ -629,7 +630,8 @@
   "primary": "convert",
   "cats": [
    "pdf",
-   "convert"
+   "convert",
+   "word"
   ],
   "badge": "Popular",
   "from": "PDF",
@@ -675,7 +677,8 @@
   "primary": "convert",
   "cats": [
    "pdf",
-   "convert"
+   "convert",
+   "excel"
   ],
   "from": "XLSX",
   "to": "PDF",
@@ -720,7 +723,8 @@
   "primary": "convert",
   "cats": [
    "pdf",
-   "convert"
+   "convert",
+   "excel"
   ],
   "from": "PDF",
   "to": "XLSX",
@@ -1073,7 +1077,8 @@
   "primary": "image",
   "cats": [
    "image",
-   "convert"
+   "convert",
+   "text"
   ],
   "badge": "AI",
   "group": "ai",
@@ -1204,7 +1209,8 @@
   "primary": "convert",
   "cats": [
    "pdf",
-   "convert"
+   "convert",
+   "text"
   ],
   "from": "PDF",
   "to": "TXT",
@@ -1292,7 +1298,8 @@
   "primary": "convert",
   "cats": [
    "pdf",
-   "convert"
+   "convert",
+   "text"
   ],
   "from": "TXT",
   "to": "PDF",
@@ -1735,7 +1742,8 @@
   "cats": [
    "pdf",
    "image",
-   "convert"
+   "convert",
+   "business"
   ],
   "badge": "Bot pick",
   "group": "smart",
@@ -1779,7 +1787,8 @@
   "primary": "image",
   "cats": [
    "image",
-   "edit"
+   "edit",
+   "business"
   ],
   "group": "smart",
   "noFiles": true,
@@ -1859,6 +1868,4395 @@
    "compress-pdf",
    "pdf-to-word",
    "exam-photo-resizer"
+  ]
+ },
+ {
+  "slug": "crop-pdf",
+  "name": "Crop PDF",
+  "icon": "crop",
+  "primary": "edit",
+  "cats": [
+   "pdf",
+   "edit"
+  ],
+  "group": "pdf-pages",
+  "deps": [
+   "lib/kit",
+   "tools/pdf-secure"
+  ],
+  "short": "Trim white borders or keep just one part of every page.",
+  "title": "Crop PDF — Free Online, No Upload | MiThinkBot",
+  "desc": "Crop PDF pages online for free. Drag a box to trim margins or keep one area, on every page or only some. Text stays sharp and nothing is uploaded.",
+  "h1": "Crop PDF",
+  "sub": "Drag a box over the part you want to keep. The rest is trimmed, and the text stays sharp.",
+  "accept": ".pdf,application/pdf",
+  "multiple": true,
+  "steps": [
+   "Drop your PDF to see its first page.",
+   "Drag the edges of the box, or let the bot find the white borders for you.",
+   "Choose which pages to crop, then download the new PDF."
+  ],
+  "faqs": [
+   [
+    "Does cropping lower the quality?",
+    "No. The pages are trimmed, not redrawn, so text and pictures keep their full sharpness."
+   ],
+   [
+    "Can I crop different pages differently?",
+    "Crop one range of pages first, then open the result and crop the next range with another box."
+   ],
+   [
+    "Are my files uploaded?",
+    "No. Crop PDF works inside your browser, so your files stay on your device."
+   ]
+  ],
+  "related": [
+   "pdf-margin-adjuster",
+   "change-pdf-page-size",
+   "organize-pdf",
+   "compress-pdf"
+  ]
+ },
+ {
+  "slug": "change-pdf-page-size",
+  "name": "Change PDF Page Size",
+  "icon": "resize",
+  "primary": "edit",
+  "cats": [
+   "pdf",
+   "edit"
+  ],
+  "group": "pdf-pages",
+  "deps": [
+   "lib/kit",
+   "tools/pdf-secure"
+  ],
+  "short": "Resize pages to A4, Letter, A5, A3, Legal or your own size.",
+  "title": "Change PDF Page Size — Free Online, No Upload | MiThinkBot",
+  "desc": "Change PDF page size online for free. Turn Letter into A4, A4 into A5 or set your own size in millimetres. The content is scaled to fit and stays sharp.",
+  "h1": "Change PDF Page Size",
+  "sub": "Make every page A4, Letter, A5 or any size you type, with the content scaled to fit neatly.",
+  "accept": ".pdf,application/pdf",
+  "multiple": true,
+  "steps": [
+   "Add one or more PDFs.",
+   "Pick the new page size and how the content should fit.",
+   "Press the button and download PDFs with the new page size."
+  ],
+  "faqs": [
+   [
+    "Will anything be cut off?",
+    "Not with the Fit setting. The whole page is scaled down or up until it fits inside the new size."
+   ],
+   [
+    "Can I fix a PDF with mixed page sizes?",
+    "Yes. Every page is changed to the size you choose, so the document prints evenly."
+   ],
+   [
+    "Are my files uploaded?",
+    "No. Change PDF Page Size works inside your browser, so your files stay on your device."
+   ]
+  ],
+  "related": [
+   "pdf-margin-adjuster",
+   "crop-pdf",
+   "n-up-pdf",
+   "rotate-pdf"
+  ]
+ },
+ {
+  "slug": "pdf-margin-adjuster",
+  "name": "PDF Margin Adjuster",
+  "icon": "ruler",
+  "primary": "edit",
+  "cats": [
+   "pdf",
+   "edit"
+  ],
+  "group": "pdf-pages",
+  "deps": [
+   "lib/kit",
+   "tools/pdf-secure"
+  ],
+  "short": "Add space around your pages for binding, or cut margins away.",
+  "title": "PDF Margin Adjuster — Free Online, No Upload | MiThinkBot",
+  "desc": "Add or remove PDF margins online for free. Set top, bottom, left and right in millimetres, add binding space for double-sided printing, or trim wide borders.",
+  "h1": "PDF Margin Adjuster",
+  "sub": "Add white space for binding and notes, or cut wide margins, measured in millimetres.",
+  "accept": ".pdf,application/pdf",
+  "multiple": true,
+  "steps": [
+   "Add your PDF files.",
+   "Choose whether to add space or cut it, then type each side in millimetres.",
+   "Download the adjusted PDF."
+  ],
+  "faqs": [
+   [
+    "How do I leave space for spiral binding?",
+    "Add 10 to 15 mm on the left. For double-sided printing, turn on the option that swaps left and right on every second page."
+   ],
+   [
+    "What is the difference between “same page size” and “bigger page”?",
+    "Same page size shrinks the content a little to make room. Bigger page keeps the content at full size and makes the paper larger."
+   ],
+   [
+    "Are my files uploaded?",
+    "No. PDF Margin Adjuster works inside your browser, so your files stay on your device."
+   ]
+  ],
+  "related": [
+   "crop-pdf",
+   "change-pdf-page-size",
+   "pdf-booklet-maker",
+   "add-page-numbers"
+  ]
+ },
+ {
+  "slug": "n-up-pdf",
+  "name": "N-up PDF",
+  "icon": "grid",
+  "primary": "edit",
+  "cats": [
+   "pdf",
+   "edit"
+  ],
+  "group": "pdf-pages",
+  "deps": [
+   "lib/kit",
+   "tools/pdf-secure"
+  ],
+  "short": "Print 2, 4, 6, 9 or 16 pages on one sheet and save paper.",
+  "title": "N-up PDF — 2, 4 or More Pages per Sheet | MiThinkBot",
+  "desc": "Put multiple PDF pages on one sheet for free. Print 2, 4, 6, 8, 9 or 16 pages per page with borders and spacing. Great for notes and slides.",
+  "h1": "N-up PDF",
+  "sub": "Fit several pages on one sheet, so notes and slides use far less paper.",
+  "accept": ".pdf,application/pdf",
+  "multiple": true,
+  "steps": [
+   "Add your PDF.",
+   "Pick how many pages go on each sheet, the sheet size and the order.",
+   "Download the new PDF and print it normally."
+  ],
+  "faqs": [
+   [
+    "How many pages can I put on one sheet?",
+    "2, 3, 4, 6, 8, 9 or 16. Two or four per sheet stays easy to read on A4."
+   ],
+   [
+    "Does the text stay sharp?",
+    "Yes. The pages are placed as real PDF content, not as pictures, so you can still zoom in and select text."
+   ],
+   [
+    "Are my files uploaded?",
+    "No. N-up PDF works inside your browser, so your files stay on your device."
+   ]
+  ],
+  "related": [
+   "pdf-booklet-maker",
+   "change-pdf-page-size",
+   "merge-pdf",
+   "grayscale-pdf"
+  ]
+ },
+ {
+  "slug": "pdf-booklet-maker",
+  "name": "PDF Booklet Maker",
+  "icon": "book",
+  "primary": "edit",
+  "cats": [
+   "pdf",
+   "edit"
+  ],
+  "group": "pdf-pages",
+  "deps": [
+   "lib/kit",
+   "tools/pdf-secure"
+  ],
+  "short": "Reorder pages so they print as a folded booklet.",
+  "title": "PDF Booklet Maker — Free Online, No Upload | MiThinkBot",
+  "desc": "Make a printable booklet from any PDF for free. The pages are arranged so you print on both sides, fold in the middle and staple. A4 paper becomes an A5 book.",
+  "h1": "PDF Booklet Maker",
+  "sub": "The bot puts the pages in the right order. You print both sides, fold and staple.",
+  "accept": ".pdf,application/pdf",
+  "multiple": true,
+  "steps": [
+   "Add the PDF you want as a booklet.",
+   "Choose your paper size and the reading direction.",
+   "Print the result on both sides with “flip on short edge”, then fold the stack."
+  ],
+  "faqs": [
+   [
+    "Why are some pages blank?",
+    "A booklet needs a page count that divides by four. Blank pages are added at the end when your document is shorter than that."
+   ],
+   [
+    "What if my printer only prints one side?",
+    "Print the odd pages, turn the stack over, put it back and print the even pages."
+   ],
+   [
+    "Are my files uploaded?",
+    "No. PDF Booklet Maker works inside your browser, so your files stay on your device."
+   ]
+  ],
+  "related": [
+   "n-up-pdf",
+   "pdf-margin-adjuster",
+   "add-page-numbers",
+   "merge-pdf"
+  ]
+ },
+ {
+  "slug": "pdf-header-footer",
+  "name": "Add Header & Footer to PDF",
+  "icon": "layout",
+  "primary": "edit",
+  "cats": [
+   "pdf",
+   "edit"
+  ],
+  "group": "pdf-pages",
+  "deps": [
+   "lib/kit",
+   "tools/pdf-secure"
+  ],
+  "short": "Add a title, date, file name or page number at the top and bottom.",
+  "title": "Add Header & Footer to PDF — Free Online, No Upload | MiThinkBot",
+  "desc": "Add headers and footers to a PDF online for free. Put your company name, date, file name and page numbers on the left, centre or right of every page.",
+  "h1": "Add Header & Footer to PDF",
+  "sub": "Write once and it appears on every page: company name, date, file name or page number.",
+  "accept": ".pdf,application/pdf",
+  "multiple": true,
+  "steps": [
+   "Add your PDF files.",
+   "Type text for the left, centre or right. Use {page}, {pages}, {date} and {file} to fill details in.",
+   "Choose the size, colour and pages, then download."
+  ],
+  "faqs": [
+   [
+    "Can I skip the cover page?",
+    "Yes. Type the pages you want, such as 2-20, and the cover stays clean."
+   ],
+   [
+    "Can I write in Hindi?",
+    "Yes. Hindi and other scripts are supported, using the fonts on your device."
+   ],
+   [
+    "Are my files uploaded?",
+    "No. Add Header & Footer to PDF works inside your browser, so your files stay on your device."
+   ]
+  ],
+  "related": [
+   "add-page-numbers",
+   "bates-numbering",
+   "add-watermark",
+   "pdf-table-of-contents"
+  ]
+ },
+ {
+  "slug": "pdf-background-changer",
+  "name": "PDF Background Changer",
+  "icon": "palette",
+  "primary": "edit",
+  "cats": [
+   "pdf",
+   "edit"
+  ],
+  "group": "pdf-pages",
+  "deps": [
+   "lib/kit",
+   "tools/pdf-secure"
+  ],
+  "short": "Put a colour, paper tint or letterhead behind your pages.",
+  "title": "PDF Background Changer — Free Online, No Upload | MiThinkBot",
+  "desc": "Change the background of a PDF for free. Add a soft reading colour, a brand colour or your letterhead picture behind every page, while the text stays selectable.",
+  "h1": "PDF Background Changer",
+  "sub": "Place a colour or your own letterhead behind the text, without touching the text itself.",
+  "accept": ".pdf,application/pdf",
+  "multiple": true,
+  "steps": [
+   "Add your PDF.",
+   "Choose a colour, or pick a picture such as your letterhead.",
+   "Set the strength and the pages, then download."
+  ],
+  "faqs": [
+   [
+    "Nothing changed in my scanned PDF. Why?",
+    "A scan is one full-page picture with its own white paper. Use the “blend” option so the colour shows through the white."
+   ],
+   [
+    "Can I use my company letterhead?",
+    "Yes. Save the letterhead as a JPG or PNG and choose it as the picture. It is stretched to fill the page, so use an A4-shaped picture."
+   ],
+   [
+    "Are my files uploaded?",
+    "No. PDF Background Changer works inside your browser, so your files stay on your device."
+   ]
+  ],
+  "related": [
+   "add-watermark",
+   "letterhead-maker",
+   "pdf-header-footer",
+   "edit-pdf"
+  ]
+ },
+ {
+  "slug": "bates-numbering",
+  "name": "Bates Numbering",
+  "icon": "hash",
+  "primary": "edit",
+  "cats": [
+   "pdf",
+   "edit",
+   "business"
+  ],
+  "group": "pdf-pages",
+  "deps": [
+   "lib/kit",
+   "tools/pdf-secure"
+  ],
+  "short": "Stamp legal files with running numbers such as DOC-000001.",
+  "title": "Bates Numbering — Free Online, No Upload | MiThinkBot",
+  "desc": "Add Bates numbers to PDFs online for free. Number pages across many files in one run, with your own prefix, digits and position. Useful for legal and audit papers.",
+  "h1": "Bates Numbering",
+  "sub": "One running number across all your files, such as DOC-000001, with your own prefix and suffix.",
+  "accept": ".pdf,application/pdf",
+  "multiple": true,
+  "steps": [
+   "Add the PDFs and drag them into order.",
+   "Set the prefix, the first number, how many digits and the position.",
+   "Download the numbered files, separately or joined in one PDF."
+  ],
+  "faqs": [
+   [
+    "Does the number continue across files?",
+    "Yes. If the first file ends at DOC-000120, the second one starts at DOC-000121."
+   ],
+   [
+    "What are Bates numbers used for?",
+    "Lawyers, auditors and companies use them so that every page in a large set has its own number to refer to."
+   ],
+   [
+    "Are my files uploaded?",
+    "No. Bates Numbering works inside your browser, so your files stay on your device."
+   ]
+  ],
+  "related": [
+   "add-page-numbers",
+   "pdf-header-footer",
+   "merge-pdf",
+   "redact-pdf"
+  ]
+ },
+ {
+  "slug": "remove-blank-pages",
+  "name": "Remove Blank Pages from PDF",
+  "icon": "eraser",
+  "primary": "edit",
+  "cats": [
+   "pdf",
+   "edit"
+  ],
+  "group": "pdf-pages",
+  "deps": [
+   "lib/kit",
+   "tools/pdf-secure"
+  ],
+  "short": "Find and delete empty pages in scans automatically.",
+  "title": "Remove Blank Pages from PDF — Free Online, No Upload | MiThinkBot",
+  "desc": "Remove blank pages from a PDF for free. The bot finds empty pages, even slightly dirty scanned ones, and you check them before they are deleted.",
+  "h1": "Remove Blank Pages from PDF",
+  "sub": "The bot finds the empty pages, you confirm, and they are gone.",
+  "accept": ".pdf,application/pdf",
+  "multiple": true,
+  "steps": [
+   "Add your PDF. Every page is checked right away.",
+   "Look at the pages marked in red and click any you want to keep.",
+   "Press the button to save the PDF without them."
+  ],
+  "faqs": [
+   [
+    "Will it remove pages with very little text?",
+    "A page with even one short line is kept by default. You can make the check stricter or looser with the slider."
+   ],
+   [
+    "Does it work on scanned papers?",
+    "Yes. Light dust, shadows and grey paper are ignored, so the empty back sides of scanned sheets are found."
+   ],
+   [
+    "Are my files uploaded?",
+    "No. Remove Blank Pages from PDF works inside your browser, so your files stay on your device."
+   ]
+  ],
+  "related": [
+   "delete-pdf-pages",
+   "organize-pdf",
+   "compress-pdf",
+   "document-scanner"
+  ]
+ },
+ {
+  "slug": "pdf-table-of-contents",
+  "name": "PDF Table of Contents Maker",
+  "icon": "list",
+  "primary": "edit",
+  "cats": [
+   "pdf",
+   "edit"
+  ],
+  "group": "pdf-pages",
+  "deps": [
+   "lib/kit",
+   "tools/pdf-secure"
+  ],
+  "short": "Build a clickable contents page from the headings in your PDF.",
+  "title": "PDF Table of Contents Maker — Free Online, No Upload | MiThinkBot",
+  "desc": "Create a table of contents for a PDF online for free. Headings are found automatically, you can edit them, and the finished page is clickable with bookmarks.",
+  "h1": "PDF Table of Contents Maker",
+  "sub": "The bot finds your headings and builds a contents page with links and bookmarks.",
+  "accept": ".pdf,application/pdf",
+  "multiple": false,
+  "steps": [
+   "Add your PDF. Headings are found by their size and weight.",
+   "Fix any title, page number or level, and add or remove lines.",
+   "Download the PDF with a clickable contents page at the front."
+  ],
+  "faqs": [
+   [
+    "What if my PDF is a scan?",
+    "A scan has no text to read, so run Searchable PDF first, or type the lines yourself."
+   ],
+   [
+    "Do the page numbers stay right?",
+    "Yes. The contents page is counted, so every link goes to the correct page."
+   ],
+   [
+    "Are my files uploaded?",
+    "No. PDF Table of Contents Maker works inside your browser, so your files stay on your device."
+   ]
+  ],
+  "related": [
+   "pdf-header-footer",
+   "add-page-numbers",
+   "merge-pdf",
+   "searchable-pdf"
+  ]
+ },
+ {
+  "slug": "flatten-pdf",
+  "name": "Flatten PDF",
+  "icon": "layers",
+  "primary": "edit",
+  "cats": [
+   "pdf",
+   "edit"
+  ],
+  "group": "pdf-pages",
+  "deps": [
+   "lib/kit",
+   "tools/pdf-secure"
+  ],
+  "short": "Lock filled forms, signatures and comments into the page.",
+  "title": "Flatten PDF — Free Online, No Upload | MiThinkBot",
+  "desc": "Flatten a PDF online for free. Form fields, signatures, stamps and comments become part of the page so they print right and can't be changed. Text stays selectable.",
+  "h1": "Flatten PDF",
+  "sub": "Filled fields, signatures and comments become a fixed part of the page.",
+  "accept": ".pdf,application/pdf",
+  "multiple": true,
+  "steps": [
+   "Add one or more PDFs.",
+   "Press Flatten PDF. There is nothing to set up.",
+   "Download files that look the same but can no longer be edited as forms."
+  ],
+  "faqs": [
+   [
+    "Why should I flatten a form before sending it?",
+    "Some printers, portals and phone apps don't show form fields. After flattening, everyone sees the same page."
+   ],
+   [
+    "Can I undo it?",
+    "No. Keep the original if you may need to change the answers later."
+   ],
+   [
+    "Are my files uploaded?",
+    "No. Flatten PDF works inside your browser, so your files stay on your device."
+   ]
+  ],
+  "related": [
+   "edit-pdf",
+   "protect-pdf",
+   "grayscale-pdf",
+   "compress-pdf"
+  ]
+ },
+ {
+  "slug": "repair-pdf",
+  "name": "Repair PDF",
+  "icon": "tool",
+  "primary": "pdf",
+  "cats": [
+   "pdf",
+   "edit"
+  ],
+  "group": "pdf-pages",
+  "deps": [
+   "lib/kit",
+   "tools/pdf-secure"
+  ],
+  "short": "Open damaged PDFs again by rebuilding their structure.",
+  "title": "Repair PDF — Free Online, No Upload | MiThinkBot",
+  "desc": "Repair a damaged or corrupt PDF online for free. The bot rebuilds the broken index and saves every page that can still be read. Your file stays on your device.",
+  "h1": "Repair PDF",
+  "sub": "When a PDF won't open, the bot rebuilds its structure and saves what is still there.",
+  "accept": ".pdf,application/pdf",
+  "multiple": true,
+  "steps": [
+   "Add the PDF that shows an error.",
+   "Press Repair PDF. The bot tries several methods, one after another.",
+   "Read the report and download the repaired file."
+  ],
+  "faqs": [
+   [
+    "Can every damaged PDF be fixed?",
+    "No. If the download stopped halfway, the missing pages aren't in the file and no tool can bring them back. Pages that are there are usually saved."
+   ],
+   [
+    "It asks for a password. Is the file broken?",
+    "No, it is protected. Open it with Unlock PDF and the password first."
+   ],
+   [
+    "Are my files uploaded?",
+    "No. Repair PDF works inside your browser, so your files stay on your device."
+   ]
+  ],
+  "related": [
+   "compress-pdf",
+   "unlock-pdf",
+   "flatten-pdf",
+   "merge-pdf"
+  ]
+ },
+ {
+  "slug": "grayscale-pdf",
+  "name": "Grayscale PDF",
+  "icon": "contrast",
+  "primary": "edit",
+  "cats": [
+   "pdf",
+   "edit",
+   "compress"
+  ],
+  "group": "pdf-pages",
+  "deps": [
+   "lib/kit",
+   "tools/pdf-secure"
+  ],
+  "short": "Turn colour pages into grey or pure black and white.",
+  "title": "Grayscale PDF — Free Online, No Upload | MiThinkBot",
+  "desc": "Convert a colour PDF to grayscale or black and white for free. Save ink, meet court and portal rules, and choose the quality and the pages.",
+  "h1": "Grayscale PDF",
+  "sub": "Save ink or meet the rules: turn colour pages into grey or pure black and white.",
+  "accept": ".pdf,application/pdf",
+  "multiple": true,
+  "steps": [
+   "Add your PDF files.",
+   "Choose grayscale or pure black and white, then the quality.",
+   "Download the converted PDF."
+  ],
+  "faqs": [
+   [
+    "Can I still select the text?",
+    "English text stays selectable when that option is on. The page itself is redrawn as a picture."
+   ],
+   [
+    "Which is better for scanned papers?",
+    "Pure black and white. It removes grey shadows from the paper and usually gives the smallest file."
+   ],
+   [
+    "Are my files uploaded?",
+    "No. Grayscale PDF works inside your browser, so your files stay on your device."
+   ]
+  ],
+  "related": [
+   "compress-pdf",
+   "n-up-pdf",
+   "pdf-to-tiff",
+   "flatten-pdf"
+  ]
+ },
+ {
+  "slug": "compare-pdf",
+  "name": "Compare PDF",
+  "icon": "compare",
+  "primary": "pdf",
+  "cats": [
+   "pdf",
+   "edit"
+  ],
+  "group": "pdf-convert",
+  "deps": [
+   "lib/kit"
+  ],
+  "minFiles": 2,
+  "short": "See what changed between two versions of a PDF.",
+  "title": "Compare PDF — Free Online, No Upload | MiThinkBot",
+  "desc": "Compare two PDF files online for free. See added and removed words in colour and visual changes marked on the page. Contracts stay private on your device.",
+  "h1": "Compare PDF",
+  "sub": "Put two versions side by side and see every changed word and every moved line.",
+  "accept": ".pdf,application/pdf",
+  "multiple": true,
+  "steps": [
+   "Add the old version first and the new version second.",
+   "Choose to compare the text, the look, or both.",
+   "Read the changes on screen and download the report."
+  ],
+  "faqs": [
+   [
+    "Is it safe for contracts?",
+    "Yes. Both files are read inside your browser and are never sent anywhere."
+   ],
+   [
+    "Can it compare scanned PDFs?",
+    "A scan has no text, so choose “Look only”, or make both files searchable first."
+   ],
+   [
+    "Are my files uploaded?",
+    "No. Compare PDF works inside your browser, so your files stay on your device."
+   ]
+  ],
+  "related": [
+   "compare-word",
+   "compare-excel",
+   "redact-pdf",
+   "pdf-to-text"
+  ]
+ },
+ {
+  "slug": "redact-pdf",
+  "name": "Redact PDF",
+  "icon": "redact",
+  "primary": "pdf",
+  "cats": [
+   "pdf",
+   "edit"
+  ],
+  "group": "pdf-convert",
+  "deps": [
+   "lib/kit"
+  ],
+  "short": "Black out names, numbers and details for good.",
+  "title": "Redact PDF — Free Online, No Upload | MiThinkBot",
+  "desc": "Redact a PDF online for free. Draw over private details or search for a word, and the text under the box is really removed, not just covered.",
+  "h1": "Redact PDF",
+  "sub": "Cover private details and the text underneath is really removed from the file.",
+  "accept": ".pdf,application/pdf",
+  "multiple": false,
+  "steps": [
+   "Add your PDF and draw boxes over anything private.",
+   "Or search for a name or number and mark every match at once.",
+   "Download the redacted PDF and check it once before you share it."
+  ],
+  "faqs": [
+   [
+    "Can someone remove the black box and read the text?",
+    "No. Pages with boxes are redrawn as pictures, so the words under the box aren't in the file any more."
+   ],
+   [
+    "Are hidden details removed too?",
+    "Yes. The author, title and other hidden details in the file are cleared as well."
+   ],
+   [
+    "Are my files uploaded?",
+    "No. Redact PDF works inside your browser, so your files stay on your device."
+   ]
+  ],
+  "related": [
+   "protect-pdf",
+   "edit-pdf-metadata",
+   "document-metadata-remover",
+   "compare-pdf"
+  ],
+  "badge": "New"
+ },
+ {
+  "slug": "searchable-pdf",
+  "name": "Searchable PDF (OCR)",
+  "icon": "ocr",
+  "primary": "convert",
+  "cats": [
+   "pdf",
+   "convert"
+  ],
+  "group": "pdf-convert",
+  "deps": [
+   "lib/kit"
+  ],
+  "short": "Make scanned PDFs searchable so you can find and copy text.",
+  "title": "Searchable PDF (OCR) — OCR a Scanned PDF | MiThinkBot",
+  "desc": "Turn a scanned PDF into a searchable PDF with free OCR. The page looks the same, but you can search, select and copy the text. Works with Hindi, English and more.",
+  "h1": "Searchable PDF (OCR)",
+  "sub": "Your scan looks the same, but now you can search it and copy the words.",
+  "accept": ".pdf,application/pdf",
+  "multiple": true,
+  "steps": [
+   "Add a scanned PDF.",
+   "Choose the language, and a second one if the page mixes two.",
+   "Wait while the bot reads each page, then download the searchable PDF."
+  ],
+  "faqs": [
+   [
+    "How accurate is it?",
+    "Clear printed pages at 200 DPI or more read very well. Handwriting and blurred photos don't read reliably."
+   ],
+   [
+    "Why does the first run take longer?",
+    "The reading engine and language are loaded once, then kept by your browser for next time."
+   ],
+   [
+    "Are my files uploaded?",
+    "No. Searchable PDF (OCR) works inside your browser, so your files stay on your device."
+   ]
+  ],
+  "related": [
+   "ocr-image-to-text",
+   "pdf-to-text",
+   "pdf-to-word",
+   "document-scanner"
+  ],
+  "badge": "New"
+ },
+ {
+  "slug": "extract-images-from-pdf",
+  "name": "Extract Images from PDF",
+  "icon": "image",
+  "primary": "convert",
+  "cats": [
+   "pdf",
+   "image",
+   "convert"
+  ],
+  "group": "pdf-convert",
+  "deps": [
+   "lib/kit"
+  ],
+  "short": "Save every picture inside a PDF at full size.",
+  "title": "Extract Images from PDF — Free Online, No Upload | MiThinkBot",
+  "desc": "Extract all images from a PDF for free. Get the original pictures at full resolution as PNG or JPG in one ZIP. Skip tiny icons and repeated logos.",
+  "h1": "Extract Images from PDF",
+  "sub": "Take every photo and picture out of a PDF at its original size.",
+  "accept": ".pdf,application/pdf",
+  "multiple": true,
+  "steps": [
+   "Add one or more PDFs.",
+   "Choose PNG or JPG and the smallest size you want.",
+   "Download the pictures one by one or in a ZIP."
+  ],
+  "faqs": [
+   [
+    "How is this different from PDF to JPG?",
+    "PDF to JPG takes a picture of the whole page. This tool takes out only the pictures placed on the page, at their own size."
+   ],
+   [
+    "A chart is missing. Why?",
+    "Charts drawn with lines and text aren't stored as pictures. Use PDF to PNG or PDF to SVG for those pages."
+   ],
+   [
+    "Are my files uploaded?",
+    "No. Extract Images from PDF works inside your browser, so your files stay on your device."
+   ]
+  ],
+  "related": [
+   "pdf-to-jpg",
+   "pdf-to-png",
+   "extract-images-from-powerpoint",
+   "image-compressor"
+  ]
+ },
+ {
+  "slug": "pdf-to-long-image",
+  "name": "PDF to Long Image",
+  "icon": "image",
+  "primary": "convert",
+  "cats": [
+   "pdf",
+   "image",
+   "convert"
+  ],
+  "from": "PDF",
+  "to": "JPG",
+  "group": "pdf-convert",
+  "deps": [
+   "lib/kit"
+  ],
+  "short": "Join all pages into one tall picture for WhatsApp or Instagram.",
+  "title": "PDF to Long Image — Free Online, No Upload | MiThinkBot",
+  "desc": "Convert a PDF to one long image for free. All pages are joined in a single tall JPG or PNG that is easy to share on WhatsApp, Telegram or social media.",
+  "h1": "PDF to Long Image",
+  "sub": "All your pages in one tall picture that opens anywhere, without a PDF app.",
+  "accept": ".pdf,application/pdf",
+  "multiple": true,
+  "steps": [
+   "Add your PDF.",
+   "Choose the width, the gap between pages and JPG or PNG.",
+   "Download the long picture and share it."
+  ],
+  "faqs": [
+   [
+    "Why did I get more than one picture?",
+    "Phones can't open extremely tall images, so a long document is split into numbered parts that fit the limit."
+   ],
+   [
+    "Which width should I pick?",
+    "1080 px reads well on phones. Choose 1600 px for pages with small print."
+   ],
+   [
+    "Are my files uploaded?",
+    "No. PDF to Long Image works inside your browser, so your files stay on your device."
+   ]
+  ],
+  "related": [
+   "pdf-to-jpg",
+   "pdf-to-png",
+   "image-compressor",
+   "compress-image-to-kb"
+  ]
+ },
+ {
+  "slug": "pdf-to-powerpoint",
+  "name": "PDF to PowerPoint",
+  "icon": "ppt",
+  "primary": "convert",
+  "cats": [
+   "pdf",
+   "ppt",
+   "convert"
+  ],
+  "from": "PDF",
+  "to": "PPTX",
+  "group": "pdf-convert",
+  "deps": [
+   "lib/kit"
+  ],
+  "short": "Turn each PDF page into a slide with editable text.",
+  "title": "PDF to PowerPoint — Free Online, No Upload | MiThinkBot",
+  "desc": "Convert PDF to PowerPoint online for free. Get a real .pptx file with editable text boxes, or exact page pictures, without uploading your file.",
+  "h1": "PDF to PowerPoint",
+  "sub": "Every page becomes a slide. Keep the text editable or keep the exact look.",
+  "accept": ".pdf,application/pdf",
+  "multiple": true,
+  "steps": [
+   "Add your PDF.",
+   "Choose editable text or exact picture slides.",
+   "Download the .pptx and open it in PowerPoint, Google Slides or LibreOffice."
+  ],
+  "faqs": [
+   [
+    "Will it look exactly the same?",
+    "Picture slides look identical. Editable slides are very close, but fonts are matched to the nearest Office font, so lines can shift a little."
+   ],
+   [
+    "Are charts and tables editable?",
+    "No. They stay as pictures on the slide. The text around them can be edited."
+   ],
+   [
+    "Are my files uploaded?",
+    "No. PDF to PowerPoint works inside your browser, so your files stay on your device."
+   ]
+  ],
+  "related": [
+   "pdf-to-word",
+   "pdf-to-excel",
+   "merge-powerpoint",
+   "powerpoint-to-text"
+  ],
+  "badge": "New"
+ },
+ {
+  "slug": "html-to-pdf",
+  "name": "HTML to PDF",
+  "icon": "code",
+  "primary": "convert",
+  "cats": [
+   "pdf",
+   "convert"
+  ],
+  "from": "HTML",
+  "to": "PDF",
+  "group": "pdf-convert",
+  "deps": [
+   "lib/kit"
+  ],
+  "noFiles": true,
+  "short": "Turn HTML code or saved web pages into a PDF.",
+  "title": "HTML to PDF — Free Online, No Upload | MiThinkBot",
+  "desc": "Convert HTML to PDF online for free. Paste your code or open .html files, choose the page size and margins, and get a clean PDF made in your browser.",
+  "h1": "HTML to PDF",
+  "sub": "Paste HTML and CSS or open a saved page, then get a neat PDF.",
+  "accept": ".html,.htm",
+  "multiple": true,
+  "steps": [
+   "Paste your code, or open one or more .html files.",
+   "Choose the paper, direction and margins.",
+   "Press Convert and download the PDF."
+  ],
+  "faqs": [
+   [
+    "Can I type a website address?",
+    "No. Browsers don't let one site read another. Open the page, save it with Ctrl+S, then add the saved file here."
+   ],
+   [
+    "Is my CSS used?",
+    "Yes, styles inside the file are used. Scripts are switched off for safety, so content that needs JavaScript won't appear."
+   ],
+   [
+    "Are my files uploaded?",
+    "No. HTML to PDF works inside your browser, so your files stay on your device."
+   ]
+  ],
+  "related": [
+   "markdown-to-pdf",
+   "pdf-to-html",
+   "word-to-html",
+   "text-to-pdf"
+  ]
+ },
+ {
+  "slug": "markdown-to-pdf",
+  "name": "Markdown to PDF",
+  "icon": "code",
+  "primary": "convert",
+  "cats": [
+   "pdf",
+   "convert",
+   "text"
+  ],
+  "from": "MD",
+  "to": "PDF",
+  "group": "pdf-convert",
+  "deps": [
+   "lib/kit"
+  ],
+  "noFiles": true,
+  "short": "Turn .md notes into a styled PDF with tables and code.",
+  "title": "Markdown to PDF — Free Online, No Upload | MiThinkBot",
+  "desc": "Convert Markdown to PDF for free. Headings, tables, task lists and code blocks are styled nicely, with four themes to choose from. Works in your browser.",
+  "h1": "Markdown to PDF",
+  "sub": "Write or paste Markdown, choose a style, and get a PDF that looks finished.",
+  "accept": ".md,.markdown,.txt",
+  "multiple": true,
+  "steps": [
+   "Paste Markdown or open your .md files.",
+   "Choose a style, the paper and the margins.",
+   "Download the PDF."
+  ],
+  "faqs": [
+   [
+    "Which Markdown is supported?",
+    "GitHub style: headings, bold, italics, links, lists, task lists, tables, quotes and code blocks."
+   ],
+   [
+    "Can I use pictures?",
+    "Yes, when they use a full web link that allows it or are embedded in the file. Pictures from a folder on your computer can't be found."
+   ],
+   [
+    "Are my files uploaded?",
+    "No. Markdown to PDF works inside your browser, so your files stay on your device."
+   ]
+  ],
+  "related": [
+   "html-to-pdf",
+   "word-to-markdown",
+   "text-to-pdf",
+   "merge-pdf"
+  ]
+ },
+ {
+  "slug": "pdf-to-html",
+  "name": "PDF to HTML",
+  "icon": "code",
+  "primary": "convert",
+  "cats": [
+   "pdf",
+   "convert"
+  ],
+  "from": "PDF",
+  "to": "HTML",
+  "group": "pdf-convert",
+  "deps": [
+   "lib/kit"
+  ],
+  "short": "Make a web page from a PDF, exact or simple.",
+  "title": "PDF to HTML — Free Online, No Upload | MiThinkBot",
+  "desc": "Convert PDF to HTML online for free. Keep the exact look of each page or get simple text HTML that fits phones. One file, ready to open in any browser.",
+  "h1": "PDF to HTML",
+  "sub": "Turn a PDF into a web page, either as an exact copy or as clean, simple text.",
+  "accept": ".pdf,application/pdf",
+  "multiple": true,
+  "steps": [
+   "Add your PDF.",
+   "Choose “Looks like the PDF” or “Simple text page”.",
+   "Download one .html file with everything inside it."
+  ],
+  "faqs": [
+   [
+    "Which layout should I choose?",
+    "Use the exact layout for brochures and forms. Use the simple page for articles that people read on phones."
+   ],
+   [
+    "Can I put the page on my website?",
+    "Yes. Everything is inside one file, so you can upload it as it is."
+   ],
+   [
+    "Are my files uploaded?",
+    "No. PDF to HTML works inside your browser, so your files stay on your device."
+   ]
+  ],
+  "related": [
+   "html-to-pdf",
+   "pdf-to-text",
+   "word-to-html",
+   "pdf-to-svg"
+  ]
+ },
+ {
+  "slug": "pdf-to-svg",
+  "name": "PDF to SVG",
+  "icon": "pen",
+  "primary": "convert",
+  "cats": [
+   "pdf",
+   "image",
+   "convert"
+  ],
+  "from": "PDF",
+  "to": "SVG",
+  "group": "pdf-convert",
+  "deps": [
+   "lib/kit"
+  ],
+  "short": "Save pages as vector drawings that stay sharp at any size.",
+  "title": "PDF to SVG — Free Online, No Upload | MiThinkBot",
+  "desc": "Convert PDF to SVG online for free. Every page becomes a vector file with real text, sharp at any size. Ideal for logos, plans and diagrams.",
+  "h1": "PDF to SVG",
+  "sub": "Get logos, plans and drawings as vectors that never go blurry.",
+  "accept": ".pdf,application/pdf",
+  "multiple": true,
+  "steps": [
+   "Add your PDF.",
+   "Type the pages you want, or leave it empty for all of them.",
+   "Download one SVG for each page."
+  ],
+  "faqs": [
+   [
+    "Can I edit the SVG?",
+    "Yes. Open it in Inkscape, Illustrator or Figma. Shapes and text are separate objects."
+   ],
+   [
+    "Will a scanned PDF become a vector?",
+    "No. A scan is a photo, and it stays a photo inside the SVG."
+   ],
+   [
+    "Are my files uploaded?",
+    "No. PDF to SVG works inside your browser, so your files stay on your device."
+   ]
+  ],
+  "related": [
+   "pdf-to-png",
+   "pdf-to-html",
+   "extract-images-from-pdf",
+   "pdf-to-jpg"
+  ]
+ },
+ {
+  "slug": "pdf-to-tiff",
+  "name": "PDF to TIFF",
+  "icon": "pdf2img",
+  "primary": "convert",
+  "cats": [
+   "pdf",
+   "image",
+   "convert"
+  ],
+  "from": "PDF",
+  "to": "TIFF",
+  "group": "pdf-convert",
+  "deps": [
+   "lib/kit"
+  ],
+  "short": "Make multi-page TIFF files for fax, court and archive use.",
+  "title": "PDF to TIFF — Free Online, No Upload | MiThinkBot",
+  "desc": "Convert PDF to TIFF online for free. Create one multi-page TIFF or a file for each page, in colour, grey or black and white, from 150 to 300 DPI.",
+  "h1": "PDF to TIFF",
+  "sub": "Make multi-page TIFFs in colour, grey or black and white, up to 300 DPI.",
+  "accept": ".pdf,application/pdf",
+  "multiple": true,
+  "steps": [
+   "Add your PDF files.",
+   "Choose the colour, the resolution and one file or many.",
+   "Download the TIFF."
+  ],
+  "faqs": [
+   [
+    "Which settings do fax and court portals need?",
+    "Usually black and white at 200 or 300 DPI. Check the rules of your portal to be sure."
+   ],
+   [
+    "Does it lose quality?",
+    "No. The TIFF uses lossless compression, so nothing is blurred after the page is drawn."
+   ],
+   [
+    "Are my files uploaded?",
+    "No. PDF to TIFF works inside your browser, so your files stay on your device."
+   ]
+  ],
+  "related": [
+   "tiff-to-pdf",
+   "pdf-to-jpg",
+   "grayscale-pdf",
+   "pdf-to-png"
+  ]
+ },
+ {
+  "slug": "tiff-to-pdf",
+  "name": "TIFF to PDF",
+  "icon": "img2pdf",
+  "primary": "convert",
+  "cats": [
+   "pdf",
+   "image",
+   "convert"
+  ],
+  "from": "TIFF",
+  "to": "PDF",
+  "group": "pdf-convert",
+  "deps": [
+   "lib/kit"
+  ],
+  "short": "Convert TIFF scans, including multi-page files, to PDF.",
+  "title": "TIFF to PDF — Free Online, No Upload | MiThinkBot",
+  "desc": "Convert TIFF to PDF online for free. Multi-page TIFF and TIF scans are fully supported. Join many files in one PDF, choose the page size and keep it private.",
+  "h1": "TIFF to PDF",
+  "sub": "Turn TIFF and TIF scans into a PDF that opens on any phone.",
+  "accept": ".tif,.tiff",
+  "multiple": true,
+  "steps": [
+   "Add your .tif or .tiff files and drag them into order.",
+   "Choose one combined PDF or one for each file.",
+   "Download the PDF."
+  ],
+  "faqs": [
+   [
+    "Are all the pages inside a TIFF included?",
+    "Yes. Every page in a multi-page TIFF becomes a page in the PDF."
+   ],
+   [
+    "Will the scan look the same?",
+    "Yes. Choose Lossless to keep every pixel, or High for a smaller file that looks the same to the eye."
+   ],
+   [
+    "Are my files uploaded?",
+    "No. TIFF to PDF works inside your browser, so your files stay on your device."
+   ]
+  ],
+  "related": [
+   "pdf-to-tiff",
+   "jpg-to-pdf",
+   "searchable-pdf",
+   "compress-pdf"
+  ]
+ },
+ {
+  "slug": "word-to-jpg",
+  "name": "Word to JPG",
+  "icon": "word",
+  "primary": "convert",
+  "cats": [
+   "word",
+   "image",
+   "convert"
+  ],
+  "from": "DOCX",
+  "to": "JPG",
+  "group": "word",
+  "deps": [
+   "lib/kit"
+  ],
+  "short": "Turn every Word page into a JPG picture.",
+  "title": "Word to JPG — Free Online, No Upload | MiThinkBot",
+  "desc": "Convert Word to JPG online for free. Each page of your .docx becomes a clear picture you can send on WhatsApp or upload to a form. No Word needed.",
+  "h1": "Word to JPG",
+  "sub": "Every page of your document becomes a clear picture you can share anywhere.",
+  "accept": ".docx",
+  "multiple": true,
+  "steps": [
+   "Add your .docx files.",
+   "Choose the picture quality.",
+   "Download one JPG for each page, or all of them in a ZIP."
+  ],
+  "faqs": [
+   [
+    "Do I need Microsoft Word?",
+    "No. The pages are drawn in your browser."
+   ],
+   [
+    "Why does a line break in a different place?",
+    "If your document uses a font that isn't on this device, a similar one is used and lines can move slightly."
+   ],
+   [
+    "Are my files uploaded?",
+    "No. Word to JPG works inside your browser, so your files stay on your device."
+   ]
+  ],
+  "related": [
+   "word-to-png",
+   "word-to-pdf",
+   "pdf-to-jpg",
+   "compress-image-to-kb"
+  ]
+ },
+ {
+  "slug": "word-to-png",
+  "name": "Word to PNG",
+  "icon": "word",
+  "primary": "convert",
+  "cats": [
+   "word",
+   "image",
+   "convert"
+  ],
+  "from": "DOCX",
+  "to": "PNG",
+  "group": "word",
+  "deps": [
+   "lib/kit"
+  ],
+  "short": "Save Word pages as sharp PNG pictures.",
+  "title": "Word to PNG — Free Online, No Upload | MiThinkBot",
+  "desc": "Convert Word to PNG online for free. Get sharp, lossless pictures of every page of a .docx file, made in your browser and never uploaded.",
+  "h1": "Word to PNG",
+  "sub": "Sharp, lossless pictures of every page, good for slides and websites.",
+  "accept": ".docx",
+  "multiple": true,
+  "steps": [
+   "Add your .docx files.",
+   "Choose the size of the pictures.",
+   "Download the PNG files."
+  ],
+  "faqs": [
+   [
+    "Should I choose PNG or JPG?",
+    "PNG keeps small text crisp. JPG makes smaller files, which is better for sending photos."
+   ],
+   [
+    "Can I convert old .doc files?",
+    "Not directly. Open the file in Word or Google Docs, save it as .docx, then add it here."
+   ],
+   [
+    "Are my files uploaded?",
+    "No. Word to PNG works inside your browser, so your files stay on your device."
+   ]
+  ],
+  "related": [
+   "word-to-jpg",
+   "word-to-pdf",
+   "pdf-to-png",
+   "word-to-html"
+  ]
+ },
+ {
+  "slug": "word-to-text",
+  "name": "Word to Text",
+  "icon": "type",
+  "primary": "convert",
+  "cats": [
+   "word",
+   "text",
+   "convert"
+  ],
+  "from": "DOCX",
+  "to": "TXT",
+  "group": "word",
+  "deps": [
+   "lib/kit"
+  ],
+  "short": "Pull plain text out of Word files, lists and tables included.",
+  "title": "Word to Text — Free Online, No Upload | MiThinkBot",
+  "desc": "Convert Word to plain text for free. Extract clean .txt from .docx files, with lists and tables in order. Convert many files at once in your browser.",
+  "h1": "Word to Text",
+  "sub": "Get clean text from Word files, with lists and tables in the right order.",
+  "accept": ".docx",
+  "multiple": true,
+  "steps": [
+   "Add one or more .docx files.",
+   "Choose whether to keep bullets and which line endings to use.",
+   "Copy the text or download the .txt file."
+  ],
+  "faqs": [
+   [
+    "Are headers and footers included?",
+    "No. Only the main text, lists and tables are taken out."
+   ],
+   [
+    "Does Hindi text work?",
+    "Yes. The file is saved as UTF-8, so every language is kept."
+   ],
+   [
+    "Are my files uploaded?",
+    "No. Word to Text works inside your browser, so your files stay on your device."
+   ]
+  ],
+  "related": [
+   "word-to-markdown",
+   "pdf-to-text",
+   "text-to-word",
+   "word-counter"
+  ]
+ },
+ {
+  "slug": "text-to-word",
+  "name": "Text to Word",
+  "icon": "word",
+  "primary": "convert",
+  "cats": [
+   "word",
+   "text",
+   "convert"
+  ],
+  "from": "TXT",
+  "to": "DOCX",
+  "group": "word",
+  "deps": [
+   "lib/kit"
+  ],
+  "noFiles": true,
+  "short": "Turn plain text into a formatted Word document.",
+  "title": "Text to Word — Free Online, No Upload | MiThinkBot",
+  "desc": "Convert text to Word online for free. Paste text or open a .txt file and get a real .docx with headings, bullets, your font and page size.",
+  "h1": "Text to Word",
+  "sub": "Paste your text and get a real Word file with headings and bullets.",
+  "accept": ".txt,.md,.csv,.log",
+  "multiple": true,
+  "steps": [
+   "Paste your text or open .txt files.",
+   "Choose the font, size and how line breaks should work.",
+   "Download the .docx."
+  ],
+  "faqs": [
+   [
+    "How do I make headings?",
+    "Start a line with # for a title or ## for a smaller heading. Start a line with - for a bullet."
+   ],
+   [
+    "Can I open the file in Google Docs?",
+    "Yes. It is a standard .docx that opens in Word, Google Docs and LibreOffice."
+   ],
+   [
+    "Are my files uploaded?",
+    "No. Text to Word works inside your browser, so your files stay on your device."
+   ]
+  ],
+  "related": [
+   "word-to-text",
+   "html-to-word",
+   "text-to-pdf",
+   "letterhead-maker"
+  ]
+ },
+ {
+  "slug": "merge-word",
+  "name": "Merge Word Files",
+  "icon": "merge",
+  "primary": "word",
+  "cats": [
+   "word",
+   "edit"
+  ],
+  "group": "word",
+  "deps": [
+   "lib/kit"
+  ],
+  "minFiles": 2,
+  "short": "Join several .docx files into one, formatting kept.",
+  "title": "Merge Word Files — Free Online, No Upload | MiThinkBot",
+  "desc": "Merge Word documents online for free. Combine many .docx files into one and keep styles, pictures, tables, lists and footnotes. No upload, no watermark.",
+  "h1": "Merge Word Files",
+  "sub": "Join many Word files into one, with each file's formatting kept.",
+  "accept": ".docx",
+  "multiple": true,
+  "steps": [
+   "Add two or more .docx files and drag them into order.",
+   "Choose whether each file starts on a new page.",
+   "Download the merged .docx."
+  ],
+  "faqs": [
+   [
+    "Will headers and page sizes be kept?",
+    "Yes, when each file starts on a new page. Every part then keeps its own header, footer and margins."
+   ],
+   [
+    "What isn't carried over?",
+    "Comments are left out. Text, pictures, tables, links and footnotes are kept."
+   ],
+   [
+    "Are my files uploaded?",
+    "No. Merge Word Files works inside your browser, so your files stay on your device."
+   ]
+  ],
+  "related": [
+   "split-word",
+   "word-to-pdf",
+   "compare-word",
+   "merge-pdf"
+  ],
+  "badge": "New"
+ },
+ {
+  "slug": "split-word",
+  "name": "Split Word File",
+  "icon": "split",
+  "primary": "word",
+  "cats": [
+   "word",
+   "edit"
+  ],
+  "group": "word",
+  "deps": [
+   "lib/kit"
+  ],
+  "short": "Cut a long document into parts at headings or page breaks.",
+  "title": "Split Word File — Free Online, No Upload | MiThinkBot",
+  "desc": "Split a Word document online for free. Divide a .docx by heading, page break or section, and every part keeps its styles, pictures and header.",
+  "h1": "Split Word File",
+  "sub": "Divide a long document into chapters, with the original formatting in each part.",
+  "accept": ".docx",
+  "multiple": true,
+  "steps": [
+   "Add your .docx file.",
+   "Choose where to cut: headings, page breaks or sections.",
+   "Download the parts in a ZIP."
+  ],
+  "faqs": [
+   [
+    "It says there are no headings. Why?",
+    "The titles may only be bold text. In Word, give them the style “Heading 1”, or split at page breaks instead."
+   ],
+   [
+    "Can I split at a certain page number?",
+    "A Word file doesn't store page numbers. Convert it to PDF and use Split PDF for that."
+   ],
+   [
+    "Are my files uploaded?",
+    "No. Split Word File works inside your browser, so your files stay on your device."
+   ]
+  ],
+  "related": [
+   "merge-word",
+   "split-pdf",
+   "word-page-counter",
+   "word-to-pdf"
+  ]
+ },
+ {
+  "slug": "compare-word",
+  "name": "Compare Word Files",
+  "icon": "compare",
+  "primary": "word",
+  "cats": [
+   "word",
+   "edit"
+  ],
+  "group": "word",
+  "deps": [
+   "lib/kit"
+  ],
+  "minFiles": 2,
+  "short": "Find every changed word between two drafts.",
+  "title": "Compare Word Files — Free Online, No Upload | MiThinkBot",
+  "desc": "Compare two Word documents online for free. Added, removed and changed words are shown in colour. Good for contracts, assignments and drafts. Nothing is uploaded.",
+  "h1": "Compare Word Files",
+  "sub": "See exactly what was added, removed or reworded between two drafts.",
+  "accept": ".docx",
+  "multiple": true,
+  "steps": [
+   "Add the old file first and the new file second.",
+   "Choose whether capital letters count as a change.",
+   "Read the coloured result and download the report."
+  ],
+  "faqs": [
+   [
+    "Are font changes shown?",
+    "No. Only the wording is compared, so a change of font or colour isn't listed."
+   ],
+   [
+    "Does it look inside tables?",
+    "Yes. Text in table cells is compared too."
+   ],
+   [
+    "Are my files uploaded?",
+    "No. Compare Word Files works inside your browser, so your files stay on your device."
+   ]
+  ],
+  "related": [
+   "compare-pdf",
+   "compare-excel",
+   "merge-word",
+   "word-page-counter"
+  ]
+ },
+ {
+  "slug": "compress-word",
+  "name": "Compress Word File",
+  "icon": "compress",
+  "primary": "word",
+  "cats": [
+   "word",
+   "compress"
+  ],
+  "group": "word",
+  "deps": [
+   "lib/kit"
+  ],
+  "short": "Make heavy .docx files small enough to email.",
+  "title": "Compress Word File — Free Online, No Upload | MiThinkBot",
+  "desc": "Compress Word files online for free. Shrink large .docx documents by making the pictures smaller, while text, tables and layout stay the same.",
+  "h1": "Compress Word File",
+  "sub": "Shrink heavy documents for email and portals, without touching the text.",
+  "accept": ".docx",
+  "multiple": true,
+  "steps": [
+   "Add your .docx files.",
+   "Choose light, balanced or smallest.",
+   "Download the smaller files and see how much you saved."
+  ],
+  "faqs": [
+   [
+    "How much smaller will it get?",
+    "Documents with phone photos often become much smaller. A file with only text is already small and will hardly change."
+   ],
+   [
+    "Will the pictures look bad?",
+    "Balanced looks the same on screen and in normal printing. Smallest is meant for upload limits."
+   ],
+   [
+    "Are my files uploaded?",
+    "No. Compress Word File works inside your browser, so your files stay on your device."
+   ]
+  ],
+  "related": [
+   "compress-pdf",
+   "compress-powerpoint",
+   "word-to-pdf",
+   "merge-word"
+  ]
+ },
+ {
+  "slug": "word-page-counter",
+  "name": "Word Page Counter",
+  "icon": "hash",
+  "primary": "word",
+  "cats": [
+   "word",
+   "text"
+  ],
+  "group": "word",
+  "deps": [
+   "lib/kit"
+  ],
+  "short": "Count pages, words and characters in many files at once.",
+  "title": "Word Page Counter — Free Online, No Upload | MiThinkBot",
+  "desc": "Count pages and words in Word files for free. Add many .docx files and get pages, words, characters, tables and pictures for each, with a total.",
+  "h1": "Word Page Counter",
+  "sub": "Pages, words and characters for a whole batch of files, with totals.",
+  "accept": ".docx",
+  "multiple": true,
+  "steps": [
+   "Add all your .docx files.",
+   "Press Count pages.",
+   "Read the table, or download it as a CSV for billing."
+  ],
+  "faqs": [
+   [
+    "Where does the page count come from?",
+    "The bot lays the document out and counts the pages. If Word saved a different number in the file, you see that too."
+   ],
+   [
+    "Is it useful for translators?",
+    "Yes. You get words and characters for each file and a total, which makes quoting easier."
+   ],
+   [
+    "Are my files uploaded?",
+    "No. Word Page Counter works inside your browser, so your files stay on your device."
+   ]
+  ],
+  "related": [
+   "word-counter",
+   "word-to-text",
+   "split-word",
+   "word-to-pdf"
+  ]
+ },
+ {
+  "slug": "word-to-html",
+  "name": "Word to HTML",
+  "icon": "code",
+  "primary": "convert",
+  "cats": [
+   "word",
+   "convert"
+  ],
+  "from": "DOCX",
+  "to": "HTML",
+  "group": "word",
+  "deps": [
+   "lib/kit"
+  ],
+  "short": "Get clean HTML from Word, without the messy code.",
+  "title": "Word to HTML — Free Online, No Upload | MiThinkBot",
+  "desc": "Convert Word to clean HTML online for free. Headings, lists, tables, links and pictures become tidy code you can paste into WordPress or an email editor.",
+  "h1": "Word to HTML",
+  "sub": "Clean HTML for WordPress, email or your website, without Word's extra code.",
+  "accept": ".docx",
+  "multiple": true,
+  "steps": [
+   "Add your .docx file.",
+   "Choose a full page or only the content code.",
+   "Copy the code or download the .html file."
+  ],
+  "faqs": [
+   [
+    "Why does it look simpler than my document?",
+    "The tool keeps the structure, not the decoration. Your website's own styles then make it look right."
+   ],
+   [
+    "Are pictures included?",
+    "Yes. They are placed inside the code, or you can leave them out."
+   ],
+   [
+    "Are my files uploaded?",
+    "No. Word to HTML works inside your browser, so your files stay on your device."
+   ]
+  ],
+  "related": [
+   "html-to-word",
+   "word-to-markdown",
+   "pdf-to-html",
+   "word-to-text"
+  ]
+ },
+ {
+  "slug": "html-to-word",
+  "name": "HTML to Word",
+  "icon": "word",
+  "primary": "convert",
+  "cats": [
+   "word",
+   "convert"
+  ],
+  "from": "HTML",
+  "to": "DOCX",
+  "group": "word",
+  "deps": [
+   "lib/kit"
+  ],
+  "noFiles": true,
+  "short": "Turn web code into an editable Word document.",
+  "title": "HTML to Word — Free Online, No Upload | MiThinkBot",
+  "desc": "Convert HTML to Word online for free. Headings, lists, tables, links, colours and pictures become real Word content in a .docx you can edit.",
+  "h1": "HTML to Word",
+  "sub": "Paste web code and get a Word file with real headings, lists and tables.",
+  "accept": ".html,.htm",
+  "multiple": true,
+  "steps": [
+   "Paste your HTML or open .html files.",
+   "Choose the font, size and paper.",
+   "Download the .docx and edit it in Word."
+  ],
+  "faqs": [
+   [
+    "Is the result really editable?",
+    "Yes. Headings, lists and tables are normal Word content, not pictures."
+   ],
+   [
+    "Will a complex web page look the same?",
+    "No. Column layouts made with CSS become one column. Articles, letters and tables convert very well."
+   ],
+   [
+    "Are my files uploaded?",
+    "No. HTML to Word works inside your browser, so your files stay on your device."
+   ]
+  ],
+  "related": [
+   "word-to-html",
+   "text-to-word",
+   "html-to-pdf",
+   "merge-word"
+  ]
+ },
+ {
+  "slug": "word-to-markdown",
+  "name": "Word to Markdown",
+  "icon": "code",
+  "primary": "convert",
+  "cats": [
+   "word",
+   "text",
+   "convert"
+  ],
+  "from": "DOCX",
+  "to": "MD",
+  "group": "word",
+  "deps": [
+   "lib/kit"
+  ],
+  "short": "Convert .docx to clean Markdown for GitHub, Notion or blogs.",
+  "title": "Word to Markdown — Free Online, No Upload | MiThinkBot",
+  "desc": "Convert Word to Markdown online for free. Headings, bold, lists, links and tables become GitHub-style Markdown, with the pictures saved separately.",
+  "h1": "Word to Markdown",
+  "sub": "Clean Markdown from Word files, ready for GitHub, Notion, Obsidian or a blog.",
+  "accept": ".docx",
+  "multiple": true,
+  "steps": [
+   "Add your .docx files.",
+   "Choose the bullet style and whether to save the pictures.",
+   "Copy the Markdown or download the .md file."
+  ],
+  "faqs": [
+   [
+    "Are tables converted?",
+    "Yes, to standard Markdown tables. Merged cells are written as separate cells, because Markdown has no merged cells."
+   ],
+   [
+    "Where are my pictures?",
+    "They are saved as separate files next to the .md file, with the links already in place."
+   ],
+   [
+    "Are my files uploaded?",
+    "No. Word to Markdown works inside your browser, so your files stay on your device."
+   ]
+  ],
+  "related": [
+   "word-to-html",
+   "markdown-to-pdf",
+   "word-to-text",
+   "html-to-word"
+  ]
+ },
+ {
+  "slug": "excel-to-csv",
+  "name": "Excel to CSV",
+  "icon": "excel",
+  "primary": "convert",
+  "cats": [
+   "excel",
+   "convert"
+  ],
+  "from": "XLSX",
+  "to": "CSV",
+  "group": "excel",
+  "deps": [
+   "lib/kit"
+  ],
+  "short": "Save every sheet as a CSV with the right separator.",
+  "title": "Excel to CSV — Free Online, No Upload | MiThinkBot",
+  "desc": "Convert Excel to CSV online for free. Export every sheet of .xlsx or .xls files, choose comma, semicolon or tab, and keep Hindi text readable.",
+  "h1": "Excel to CSV",
+  "sub": "Export one sheet or all of them, with the separator your software needs.",
+  "accept": ".xlsx,.xls,.xlsm,.ods",
+  "multiple": true,
+  "steps": [
+   "Add your Excel files.",
+   "Choose the sheets, the separator and how values are written.",
+   "Download the CSV files."
+  ],
+  "faqs": [
+   [
+    "Why does Hindi text break in other converters?",
+    "Excel needs a small marker at the start of the file. Leave “open correctly in Excel” on and the text reads properly."
+   ],
+   [
+    "What does “raw numbers” mean?",
+    "It writes 1250.5 instead of ₹1,250.50. Choose it when another program will import the file."
+   ],
+   [
+    "Are my files uploaded?",
+    "No. Excel to CSV works inside your browser, so your files stay on your device."
+   ]
+  ],
+  "related": [
+   "csv-to-excel",
+   "excel-to-json",
+   "excel-sheet-extractor",
+   "excel-data-cleaner"
+  ]
+ },
+ {
+  "slug": "csv-to-excel",
+  "name": "CSV to Excel",
+  "icon": "excel",
+  "primary": "convert",
+  "cats": [
+   "excel",
+   "convert"
+  ],
+  "from": "CSV",
+  "to": "XLSX",
+  "group": "excel",
+  "deps": [
+   "lib/kit"
+  ],
+  "noFiles": true,
+  "short": "Open CSV data in Excel with phone numbers and dates intact.",
+  "title": "CSV to Excel — Free Online, No Upload | MiThinkBot",
+  "desc": "Convert CSV to Excel online for free. Leading zeros, long numbers and Indian dates are kept, the heading row is styled, and the separator is found for you.",
+  "h1": "CSV to Excel",
+  "sub": "Get a neat Excel sheet with phone numbers, long IDs and dates kept correctly.",
+  "accept": ".csv,.tsv,.txt",
+  "multiple": true,
+  "steps": [
+   "Paste your data or open .csv and .tsv files.",
+   "Check the separator and date order.",
+   "Download the .xlsx with a styled, filterable heading row."
+  ],
+  "faqs": [
+   [
+    "Will 0981… phone numbers lose the zero?",
+    "No. Numbers that start with 0, and numbers longer than 15 digits, are kept as text exactly as written."
+   ],
+   [
+    "Can I put many CSV files in one workbook?",
+    "Yes. Choose “Sheets in one Excel” and every file gets its own tab."
+   ],
+   [
+    "Are my files uploaded?",
+    "No. CSV to Excel works inside your browser, so your files stay on your device."
+   ]
+  ],
+  "related": [
+   "excel-to-csv",
+   "merge-excel",
+   "json-to-excel",
+   "excel-data-cleaner"
+  ]
+ },
+ {
+  "slug": "merge-excel",
+  "name": "Merge Excel Files",
+  "icon": "merge",
+  "primary": "excel",
+  "cats": [
+   "excel",
+   "edit"
+  ],
+  "group": "excel",
+  "deps": [
+   "lib/kit"
+  ],
+  "minFiles": 2,
+  "short": "Join workbooks as tabs, or stack all rows in one sheet.",
+  "title": "Merge Excel Files — Free Online, No Upload | MiThinkBot",
+  "desc": "Merge Excel files online for free. Put many workbooks in one file as tabs, or stack their rows in one sheet with columns matched by heading.",
+  "h1": "Merge Excel Files",
+  "sub": "Join many workbooks as tabs, or stack all their rows in one clean sheet.",
+  "accept": ".xlsx,.xls,.xlsm,.csv,.ods",
+  "multiple": true,
+  "steps": [
+   "Add two or more Excel or CSV files and set the order.",
+   "Choose tabs or one stacked sheet.",
+   "Download the merged workbook."
+  ],
+  "faqs": [
+   [
+    "My files have columns in a different order. Is that a problem?",
+    "No. When rows are stacked, columns are matched by their heading, not by position."
+   ],
+   [
+    "Are charts kept?",
+    "No. Cell values, colours, number formats and widths are kept. Charts and pictures aren't carried over."
+   ],
+   [
+    "Are my files uploaded?",
+    "No. Merge Excel Files works inside your browser, so your files stay on your device."
+   ]
+  ],
+  "related": [
+   "split-excel",
+   "compare-excel",
+   "remove-duplicate-rows",
+   "merge-pdf"
+  ],
+  "badge": "New"
+ },
+ {
+  "slug": "split-excel",
+  "name": "Split Excel File",
+  "icon": "split",
+  "primary": "excel",
+  "cats": [
+   "excel",
+   "edit"
+  ],
+  "group": "excel",
+  "deps": [
+   "lib/kit"
+  ],
+  "short": "Make a file for each sheet, each value or every few rows.",
+  "title": "Split Excel File — Free Online, No Upload | MiThinkBot",
+  "desc": "Split an Excel file online for free. Make one file per sheet, per value in a column such as city or salesperson, or per number of rows. Save as Excel or CSV.",
+  "h1": "Split Excel File",
+  "sub": "One file for each sheet, each city, each salesperson, or every 500 rows.",
+  "accept": ".xlsx,.xls,.xlsm,.csv,.ods",
+  "multiple": false,
+  "steps": [
+   "Add your workbook and look at the preview.",
+   "Choose to split by sheet, by the values in a column or by rows.",
+   "Download all the parts in a ZIP."
+  ],
+  "faqs": [
+   [
+    "Is the heading repeated in each file?",
+    "Yes, unless you switch it off."
+   ],
+   [
+    "What happens to formulas?",
+    "They become values, so a part never points to cells that are in another file."
+   ],
+   [
+    "Are my files uploaded?",
+    "No. Split Excel File works inside your browser, so your files stay on your device."
+   ]
+  ],
+  "related": [
+   "merge-excel",
+   "excel-sheet-extractor",
+   "excel-to-csv",
+   "split-pdf"
+  ]
+ },
+ {
+  "slug": "excel-to-jpg",
+  "name": "Excel to JPG",
+  "icon": "excel",
+  "primary": "convert",
+  "cats": [
+   "excel",
+   "image",
+   "convert"
+  ],
+  "from": "XLSX",
+  "to": "JPG",
+  "group": "excel",
+  "deps": [
+   "lib/kit"
+  ],
+  "short": "Turn a sheet into a picture for WhatsApp.",
+  "title": "Excel to JPG — Free Online, No Upload | MiThinkBot",
+  "desc": "Convert Excel to JPG online for free. Turn each sheet into a clear picture with colours, borders and number formats, ready for WhatsApp or a report.",
+  "h1": "Excel to JPG",
+  "sub": "Share a price list or report as a picture that everyone can open.",
+  "accept": ".xlsx,.xls,.xlsm,.csv,.ods",
+  "multiple": true,
+  "steps": [
+   "Add your Excel file.",
+   "Choose the size, the sheets and whether to show grid lines.",
+   "Download a JPG for each sheet."
+  ],
+  "faqs": [
+   [
+    "Are charts drawn?",
+    "No. Cells, colours, borders and number formats are drawn. Charts and pictures aren't."
+   ],
+   [
+    "My sheet is very long. What happens?",
+    "It is cut between rows into several numbered pictures, so no row is split in two."
+   ],
+   [
+    "Are my files uploaded?",
+    "No. Excel to JPG works inside your browser, so your files stay on your device."
+   ]
+  ],
+  "related": [
+   "excel-to-png",
+   "excel-to-pdf",
+   "excel-to-html",
+   "compress-image-to-kb"
+  ]
+ },
+ {
+  "slug": "excel-to-png",
+  "name": "Excel to PNG",
+  "icon": "excel",
+  "primary": "convert",
+  "cats": [
+   "excel",
+   "image",
+   "convert"
+  ],
+  "from": "XLSX",
+  "to": "PNG",
+  "group": "excel",
+  "deps": [
+   "lib/kit"
+  ],
+  "short": "Save sheets as crisp PNG pictures for slides and reports.",
+  "title": "Excel to PNG — Free Online, No Upload | MiThinkBot",
+  "desc": "Convert Excel to PNG online for free. Get crisp, lossless pictures of your tables with colours and formats, ready for slides and documents.",
+  "h1": "Excel to PNG",
+  "sub": "Crisp pictures of your tables for slides, documents and websites.",
+  "accept": ".xlsx,.xls,.xlsm,.csv,.ods",
+  "multiple": true,
+  "steps": [
+   "Add your Excel file.",
+   "Choose sharp or print size.",
+   "Download a PNG for each sheet."
+  ],
+  "faqs": [
+   [
+    "Can I make only one sheet?",
+    "Yes. Choose “First sheet only”, or take the sheet out first with Excel Sheet Extractor."
+   ],
+   [
+    "Why is PNG better for tables?",
+    "It keeps thin lines and small numbers sharp, where JPG can make them fuzzy."
+   ],
+   [
+    "Are my files uploaded?",
+    "No. Excel to PNG works inside your browser, so your files stay on your device."
+   ]
+  ],
+  "related": [
+   "excel-to-jpg",
+   "excel-to-pdf",
+   "excel-to-html",
+   "pdf-to-png"
+  ]
+ },
+ {
+  "slug": "excel-to-json",
+  "name": "Excel to JSON",
+  "icon": "code",
+  "primary": "convert",
+  "cats": [
+   "excel",
+   "convert"
+  ],
+  "from": "XLSX",
+  "to": "JSON",
+  "group": "excel",
+  "deps": [
+   "lib/kit"
+  ],
+  "short": "Turn rows into JSON objects using your column headings.",
+  "title": "Excel to JSON — Free Online, No Upload | MiThinkBot",
+  "desc": "Convert Excel to JSON online for free. The first row becomes the keys, numbers stay numbers, dates become ISO dates and every sheet is included.",
+  "h1": "Excel to JSON",
+  "sub": "Your heading row becomes the keys, and every row becomes an object.",
+  "accept": ".xlsx,.xls,.xlsm,.csv,.ods",
+  "multiple": true,
+  "steps": [
+   "Add an Excel or CSV file.",
+   "Choose objects or plain rows.",
+   "Copy the JSON or download the file."
+  ],
+  "faqs": [
+   [
+    "How are dates written?",
+    "As ISO dates such as 2026-04-01, which every programming language can read."
+   ],
+   [
+    "What if two columns have the same heading?",
+    "The second one gets a number, for example amount_2, so nothing is lost."
+   ],
+   [
+    "Are my files uploaded?",
+    "No. Excel to JSON works inside your browser, so your files stay on your device."
+   ]
+  ],
+  "related": [
+   "json-to-excel",
+   "excel-to-csv",
+   "excel-to-html",
+   "csv-to-excel"
+  ]
+ },
+ {
+  "slug": "json-to-excel",
+  "name": "JSON to Excel",
+  "icon": "excel",
+  "primary": "convert",
+  "cats": [
+   "excel",
+   "convert"
+  ],
+  "from": "JSON",
+  "to": "XLSX",
+  "group": "excel",
+  "deps": [
+   "lib/kit"
+  ],
+  "noFiles": true,
+  "short": "Open API data as a tidy Excel sheet.",
+  "title": "JSON to Excel — Free Online, No Upload | MiThinkBot",
+  "desc": "Convert JSON to Excel online for free. Lists of objects become rows, nested data gets its own columns, and several lists become separate sheets.",
+  "h1": "JSON to Excel",
+  "sub": "Paste JSON from an API or a log, and get a tidy sheet with headings.",
+  "accept": ".json,.txt",
+  "multiple": true,
+  "steps": [
+   "Paste JSON or open a .json file.",
+   "Choose whether nested data gets its own columns.",
+   "Download the .xlsx."
+  ],
+  "faqs": [
+   [
+    "What kinds of JSON work?",
+    "A list of objects, a list of rows, JSON Lines, or an object that holds several lists."
+   ],
+   [
+    "Are long ID numbers safe?",
+    "Yes. Numbers with 16 or more digits are kept as text, so no digit changes."
+   ],
+   [
+    "Are my files uploaded?",
+    "No. JSON to Excel works inside your browser, so your files stay on your device."
+   ]
+  ],
+  "related": [
+   "excel-to-json",
+   "csv-to-excel",
+   "excel-data-cleaner",
+   "merge-excel"
+  ]
+ },
+ {
+  "slug": "remove-duplicate-rows",
+  "name": "Remove Duplicate Rows",
+  "icon": "filter",
+  "primary": "excel",
+  "cats": [
+   "excel",
+   "edit"
+  ],
+  "group": "excel",
+  "deps": [
+   "lib/kit"
+  ],
+  "short": "Delete repeated rows and see exactly what was removed.",
+  "title": "Remove Duplicate Rows — Excel Duplicate Remover | MiThinkBot",
+  "desc": "Remove duplicate rows from Excel online for free. Choose which columns must match, keep the first or last row, and get a list of everything removed.",
+  "h1": "Remove Duplicate Rows",
+  "sub": "Choose which columns must match, and repeated rows are removed.",
+  "accept": ".xlsx,.xls,.xlsm,.csv,.ods",
+  "multiple": false,
+  "steps": [
+   "Add your Excel or CSV file.",
+   "Tick the columns to compare, for example only Phone.",
+   "Download the clean file, with the removed rows on their own sheet."
+  ],
+  "faqs": [
+   [
+    "Can I find duplicates by phone number only?",
+    "Yes. Tick only the phone column, and rows with the same phone count as duplicates."
+   ],
+   [
+    "Can I check what was deleted?",
+    "Yes. The removed rows are placed in a sheet called “Removed rows”."
+   ],
+   [
+    "Are my files uploaded?",
+    "No. Remove Duplicate Rows works inside your browser, so your files stay on your device."
+   ]
+  ],
+  "related": [
+   "excel-data-cleaner",
+   "compare-excel",
+   "merge-excel",
+   "remove-duplicate-lines"
+  ]
+ },
+ {
+  "slug": "compare-excel",
+  "name": "Compare Excel Files",
+  "icon": "compare",
+  "primary": "excel",
+  "cats": [
+   "excel",
+   "edit"
+  ],
+  "group": "excel",
+  "deps": [
+   "lib/kit"
+  ],
+  "minFiles": 2,
+  "short": "Highlight every changed cell between two workbooks.",
+  "title": "Compare Excel Files — Free Online, No Upload | MiThinkBot",
+  "desc": "Compare two Excel files online for free. Changed cells are coloured, new and missing rows are listed, and rows can be matched by an ID column.",
+  "h1": "Compare Excel Files",
+  "sub": "Find every changed price, name or number between two versions of a sheet.",
+  "accept": ".xlsx,.xls,.xlsm,.csv,.ods",
+  "multiple": true,
+  "steps": [
+   "Add the old file first and the new file second.",
+   "Match rows by position or by an ID column.",
+   "Download the new file with changes in colour and a full list."
+  ],
+  "faqs": [
+   [
+    "My rows are in a different order. Will it work?",
+    "Yes. Choose “An ID column” and type its letter. Rows are then matched by that value."
+   ],
+   [
+    "What do the colours mean?",
+    "Yellow cells were changed and green rows are new. Removed rows are listed in the “Changes” sheet."
+   ],
+   [
+    "Are my files uploaded?",
+    "No. Compare Excel Files works inside your browser, so your files stay on your device."
+   ]
+  ],
+  "related": [
+   "compare-word",
+   "compare-pdf",
+   "remove-duplicate-rows",
+   "merge-excel"
+  ]
+ },
+ {
+  "slug": "excel-data-cleaner",
+  "name": "Excel Data Cleaner",
+  "icon": "sparkles",
+  "primary": "excel",
+  "cats": [
+   "excel",
+   "edit"
+  ],
+  "group": "excel",
+  "deps": [
+   "lib/kit"
+  ],
+  "short": "Fix spaces, text numbers, empty rows and capital letters.",
+  "title": "Excel Data Cleaner — Free Online, No Upload | MiThinkBot",
+  "desc": "Clean messy Excel data online for free. Remove extra spaces and hidden characters, fix numbers stored as text, delete empty rows and tidy capital letters.",
+  "h1": "Excel Data Cleaner",
+  "sub": "One click fixes extra spaces, text numbers, hidden characters and empty rows.",
+  "accept": ".xlsx,.xls,.xlsm,.csv,.ods",
+  "multiple": true,
+  "steps": [
+   "Add your Excel or CSV files.",
+   "Tick what you want fixed.",
+   "Download the clean file and read how many things were fixed."
+  ],
+  "faqs": [
+   [
+    "Why don't my numbers add up in Excel?",
+    "They may be stored as text. The cleaner turns them into real numbers, so SUM works again."
+   ],
+   [
+    "Are phone numbers safe?",
+    "Yes. Numbers that start with 0 or a plus sign are left as text."
+   ],
+   [
+    "Are my files uploaded?",
+    "No. Excel Data Cleaner works inside your browser, so your files stay on your device."
+   ]
+  ],
+  "related": [
+   "remove-duplicate-rows",
+   "excel-column-merger",
+   "csv-to-excel",
+   "excel-formula-generator"
+  ]
+ },
+ {
+  "slug": "excel-formula-generator",
+  "name": "Excel Formula Generator",
+  "icon": "calc",
+  "primary": "excel",
+  "cats": [
+   "excel",
+   "business"
+  ],
+  "group": "excel",
+  "deps": [
+   "lib/kit"
+  ],
+  "noFiles": true,
+  "short": "Pick what you need and get a ready formula to paste.",
+  "title": "Excel Formula Generator — Free Online, No Sign-up | MiThinkBot",
+  "desc": "Free Excel formula generator. Choose a task such as SUMIF, VLOOKUP, GST, age or EMI, type your cells and copy a working formula for Excel or Google Sheets.",
+  "h1": "Excel Formula Generator",
+  "sub": "Say what you want to calculate, fill in your cells and copy the formula.",
+  "accept": "",
+  "multiple": false,
+  "steps": [
+   "Search for a task, for example “GST” or “duplicates”.",
+   "Type the cells or ranges from your own sheet.",
+   "Copy the formula and paste it into Excel or Google Sheets."
+  ],
+  "faqs": [
+   [
+    "Is this an AI?",
+    "No. The formulas come from a tested list, so they always have the right form. Search covers the most common office tasks."
+   ],
+   [
+    "Do the formulas work in Google Sheets?",
+    "Yes. All of them work in Google Sheets, and nearly all work in older Excel versions. XLOOKUP needs Excel 2021 or newer."
+   ],
+   [
+    "Is what I type private?",
+    "Yes. Excel Formula Generator works inside your browser. What you type isn't sent to us or saved on a server."
+   ]
+  ],
+  "related": [
+   "excel-data-cleaner",
+   "amount-to-words",
+   "expense-sheet-maker",
+   "excel-column-merger"
+  ]
+ },
+ {
+  "slug": "excel-sheet-extractor",
+  "name": "Excel Sheet Extractor",
+  "icon": "layers",
+  "primary": "excel",
+  "cats": [
+   "excel",
+   "edit"
+  ],
+  "group": "excel",
+  "deps": [
+   "lib/kit"
+  ],
+  "short": "Take one or a few sheets out of a big workbook.",
+  "title": "Excel Sheet Extractor — Free Online, No Upload | MiThinkBot",
+  "desc": "Extract sheets from an Excel workbook for free. Save one sheet or several as a new .xlsx, with formulas turned into values so nothing breaks.",
+  "h1": "Excel Sheet Extractor",
+  "sub": "Send only the sheet someone needs, not the whole workbook.",
+  "accept": ".xlsx,.xls,.xlsm,.csv,.ods",
+  "multiple": false,
+  "steps": [
+   "Add your workbook.",
+   "Tick the sheets you want.",
+   "Download them in one new workbook or as separate files."
+  ],
+  "faqs": [
+   [
+    "Can I see hidden sheets?",
+    "Yes. Hidden sheets are in the list and are marked as hidden."
+   ],
+   [
+    "Why are formulas turned into values?",
+    "A formula that points to another sheet would show an error after that sheet is gone. You can switch this off."
+   ],
+   [
+    "Are my files uploaded?",
+    "No. Excel Sheet Extractor works inside your browser, so your files stay on your device."
+   ]
+  ],
+  "related": [
+   "split-excel",
+   "merge-excel",
+   "excel-to-pdf",
+   "excel-to-csv"
+  ]
+ },
+ {
+  "slug": "excel-column-merger",
+  "name": "Excel Column Merger",
+  "icon": "columns",
+  "primary": "excel",
+  "cats": [
+   "excel",
+   "edit"
+  ],
+  "group": "excel",
+  "deps": [
+   "lib/kit"
+  ],
+  "short": "Join first name, last name or address columns into one.",
+  "title": "Excel Column Merger — Free Online, No Upload | MiThinkBot",
+  "desc": "Merge Excel columns online for free. Join two or more columns into one with a space, comma or dash, without losing data as Excel's own Merge Cells does.",
+  "h1": "Excel Column Merger",
+  "sub": "Join columns such as first name and last name, without losing any data.",
+  "accept": ".xlsx,.xls,.xlsm,.csv,.ods",
+  "multiple": false,
+  "steps": [
+   "Add your Excel file.",
+   "Tick the columns and choose what goes between them.",
+   "Download the file with the new column."
+  ],
+  "faqs": [
+   [
+    "Why not use Merge Cells in Excel?",
+    "Merge Cells keeps only the first value and deletes the rest. This tool joins all of them."
+   ],
+   [
+    "What if some cells are empty?",
+    "They are skipped, so you don't get double commas or spaces."
+   ],
+   [
+    "Are my files uploaded?",
+    "No. Excel Column Merger works inside your browser, so your files stay on your device."
+   ]
+  ],
+  "related": [
+   "excel-data-cleaner",
+   "excel-formula-generator",
+   "split-excel",
+   "remove-duplicate-rows"
+  ]
+ },
+ {
+  "slug": "excel-to-html",
+  "name": "Excel to HTML",
+  "icon": "code",
+  "primary": "convert",
+  "cats": [
+   "excel",
+   "convert"
+  ],
+  "from": "XLSX",
+  "to": "HTML",
+  "group": "excel",
+  "deps": [
+   "lib/kit"
+  ],
+  "short": "Turn a sheet into a web table with search and tabs.",
+  "title": "Excel to HTML — Free Online, No Upload | MiThinkBot",
+  "desc": "Convert Excel to HTML online for free. Get a web page with your table, colours, sheet tabs and a search box, or just the table code for your site.",
+  "h1": "Excel to HTML",
+  "sub": "Put a price list or timetable on a web page, with search and tabs built in.",
+  "accept": ".xlsx,.xls,.xlsm,.csv,.ods",
+  "multiple": true,
+  "steps": [
+   "Add your Excel file.",
+   "Choose a full page or only the table code.",
+   "Copy the code or download the .html file."
+  ],
+  "faqs": [
+   [
+    "Can I paste it into WordPress?",
+    "Yes. Choose “Only the table code” and paste it in an HTML block."
+   ],
+   [
+    "Do several sheets work?",
+    "Yes. On a full page, each sheet becomes a tab."
+   ],
+   [
+    "Are my files uploaded?",
+    "No. Excel to HTML works inside your browser, so your files stay on your device."
+   ]
+  ],
+  "related": [
+   "excel-to-json",
+   "excel-to-jpg",
+   "word-to-html",
+   "excel-to-pdf"
+  ]
+ },
+ {
+  "slug": "compress-powerpoint",
+  "name": "Compress PowerPoint",
+  "icon": "compress",
+  "primary": "ppt",
+  "cats": [
+   "ppt",
+   "compress"
+  ],
+  "group": "powerpoint",
+  "deps": [
+   "lib/kit"
+  ],
+  "short": "Shrink heavy .pptx files so they can be emailed.",
+  "title": "Compress PowerPoint — Free Online, No Upload | MiThinkBot",
+  "desc": "Compress PowerPoint files online for free. Make large .pptx presentations smaller by shrinking the pictures, while text, animations and layout stay the same.",
+  "h1": "Compress PowerPoint",
+  "sub": "Make a heavy presentation light enough to email, without touching the text.",
+  "accept": ".pptx",
+  "multiple": true,
+  "steps": [
+   "Add your .pptx files.",
+   "Choose light, balanced or smallest.",
+   "Download the smaller presentation."
+  ],
+  "faqs": [
+   [
+    "Will it still look good on a projector?",
+    "Yes, with Light or Balanced. Pictures stay larger than a Full HD screen needs."
+   ],
+   [
+    "My file didn't get smaller. Why?",
+    "It probably contains videos, or its pictures are already small. Videos aren't compressed."
+   ],
+   [
+    "Are my files uploaded?",
+    "No. Compress PowerPoint works inside your browser, so your files stay on your device."
+   ]
+  ],
+  "related": [
+   "compress-pdf",
+   "compress-word",
+   "merge-powerpoint",
+   "extract-images-from-powerpoint"
+  ]
+ },
+ {
+  "slug": "merge-powerpoint",
+  "name": "Merge PowerPoint Files",
+  "icon": "merge",
+  "primary": "ppt",
+  "cats": [
+   "ppt",
+   "edit"
+  ],
+  "group": "powerpoint",
+  "deps": [
+   "lib/kit"
+  ],
+  "minFiles": 2,
+  "short": "Join presentations and keep each one's design.",
+  "title": "Merge PowerPoint Files — Free Online, No Upload | MiThinkBot",
+  "desc": "Merge PowerPoint files online for free. Combine many .pptx presentations into one and keep every slide's design, pictures, animations and notes.",
+  "h1": "Merge PowerPoint Files",
+  "sub": "Join several presentations in one file, and every slide keeps its own design.",
+  "accept": ".pptx",
+  "multiple": true,
+  "steps": [
+   "Add two or more .pptx files and drag them into order.",
+   "Type a name for the new file.",
+   "Download the merged presentation."
+  ],
+  "faqs": [
+   [
+    "Will all the slides get the same design?",
+    "No. Each slide keeps its original theme. You can apply one theme in PowerPoint afterwards."
+   ],
+   [
+    "What if one file is 4:3 and another is 16:9?",
+    "The first file sets the slide size, and the bot tells you which files were different."
+   ],
+   [
+    "Are my files uploaded?",
+    "No. Merge PowerPoint Files works inside your browser, so your files stay on your device."
+   ]
+  ],
+  "related": [
+   "split-powerpoint",
+   "powerpoint-slide-reorder",
+   "compress-powerpoint",
+   "merge-pdf"
+  ],
+  "badge": "New"
+ },
+ {
+  "slug": "split-powerpoint",
+  "name": "Split PowerPoint",
+  "icon": "split",
+  "primary": "ppt",
+  "cats": [
+   "ppt",
+   "edit"
+  ],
+  "group": "powerpoint",
+  "deps": [
+   "lib/kit"
+  ],
+  "short": "Make a separate file for each slide or group of slides.",
+  "title": "Split PowerPoint — Free Online, No Upload | MiThinkBot",
+  "desc": "Split a PowerPoint file online for free. Save every slide as its own .pptx, every few slides, or your own ranges, with the design and notes kept.",
+  "h1": "Split PowerPoint",
+  "sub": "One file for each slide, every few slides, or the ranges you type.",
+  "accept": ".pptx",
+  "multiple": true,
+  "steps": [
+   "Add your .pptx file.",
+   "Choose one slide per file, every few slides or your own ranges.",
+   "Download the parts in a ZIP."
+  ],
+  "faqs": [
+   [
+    "Are the slides still editable?",
+    "Yes. Every part is a normal .pptx with its theme, notes and animations."
+   ],
+   [
+    "Do links between slides work?",
+    "Links to a slide in another part are removed, because that slide isn't in the same file."
+   ],
+   [
+    "Are my files uploaded?",
+    "No. Split PowerPoint works inside your browser, so your files stay on your device."
+   ]
+  ],
+  "related": [
+   "merge-powerpoint",
+   "powerpoint-slide-reorder",
+   "powerpoint-to-text",
+   "split-pdf"
+  ]
+ },
+ {
+  "slug": "powerpoint-to-text",
+  "name": "PowerPoint to Text",
+  "icon": "type",
+  "primary": "ppt",
+  "cats": [
+   "ppt",
+   "text",
+   "convert"
+  ],
+  "from": "PPTX",
+  "to": "TXT",
+  "group": "powerpoint",
+  "deps": [
+   "lib/kit"
+  ],
+  "short": "Copy all slide text and speaker notes in one go.",
+  "title": "PowerPoint to Text — Free Online, No Upload | MiThinkBot",
+  "desc": "Extract text from PowerPoint for free. Get the text of every slide, with tables and speaker notes, as a plain text file or a Markdown outline.",
+  "h1": "PowerPoint to Text",
+  "sub": "All the words from your slides and notes, in order, in one text file.",
+  "accept": ".pptx",
+  "multiple": true,
+  "steps": [
+   "Add your .pptx files.",
+   "Choose whether to include the speaker notes.",
+   "Copy the text or download the file."
+  ],
+  "faqs": [
+   [
+    "Is text inside pictures included?",
+    "No. Use OCR Image to Text for words that are part of a picture."
+   ],
+   [
+    "Can I use it to make study notes?",
+    "Yes. The Markdown outline gives each slide a heading, so it works well as notes."
+   ],
+   [
+    "Are my files uploaded?",
+    "No. PowerPoint to Text works inside your browser, so your files stay on your device."
+   ]
+  ],
+  "related": [
+   "extract-images-from-powerpoint",
+   "word-to-text",
+   "pdf-to-text",
+   "ocr-image-to-text"
+  ]
+ },
+ {
+  "slug": "extract-images-from-powerpoint",
+  "name": "Extract Images from PowerPoint",
+  "icon": "image",
+  "primary": "ppt",
+  "cats": [
+   "ppt",
+   "image"
+  ],
+  "group": "powerpoint",
+  "deps": [
+   "lib/kit"
+  ],
+  "short": "Save all pictures from a presentation at full quality.",
+  "title": "Extract Images from PowerPoint — Free Online | MiThinkBot",
+  "desc": "Extract all images from a PowerPoint file for free. Save the original pictures from a .pptx at full quality, or convert them to PNG or JPG in one ZIP.",
+  "h1": "Extract Images from PowerPoint",
+  "sub": "Take every picture out of a presentation at the quality it was added in.",
+  "accept": ".pptx",
+  "multiple": true,
+  "steps": [
+   "Add your .pptx files.",
+   "Keep the original files, or choose PNG or JPG.",
+   "Download the pictures in a ZIP."
+  ],
+  "faqs": [
+   [
+    "Are cropped pictures complete?",
+    "Yes. PowerPoint keeps the whole picture, so you get it without the crop, unless the cropped parts were deleted."
+   ],
+   [
+    "Are logos from the design included?",
+    "Only if you tick the option for pictures from the design."
+   ],
+   [
+    "Are my files uploaded?",
+    "No. Extract Images from PowerPoint works inside your browser, so your files stay on your device."
+   ]
+  ],
+  "related": [
+   "extract-images-from-pdf",
+   "powerpoint-to-text",
+   "image-converter",
+   "compress-powerpoint"
+  ]
+ },
+ {
+  "slug": "powerpoint-slide-reorder",
+  "name": "PowerPoint Slide Reorder",
+  "icon": "layers",
+  "primary": "ppt",
+  "cats": [
+   "ppt",
+   "edit"
+  ],
+  "group": "powerpoint",
+  "deps": [
+   "lib/kit"
+  ],
+  "short": "Drag slides into a new order, duplicate or delete them.",
+  "title": "PowerPoint Slide Reorder — Free Online, No Upload | MiThinkBot",
+  "desc": "Reorder PowerPoint slides online for free. Drag slides into place, duplicate or delete them, and download the .pptx, even on a phone without PowerPoint.",
+  "h1": "PowerPoint Slide Reorder",
+  "sub": "Drag the slides into order, copy or delete them, all without PowerPoint.",
+  "accept": ".pptx",
+  "multiple": false,
+  "steps": [
+   "Add your .pptx file to see its slides.",
+   "Drag a slide, or use the arrows. Copy or remove any slide.",
+   "Download the presentation in its new order."
+  ],
+  "faqs": [
+   [
+    "Why do the slides look like simple cards?",
+    "The cards show each slide's title, text and main picture so you can tell them apart. The real design isn't changed."
+   ],
+   [
+    "Are animations kept?",
+    "Yes. Slides are moved as they are, with their animations and notes."
+   ],
+   [
+    "Are my files uploaded?",
+    "No. PowerPoint Slide Reorder works inside your browser, so your files stay on your device."
+   ]
+  ],
+  "related": [
+   "merge-powerpoint",
+   "split-powerpoint",
+   "organize-pdf",
+   "compress-powerpoint"
+  ]
+ },
+ {
+  "slug": "quotation-maker",
+  "name": "Quotation Maker",
+  "icon": "receipt",
+  "primary": "business",
+  "cats": [
+   "business"
+  ],
+  "group": "makers",
+  "deps": [
+   "lib/kit"
+  ],
+  "noFiles": true,
+  "short": "Make a professional quotation with GST in a minute.",
+  "title": "Quotation Maker — Free Online, No Sign-up | MiThinkBot",
+  "desc": "Free quotation maker for Indian businesses. Add items, GST, discount, terms, logo and signature, see it live and download a PDF. No sign-up, no watermark.",
+  "h1": "Quotation Maker",
+  "sub": "Fill in your items and see the finished quotation as you type.",
+  "accept": "",
+  "multiple": false,
+  "steps": [
+   "Enter your business and customer details. Your own details are remembered on this device.",
+   "Add items with quantity, rate and GST.",
+   "Check the live preview and download the PDF."
+  ],
+  "faqs": [
+   [
+    "Does it work out CGST, SGST and IGST?",
+    "Yes. Choose CGST + SGST for a customer in your state, or IGST for another state."
+   ],
+   [
+    "What should a quotation include?",
+    "Your details, the customer, items with prices and tax, how long the price is valid, and the payment terms. All of these are ready to fill in."
+   ],
+   [
+    "Is what I type private?",
+    "Yes. Quotation Maker works inside your browser. What you type isn't sent to us or saved on a server."
+   ]
+  ],
+  "related": [
+   "proforma-invoice-maker",
+   "invoice-generator",
+   "purchase-order-maker",
+   "letterhead-maker"
+  ],
+  "badge": "New"
+ },
+ {
+  "slug": "purchase-order-maker",
+  "name": "Purchase Order Maker",
+  "icon": "cart",
+  "primary": "business",
+  "cats": [
+   "business"
+  ],
+  "group": "makers",
+  "deps": [
+   "lib/kit"
+  ],
+  "noFiles": true,
+  "short": "Send suppliers a clear PO with items, rates and delivery date.",
+  "title": "Purchase Order Maker — Free Online, No Sign-up | MiThinkBot",
+  "desc": "Make a purchase order online for free. Add the supplier, items, rates, GST, delivery address and terms, then download a clean PDF with your logo.",
+  "h1": "Purchase Order Maker",
+  "sub": "Tell your supplier exactly what you want, at what price and by when.",
+  "accept": "",
+  "multiple": false,
+  "steps": [
+   "Enter your business and the supplier.",
+   "Add items, quantities, rates, the delivery address and date.",
+   "Download the PO as a PDF."
+  ],
+  "faqs": [
+   [
+    "Is a purchase order the same as an invoice?",
+    "No. The buyer sends a PO to place an order. The seller sends an invoice to ask for payment."
+   ],
+   [
+    "Does the PO number go up by itself?",
+    "Yes. The next PO gets the next number, and you can change it whenever you like."
+   ],
+   [
+    "Is what I type private?",
+    "Yes. Purchase Order Maker works inside your browser. What you type isn't sent to us or saved on a server."
+   ]
+  ],
+  "related": [
+   "quotation-maker",
+   "delivery-challan-maker",
+   "work-order-maker",
+   "invoice-generator"
+  ]
+ },
+ {
+  "slug": "delivery-challan-maker",
+  "name": "Delivery Challan Maker",
+  "icon": "truck",
+  "primary": "business",
+  "cats": [
+   "business"
+  ],
+  "group": "makers",
+  "deps": [
+   "lib/kit"
+  ],
+  "noFiles": true,
+  "short": "Make a challan for goods, with or without prices.",
+  "title": "Delivery Challan Maker — Free Online, No Sign-up | MiThinkBot",
+  "desc": "Free delivery challan maker. Add goods, quantity, HSN, vehicle and transport details and print three copies marked original, duplicate and triplicate.",
+  "h1": "Delivery Challan Maker",
+  "sub": "List the goods, add the vehicle number and print three marked copies.",
+  "accept": "",
+  "multiple": false,
+  "steps": [
+   "Enter the sender and the receiver.",
+   "Add goods, quantities, the vehicle number and the reason.",
+   "Choose one copy or three, then download the PDF."
+  ],
+  "faqs": [
+   [
+    "When do I need a delivery challan?",
+    "When goods move without a tax invoice, for example for job work, on approval or to an exhibition. Ask your accountant about your own case."
+   ],
+   [
+    "Can I hide the prices?",
+    "Yes. Prices are hidden unless you switch them on."
+   ],
+   [
+    "Is what I type private?",
+    "Yes. Delivery Challan Maker works inside your browser. What you type isn't sent to us or saved on a server."
+   ]
+  ],
+  "related": [
+   "invoice-generator",
+   "purchase-order-maker",
+   "work-order-maker",
+   "credit-note-maker"
+  ]
+ },
+ {
+  "slug": "payment-receipt-maker",
+  "name": "Payment Receipt Maker",
+  "icon": "receipt",
+  "primary": "business",
+  "cats": [
+   "business"
+  ],
+  "group": "makers",
+  "deps": [
+   "lib/kit"
+  ],
+  "noFiles": true,
+  "short": "Give a proper receipt for cash, UPI, cheque or bank payments.",
+  "title": "Payment Receipt Maker — Free Online, No Sign-up | MiThinkBot",
+  "desc": "Make a payment receipt online for free. The amount is written in words for you. Add the payment mode, reference number, balance, logo and signature.",
+  "h1": "Payment Receipt Maker",
+  "sub": "A neat receipt with the amount in words, ready to print or send on WhatsApp.",
+  "accept": "",
+  "multiple": false,
+  "steps": [
+   "Enter your business name and who paid.",
+   "Type the amount and how it was paid.",
+   "Download the receipt as a PDF."
+  ],
+  "faqs": [
+   [
+    "Is the amount in words filled in automatically?",
+    "Yes, in the Indian style with lakh and crore."
+   ],
+   [
+    "Which paper size is used?",
+    "A5, which is half of A4. You can change it to A4 or Letter."
+   ],
+   [
+    "Is what I type private?",
+    "Yes. Payment Receipt Maker works inside your browser. What you type isn't sent to us or saved on a server."
+   ]
+  ],
+  "related": [
+   "rent-receipt-maker",
+   "invoice-generator",
+   "amount-to-words",
+   "quotation-maker"
+  ]
+ },
+ {
+  "slug": "proforma-invoice-maker",
+  "name": "Proforma Invoice Maker",
+  "icon": "file",
+  "primary": "business",
+  "cats": [
+   "business"
+  ],
+  "group": "makers",
+  "deps": [
+   "lib/kit"
+  ],
+  "noFiles": true,
+  "short": "Send an advance bill before the final tax invoice.",
+  "title": "Proforma Invoice Maker — Free Online, No Sign-up | MiThinkBot",
+  "desc": "Free proforma invoice maker. Add items, GST, bank or UPI details and validity, and download a PDF clearly marked as a proforma, not a tax invoice.",
+  "h1": "Proforma Invoice Maker",
+  "sub": "Ask for an advance with a clear proforma that shows the price, tax and bank details.",
+  "accept": "",
+  "multiple": false,
+  "steps": [
+   "Enter your business and your customer.",
+   "Add items, tax, bank or UPI details and the valid-until date.",
+   "Download the PDF and send it."
+  ],
+  "faqs": [
+   [
+    "What is a proforma invoice for?",
+    "It shows a customer what they will pay before the sale is final. It isn't a tax invoice and can't be used to claim GST credit."
+   ],
+   [
+    "How do I make the final tax invoice?",
+    "Use Invoice Generator after you are paid or the goods are sent."
+   ],
+   [
+    "Is what I type private?",
+    "Yes. Proforma Invoice Maker works inside your browser. What you type isn't sent to us or saved on a server."
+   ]
+  ],
+  "related": [
+   "invoice-generator",
+   "quotation-maker",
+   "payment-receipt-maker",
+   "delivery-challan-maker"
+  ]
+ },
+ {
+  "slug": "salary-slip-maker",
+  "name": "Salary Slip Maker",
+  "icon": "receipt",
+  "primary": "business",
+  "cats": [
+   "business"
+  ],
+  "group": "makers",
+  "deps": [
+   "lib/kit"
+  ],
+  "noFiles": true,
+  "short": "Make a payslip with earnings, deductions and net pay.",
+  "title": "Salary Slip Maker — Free Online, No Sign-up | MiThinkBot",
+  "desc": "Free salary slip maker for India. Add basic, HRA, allowances, PF, professional tax and TDS, and get net pay in words on a clean PDF payslip.",
+  "h1": "Salary Slip Maker",
+  "sub": "Type the earnings and deductions, and net pay is worked out for you.",
+  "accept": "",
+  "multiple": false,
+  "steps": [
+   "Enter the company and the employee.",
+   "Fill in this month's earnings and deductions.",
+   "Download the payslip PDF."
+  ],
+  "faqs": [
+   [
+    "Does it calculate PF and TDS by law?",
+    "No. You type the amounts from your payroll. The tool adds them up and writes net pay in words."
+   ],
+   [
+    "Is the salary data private?",
+    "Yes. It stays in your browser and is never sent to us."
+   ],
+   [
+    "Is what I type private?",
+    "Yes. Salary Slip Maker works inside your browser. What you type isn't sent to us or saved on a server."
+   ]
+  ],
+  "related": [
+   "attendance-sheet-maker",
+   "rent-receipt-maker",
+   "amount-to-words",
+   "letterhead-maker"
+  ]
+ },
+ {
+  "slug": "rent-receipt-maker",
+  "name": "Rent Receipt Maker",
+  "icon": "home",
+  "primary": "business",
+  "cats": [
+   "business"
+  ],
+  "group": "makers",
+  "deps": [
+   "lib/kit"
+  ],
+  "noFiles": true,
+  "short": "Make rent receipts for a whole year for your HRA claim.",
+  "title": "Rent Receipt Maker — Free Online, No Sign-up | MiThinkBot",
+  "desc": "Free rent receipt maker for HRA. Create receipts for every month in one PDF, with landlord PAN, address and a space for the revenue stamp.",
+  "h1": "Rent Receipt Maker",
+  "sub": "Choose the first and last month, and get a receipt for each one in a single PDF.",
+  "accept": "",
+  "multiple": false,
+  "steps": [
+   "Enter the tenant, landlord, rent and address.",
+   "Choose the months.",
+   "Download the PDF, then ask the landlord to sign."
+  ],
+  "faqs": [
+   [
+    "Do I need the landlord's PAN?",
+    "Employers usually ask for it when the yearly rent is above ₹1,00,000. Check with your employer."
+   ],
+   [
+    "Can I sign for my landlord?",
+    "No. The landlord must sign the receipts. Make receipts only for rent you really paid."
+   ],
+   [
+    "Is what I type private?",
+    "Yes. Rent Receipt Maker works inside your browser. What you type isn't sent to us or saved on a server."
+   ]
+  ],
+  "related": [
+   "payment-receipt-maker",
+   "salary-slip-maker",
+   "amount-to-words",
+   "self-attested-document"
+  ]
+ },
+ {
+  "slug": "letterhead-maker",
+  "name": "Letterhead Maker",
+  "icon": "pen",
+  "primary": "business",
+  "cats": [
+   "business",
+   "word"
+  ],
+  "group": "makers",
+  "deps": [
+   "lib/kit"
+  ],
+  "noFiles": true,
+  "short": "Design a letterhead and write your letter on it.",
+  "title": "Letterhead Maker — Free Online, No Sign-up | MiThinkBot",
+  "desc": "Free letterhead maker. Choose a design, add your logo, address and GSTIN, write a letter or keep it blank, and download a PDF and a PNG picture.",
+  "h1": "Letterhead Maker",
+  "sub": "Add your logo and details, choose a design and write your letter right here.",
+  "accept": "",
+  "multiple": false,
+  "steps": [
+   "Enter your business name, logo and contact details.",
+   "Write the letter, or leave it empty for a blank letterhead.",
+   "Download the PDF, and a PNG to use in Word."
+  ],
+  "faqs": [
+   [
+    "How do I use it in Word?",
+    "Download the picture too, then in Word open Design, Watermark, Custom Watermark and choose it."
+   ],
+   [
+    "What if my letter is longer than one page?",
+    "It continues on the next page, with your header and footer on each page."
+   ],
+   [
+    "Is what I type private?",
+    "Yes. Letterhead Maker works inside your browser. What you type isn't sent to us or saved on a server."
+   ]
+  ],
+  "related": [
+   "quotation-maker",
+   "pdf-background-changer",
+   "signature-maker",
+   "certificate-maker"
+  ]
+ },
+ {
+  "slug": "certificate-maker",
+  "name": "Certificate Maker",
+  "icon": "award",
+  "primary": "business",
+  "cats": [
+   "business"
+  ],
+  "group": "makers",
+  "deps": [
+   "lib/kit"
+  ],
+  "noFiles": true,
+  "short": "Make certificates for a whole class or team at once.",
+  "title": "Certificate Maker — Free Online, No Sign-up | MiThinkBot",
+  "desc": "Free certificate maker. Paste a list of names and get a certificate for each one in a single PDF, with your logo, signatures and certificate numbers.",
+  "h1": "Certificate Maker",
+  "sub": "Paste a list of names and get one certificate for each person.",
+  "accept": "",
+  "multiple": false,
+  "steps": [
+   "Type the title and the reason, and choose a design.",
+   "Paste all the names, one on each line.",
+   "Add your logo and signature, then download one PDF."
+  ],
+  "faqs": [
+   [
+    "How many certificates can I make?",
+    "Up to 200 in one go. Do the next 200 after that."
+   ],
+   [
+    "Can every certificate have its own number?",
+    "Yes. Type the first number, such as CERT-001, and the rest follow."
+   ],
+   [
+    "Is what I type private?",
+    "Yes. Certificate Maker works inside your browser. What you type isn't sent to us or saved on a server."
+   ]
+  ],
+  "related": [
+   "id-card-maker",
+   "letterhead-maker",
+   "signature-maker",
+   "resume-builder"
+  ]
+ },
+ {
+  "slug": "attendance-sheet-maker",
+  "name": "Attendance Sheet Maker",
+  "icon": "calendar",
+  "primary": "business",
+  "cats": [
+   "business",
+   "excel"
+  ],
+  "group": "makers",
+  "deps": [
+   "lib/kit"
+  ],
+  "noFiles": true,
+  "short": "Print a monthly register, or use Excel that counts by itself.",
+  "title": "Attendance Sheet Maker — Free Online, No Sign-up | MiThinkBot",
+  "desc": "Make a monthly attendance sheet for free. Add names, mark holidays, print the PDF, or use the Excel file that counts present, absent and leave for you.",
+  "h1": "Attendance Sheet Maker",
+  "sub": "A monthly register to print, and an Excel version that counts by itself.",
+  "accept": "",
+  "multiple": false,
+  "steps": [
+   "Choose the month and the weekly holiday.",
+   "Paste the names, one on each line.",
+   "Download the PDF to print and the Excel file to fill in."
+  ],
+  "faqs": [
+   [
+    "How does the Excel file count days?",
+    "Type P, A, L or H under a date. Present, absent, leave, half days and paid days are added up by formulas."
+   ],
+   [
+    "Can I mark festivals?",
+    "Yes. Type the dates, such as 2, 15, and those days are shaded."
+   ],
+   [
+    "Is what I type private?",
+    "Yes. Attendance Sheet Maker works inside your browser. What you type isn't sent to us or saved on a server."
+   ]
+  ],
+  "related": [
+   "salary-slip-maker",
+   "expense-sheet-maker",
+   "id-card-maker",
+   "certificate-maker"
+  ]
+ },
+ {
+  "slug": "id-card-maker",
+  "name": "ID Card Maker",
+  "icon": "idcard",
+  "primary": "business",
+  "cats": [
+   "business",
+   "image"
+  ],
+  "group": "makers",
+  "deps": [
+   "lib/kit"
+  ],
+  "noFiles": true,
+  "short": "Make staff or school ID cards with photos, ready to print.",
+  "title": "ID Card Maker — Free Online, No Sign-up | MiThinkBot",
+  "desc": "Free ID card maker for staff, schools and events. Add photos, names and your logo, and print 9 cards on an A4 sheet with matching back sides.",
+  "h1": "ID Card Maker",
+  "sub": "Add people and photos, then print cards with front and back sides that line up.",
+  "accept": "",
+  "multiple": false,
+  "steps": [
+   "Enter the company or school and add the logo.",
+   "Add a row for each person, with a photo.",
+   "Download a sheet of 9 cards, or one card on each page."
+  ],
+  "faqs": [
+   [
+    "What size are the cards?",
+    "54 × 86 mm, which fits standard ID card holders. Print at 100%."
+   ],
+   [
+    "May I make any ID card?",
+    "Only for your own company, school or event. Never copy a government ID or another organisation's card."
+   ],
+   [
+    "Is what I type private?",
+    "Yes. ID Card Maker works inside your browser. What you type isn't sent to us or saved on a server."
+   ]
+  ],
+  "related": [
+   "certificate-maker",
+   "passport-photo-maker",
+   "qr-code-generator",
+   "barcode-generator"
+  ]
+ },
+ {
+  "slug": "expense-sheet-maker",
+  "name": "Expense Sheet Maker",
+  "icon": "calc",
+  "primary": "business",
+  "cats": [
+   "business",
+   "excel"
+  ],
+  "group": "makers",
+  "deps": [
+   "lib/kit"
+  ],
+  "noFiles": true,
+  "short": "List expenses, see totals by category and claim them.",
+  "title": "Expense Sheet Maker — Free Online, No Sign-up | MiThinkBot",
+  "desc": "Free expense sheet maker. Add travel, food and other expenses, get totals by category, subtract an advance, and download a PDF claim and an Excel file.",
+  "h1": "Expense Sheet Maker",
+  "sub": "Add your bills, see totals by category and hand in a clean claim.",
+  "accept": "",
+  "multiple": false,
+  "steps": [
+   "Enter your name and the period.",
+   "Add each expense with its date, category and amount.",
+   "Download the PDF to sign and the Excel file with totals."
+  ],
+  "faqs": [
+   [
+    "Can I take off money I got in advance?",
+    "Yes. Type the advance, and the sheet shows what is still to be paid or returned."
+   ],
+   [
+    "Does the Excel file have formulas?",
+    "Yes. The total and the category totals are live formulas."
+   ],
+   [
+    "Is what I type private?",
+    "Yes. Expense Sheet Maker works inside your browser. What you type isn't sent to us or saved on a server."
+   ]
+  ],
+  "related": [
+   "payment-receipt-maker",
+   "attendance-sheet-maker",
+   "excel-formula-generator",
+   "amount-to-words"
+  ]
+ },
+ {
+  "slug": "work-order-maker",
+  "name": "Work Order Maker",
+  "icon": "tool",
+  "primary": "business",
+  "cats": [
+   "business"
+  ],
+  "group": "makers",
+  "deps": [
+   "lib/kit"
+  ],
+  "noFiles": true,
+  "short": "Give contractors a clear job, price and finish date.",
+  "title": "Work Order Maker — Free Online, No Sign-up | MiThinkBot",
+  "desc": "Free work order maker. Set the scope, site, start and finish dates, items, GST and terms for contractors, and download a signed-ready PDF.",
+  "h1": "Work Order Maker",
+  "sub": "Put the job, the price and the dates in writing before the work starts.",
+  "accept": "",
+  "multiple": false,
+  "steps": [
+   "Enter your business and the contractor.",
+   "Describe the work, then add the site, dates and prices.",
+   "Download the PDF for both sides to sign."
+  ],
+  "faqs": [
+   [
+    "How is it different from a purchase order?",
+    "A purchase order is for goods. A work order is for services, such as repairs or construction."
+   ],
+   [
+    "Is there space for both signatures?",
+    "Yes. There is one for you and one for the contractor."
+   ],
+   [
+    "Is what I type private?",
+    "Yes. Work Order Maker works inside your browser. What you type isn't sent to us or saved on a server."
+   ]
+  ],
+  "related": [
+   "purchase-order-maker",
+   "quotation-maker",
+   "delivery-challan-maker",
+   "document-checklist-maker"
+  ]
+ },
+ {
+  "slug": "debit-note-maker",
+  "name": "Debit Note Maker",
+  "icon": "minus",
+  "primary": "business",
+  "cats": [
+   "business"
+  ],
+  "group": "makers",
+  "deps": [
+   "lib/kit"
+  ],
+  "noFiles": true,
+  "short": "Make a debit note for returns or price differences.",
+  "title": "Debit Note Maker — Free Online, No Sign-up | MiThinkBot",
+  "desc": "Free debit note maker with GST. Refer to the original invoice, choose the reason, add items and tax, and download a PDF with the amount in words.",
+  "h1": "Debit Note Maker",
+  "sub": "Record returned goods or a price difference against an invoice.",
+  "accept": "",
+  "multiple": false,
+  "steps": [
+   "Enter both parties and the original invoice number.",
+   "Choose the reason and add the items and GST.",
+   "Download the PDF."
+  ],
+  "faqs": [
+   [
+    "When is a debit note used?",
+    "Often when a buyer returns goods, or when the amount charged was too low. Ask your accountant which note your case needs under GST."
+   ],
+   [
+    "Does it show the original invoice?",
+    "Yes, with its number and date."
+   ],
+   [
+    "Is what I type private?",
+    "Yes. Debit Note Maker works inside your browser. What you type isn't sent to us or saved on a server."
+   ]
+  ],
+  "related": [
+   "credit-note-maker",
+   "invoice-generator",
+   "delivery-challan-maker",
+   "purchase-order-maker"
+  ]
+ },
+ {
+  "slug": "credit-note-maker",
+  "name": "Credit Note Maker",
+  "icon": "plus",
+  "primary": "business",
+  "cats": [
+   "business"
+  ],
+  "group": "makers",
+  "deps": [
+   "lib/kit"
+  ],
+  "noFiles": true,
+  "short": "Make a credit note for returns, refunds or billing mistakes.",
+  "title": "Credit Note Maker — Free Online, No Sign-up | MiThinkBot",
+  "desc": "Free credit note maker with GST. Link it to the original invoice, pick the reason, add items and tax, and download a clean PDF for your customer.",
+  "h1": "Credit Note Maker",
+  "sub": "Give money back on paper when goods are returned or a bill was too high.",
+  "accept": "",
+  "multiple": false,
+  "steps": [
+   "Enter both parties and the original invoice number.",
+   "Choose the reason and add the items and GST.",
+   "Download the PDF and send it."
+  ],
+  "faqs": [
+   [
+    "When do sellers give a credit note?",
+    "When goods come back, a discount is given later, or the invoice was too high."
+   ],
+   [
+    "Does it change my GST return?",
+    "The document alone doesn't. You or your accountant must report it in your return."
+   ],
+   [
+    "Is what I type private?",
+    "Yes. Credit Note Maker works inside your browser. What you type isn't sent to us or saved on a server."
+   ]
+  ],
+  "related": [
+   "debit-note-maker",
+   "invoice-generator",
+   "payment-receipt-maker",
+   "quotation-maker"
+  ]
+ },
+ {
+  "slug": "amount-to-words",
+  "name": "Amount to Words",
+  "icon": "rupee",
+  "primary": "text",
+  "cats": [
+   "text",
+   "business"
+  ],
+  "group": "text-tools",
+  "deps": [
+   "lib/kit"
+  ],
+  "noFiles": true,
+  "short": "Write rupee amounts in words for cheques and bills.",
+  "title": "Amount to Words — Rupees in Words, Lakh & Crore | MiThinkBot",
+  "desc": "Convert amounts to words in Indian rupees for free. Lakh and crore style for cheques, invoices and vouchers. Convert a whole list of amounts in one go.",
+  "h1": "Amount to Words",
+  "sub": "Type 125000 and get “One Lakh Twenty Five Thousand Rupees Only”.",
+  "accept": "",
+  "multiple": false,
+  "steps": [
+   "Type an amount, with or without commas and paise.",
+   "Choose the style: normal, capitals or cheque style.",
+   "Copy the words, or paste a list to convert many at once."
+  ],
+  "faqs": [
+   [
+    "Does it use lakh and crore?",
+    "Yes, the Indian system. 1,00,00,000 becomes One Crore."
+   ],
+   [
+    "How are paise written?",
+    "As words after “and”, for example One Hundred Rupees and Fifty Paise Only."
+   ],
+   [
+    "Is what I type private?",
+    "Yes. Amount to Words works inside your browser. What you type isn't sent to us or saved on a server."
+   ]
+  ],
+  "related": [
+   "payment-receipt-maker",
+   "invoice-generator",
+   "excel-formula-generator",
+   "salary-slip-maker"
+  ]
+ },
+ {
+  "slug": "word-counter",
+  "name": "Word Counter",
+  "icon": "hash",
+  "primary": "text",
+  "cats": [
+   "text"
+  ],
+  "group": "text-tools",
+  "deps": [
+   "lib/kit"
+  ],
+  "noFiles": true,
+  "short": "Count words, characters, sentences and reading time as you type.",
+  "title": "Word Counter — Free Online, No Upload | MiThinkBot",
+  "desc": "Free word counter. Count words, characters, sentences, paragraphs and reading time as you type, with a limit meter for forms, essays and SMS.",
+  "h1": "Word Counter",
+  "sub": "Paste your text and see words, characters and reading time at once.",
+  "accept": ".txt,.md,.csv,.log",
+  "multiple": false,
+  "steps": [
+   "Type or paste your text, or open a .txt file.",
+   "Read the counts, which change as you type.",
+   "Set a character limit to see how much room is left."
+  ],
+  "faqs": [
+   [
+    "Are spaces counted as characters?",
+    "You get both numbers, with and without spaces."
+   ],
+   [
+    "Does it count Hindi words correctly?",
+    "Yes. Hindi, Punjabi, Tamil and other Indian scripts are counted as whole words."
+   ],
+   [
+    "Are my files uploaded?",
+    "No. Word Counter works inside your browser, so your files stay on your device."
+   ]
+  ],
+  "related": [
+   "text-case-converter",
+   "word-page-counter",
+   "remove-duplicate-lines",
+   "find-and-replace"
+  ],
+  "badge": "New"
+ },
+ {
+  "slug": "remove-duplicate-lines",
+  "name": "Duplicate Text Remover",
+  "icon": "filter",
+  "primary": "text",
+  "cats": [
+   "text",
+   "edit"
+  ],
+  "group": "text-tools",
+  "deps": [
+   "lib/kit"
+  ],
+  "noFiles": true,
+  "short": "Remove repeated lines, words or list items from text.",
+  "title": "Duplicate Text Remover — Free Online, No Upload | MiThinkBot",
+  "desc": "Remove duplicate lines online for free. Clean lists of emails, phone numbers or names, sort them A to Z, and see how often each one was repeated.",
+  "h1": "Duplicate Text Remover",
+  "sub": "Paste a list and the repeated lines disappear at once.",
+  "accept": ".txt,.md,.csv,.log",
+  "multiple": false,
+  "steps": [
+   "Paste your list or open a .txt file.",
+   "Choose lines, words, sentences or a comma list.",
+   "Copy or save the clean list."
+  ],
+  "faqs": [
+   [
+    "Can I see only the repeated items?",
+    "Yes. Tick “Show only what was repeated”."
+   ],
+   [
+    "Does the order change?",
+    "No, unless you choose to sort it A to Z or by how often it repeats."
+   ],
+   [
+    "Are my files uploaded?",
+    "No. Duplicate Text Remover works inside your browser, so your files stay on your device."
+   ]
+  ],
+  "related": [
+   "remove-duplicate-rows",
+   "find-and-replace",
+   "text-case-converter",
+   "word-counter"
+  ]
+ },
+ {
+  "slug": "text-case-converter",
+  "name": "Text Case Converter",
+  "icon": "type",
+  "primary": "text",
+  "cats": [
+   "text",
+   "edit"
+  ],
+  "group": "text-tools",
+  "deps": [
+   "lib/kit"
+  ],
+  "noFiles": true,
+  "short": "Change text to UPPER, lower, Title or Sentence case.",
+  "title": "Text Case Converter — Free Online, No Upload | MiThinkBot",
+  "desc": "Free text case converter. Change text to upper case, lower case, title case, sentence case, camelCase or snake_case as you type, then copy it.",
+  "h1": "Text Case Converter",
+  "sub": "Fix text typed with Caps Lock on, or turn a heading into Title Case.",
+  "accept": ".txt,.md,.csv,.log",
+  "multiple": false,
+  "steps": [
+   "Paste your text.",
+   "Choose the case you want.",
+   "Copy the result or save it as a file."
+  ],
+  "faqs": [
+   [
+    "What is the difference between Title Case and Every Word?",
+    "Title Case keeps small words like “of” and “the” in lower case, as book titles do. Every Word starts all words with a capital."
+   ],
+   [
+    "Does it work for Hindi?",
+    "Hindi has no capital letters, so that text stays the same. English words mixed in are changed."
+   ],
+   [
+    "Are my files uploaded?",
+    "No. Text Case Converter works inside your browser, so your files stay on your device."
+   ]
+  ],
+  "related": [
+   "word-counter",
+   "find-and-replace",
+   "remove-duplicate-lines",
+   "batch-file-renamer"
+  ]
+ },
+ {
+  "slug": "find-and-replace",
+  "name": "Find and Replace Text",
+  "icon": "search",
+  "primary": "text",
+  "cats": [
+   "text",
+   "edit"
+  ],
+  "group": "text-tools",
+  "deps": [
+   "lib/kit"
+  ],
+  "noFiles": true,
+  "short": "Replace words everywhere and tidy spaces and line breaks.",
+  "title": "Find and Replace Text — Free Online, No Upload | MiThinkBot",
+  "desc": "Find and replace text online for free. Match capitals or whole words, use patterns, remove empty lines and double spaces, and copy the clean text.",
+  "h1": "Find and Replace Text",
+  "sub": "Change a word everywhere at once, and tidy spaces and line breaks.",
+  "accept": ".txt,.md,.csv,.log",
+  "multiple": false,
+  "steps": [
+   "Paste your text or open a .txt file.",
+   "Type what to find and what to put there.",
+   "Copy the result, or use it as the new text and replace something else."
+  ],
+  "faqs": [
+   [
+    "How do I delete a word everywhere?",
+    "Leave “Replace with” empty."
+   ],
+   [
+    "What are patterns for?",
+    "Regular expressions find things by shape. For example, \\d+ finds every number."
+   ],
+   [
+    "Are my files uploaded?",
+    "No. Find and Replace Text works inside your browser, so your files stay on your device."
+   ]
+  ],
+  "related": [
+   "text-case-converter",
+   "remove-duplicate-lines",
+   "word-counter",
+   "batch-file-renamer"
+  ]
+ },
+ {
+  "slug": "document-metadata-remover",
+  "name": "Document Metadata Remover",
+  "icon": "shield",
+  "primary": "files",
+  "cats": [
+   "files",
+   "word",
+   "excel",
+   "ppt",
+   "pdf"
+  ],
+  "group": "text-tools",
+  "deps": [
+   "lib/kit"
+  ],
+  "short": "Remove author, company and dates from Office and PDF files.",
+  "title": "Document Metadata Remover — Free Online, No Upload | MiThinkBot",
+  "desc": "Remove metadata from Word, Excel, PowerPoint and PDF files for free. See the hidden author, company and dates, then clean many files at once.",
+  "h1": "Document Metadata Remover",
+  "sub": "See what your files say about you, then remove it before you share them.",
+  "accept": ".docx,.xlsx,.pptx,.pdf",
+  "multiple": true,
+  "steps": [
+   "Add Word, Excel, PowerPoint or PDF files.",
+   "Choose what to remove.",
+   "Read what was found, and download the clean copies."
+  ],
+  "faqs": [
+   [
+    "What can a file reveal?",
+    "Often your name, your company, when it was written and who changed it last. Comments in Word also carry names."
+   ],
+   [
+    "Does the document look different?",
+    "No. Only the hidden details are removed."
+   ],
+   [
+    "Are my files uploaded?",
+    "No. Document Metadata Remover works inside your browser, so your files stay on your device."
+   ]
+  ],
+  "related": [
+   "edit-pdf-metadata",
+   "remove-exif",
+   "redact-pdf",
+   "protect-pdf"
+  ]
+ },
+ {
+  "slug": "self-attested-document",
+  "name": "Self-Attested Document Maker",
+  "icon": "signature",
+  "primary": "business",
+  "cats": [
+   "business",
+   "pdf"
+  ],
+  "group": "text-tools",
+  "deps": [
+   "lib/kit"
+  ],
+  "short": "Put “Self Attested” and your signature on every page.",
+  "title": "Self-Attested Document Maker — Free Online, No Upload | MiThinkBot",
+  "desc": "Self-attest documents online for free. Add “Self Attested” or “True Copy”, your signature, name and date to every page of a PDF or photo.",
+  "h1": "Self-Attested Document Maker",
+  "sub": "Add “Self Attested”, your signature and the date to every page in one go.",
+  "accept": ".pdf,.jpg,.jpeg,.png,.webp,image/*,application/pdf",
+  "multiple": true,
+  "steps": [
+   "Add your marksheet, ID copy or any PDF or photo.",
+   "Sign with your finger or use a picture of your signature.",
+   "Drag the stamp into place and download the PDF."
+  ],
+  "faqs": [
+   [
+    "Will offices accept it?",
+    "Many online portals do. Some offices want a pen signature on paper, so check before you submit."
+   ],
+   [
+    "Can I attest many documents together?",
+    "Yes. Add them all, and join them in one PDF if you like."
+   ],
+   [
+    "Are my files uploaded?",
+    "No. Self-Attested Document Maker works inside your browser, so your files stay on your device."
+   ]
+  ],
+  "related": [
+   "signature-maker",
+   "document-checklist-maker",
+   "edit-pdf",
+   "jpg-to-pdf"
+  ]
+ },
+ {
+  "slug": "barcode-generator",
+  "name": "Barcode Generator",
+  "icon": "barcode",
+  "primary": "business",
+  "cats": [
+   "business",
+   "image"
+  ],
+  "group": "text-tools",
+  "deps": [
+   "lib/kit"
+  ],
+  "noFiles": true,
+  "short": "Make Code 128, EAN, UPC and other barcodes, one or hundreds.",
+  "title": "Barcode Generator — Free Online, No Sign-up | MiThinkBot",
+  "desc": "Free barcode generator. Make Code 128, EAN-13, UPC, Code 39 and ITF-14 barcodes in bulk as PNG, SVG or a printable A4 sheet with 24 labels.",
+  "h1": "Barcode Generator",
+  "sub": "Type one code or paste hundreds, then print a sheet of labels.",
+  "accept": "",
+  "multiple": false,
+  "steps": [
+   "Type your codes, one on each line.",
+   "Choose the barcode type, size and colour.",
+   "Download PNG or SVG files, or a PDF label sheet."
+  ],
+  "faqs": [
+   [
+    "Which type should I use?",
+    "Code 128 for your own stock and labels. EAN-13 for products sold in shops."
+   ],
+   [
+    "Can I sell products with a barcode from here?",
+    "The numbers for shop products must come from GS1. Once you have them, this tool draws the barcodes."
+   ],
+   [
+    "Is what I type private?",
+    "Yes. Barcode Generator works inside your browser. What you type isn't sent to us or saved on a server."
+   ]
+  ],
+  "related": [
+   "qr-code-generator",
+   "qr-code-scanner",
+   "id-card-maker",
+   "delivery-challan-maker"
+  ]
+ },
+ {
+  "slug": "qr-code-scanner",
+  "name": "QR Code Scanner",
+  "icon": "scan",
+  "primary": "business",
+  "cats": [
+   "business",
+   "image"
+  ],
+  "group": "text-tools",
+  "deps": [
+   "lib/kit"
+  ],
+  "noFiles": true,
+  "short": "Read QR codes with your camera, a photo or a screenshot.",
+  "title": "QR Code Scanner — Free Online, No Upload | MiThinkBot",
+  "desc": "Scan QR codes online for free. Use your camera, a saved photo, a screenshot or a PDF. See the link, Wi-Fi password or UPI details before you open anything.",
+  "h1": "QR Code Scanner",
+  "sub": "Use your camera or a saved picture, and see what is inside before you open it.",
+  "accept": ".pdf,.jpg,.jpeg,.png,.webp,image/*,application/pdf",
+  "multiple": true,
+  "steps": [
+   "Press Use camera, or choose a picture or PDF.",
+   "Hold the QR code inside the frame.",
+   "Read the result, then copy it or open the link."
+  ],
+  "faqs": [
+   [
+    "Can I scan a QR code that is on my own phone?",
+    "Yes. Take a screenshot and choose it here."
+   ],
+   [
+    "Is it safe?",
+    "The picture stays on your device, and links never open by themselves. Check the website name before you open one."
+   ],
+   [
+    "Are my files uploaded?",
+    "No. QR Code Scanner works inside your browser, so your files stay on your device."
+   ]
+  ],
+  "related": [
+   "qr-code-generator",
+   "barcode-generator",
+   "ocr-image-to-text",
+   "document-scanner"
+  ],
+  "badge": "New"
+ },
+ {
+  "slug": "document-checklist-maker",
+  "name": "Document Checklist Maker",
+  "icon": "check",
+  "primary": "business",
+  "cats": [
+   "business"
+  ],
+  "group": "makers",
+  "deps": [
+   "lib/kit"
+  ],
+  "noFiles": true,
+  "short": "Make a checklist of papers for loans, jobs or admissions.",
+  "title": "Document Checklist Maker — Free Online, No Sign-up | MiThinkBot",
+  "desc": "Free document checklist maker. Start from ready lists for a job, home loan, school admission, GST or travel, change them and print a neat PDF.",
+  "h1": "Document Checklist Maker",
+  "sub": "Start from a ready list, change it and print it, so no paper is forgotten.",
+  "accept": "",
+  "multiple": false,
+  "steps": [
+   "Choose a ready list or start with your own.",
+   "Add or remove documents, copies and remarks.",
+   "Download the PDF and tick things off."
+  ],
+  "faqs": [
+   [
+    "Are the ready lists official?",
+    "No. They cover what is usually asked for. Always check the list from the office you are applying to."
+   ],
+   [
+    "Can I use it for my clients?",
+    "Yes. Add a name or file number at the top."
+   ],
+   [
+    "Is what I type private?",
+    "Yes. Document Checklist Maker works inside your browser. What you type isn't sent to us or saved on a server."
+   ]
+  ],
+  "related": [
+   "self-attested-document",
+   "document-scanner",
+   "work-order-maker",
+   "merge-pdf"
+  ]
+ },
+ {
+  "slug": "zip-creator",
+  "name": "ZIP File Creator",
+  "icon": "zip",
+  "primary": "files",
+  "cats": [
+   "files",
+   "compress"
+  ],
+  "group": "files",
+  "deps": [
+   "lib/kit"
+  ],
+  "short": "Pack files and folders into one ZIP.",
+  "title": "ZIP File Creator — Free Online, No Upload | MiThinkBot",
+  "desc": "Create a ZIP file online for free. Add files or a whole folder, choose the compression and download one ZIP. Nothing is uploaded, so it is quick and private.",
+  "h1": "ZIP File Creator",
+  "sub": "Pack many files, or a whole folder, into one ZIP.",
+  "accept": "*",
+  "multiple": true,
+  "steps": [
+   "Drop your files, or press Add folder.",
+   "Type a name and choose the compression.",
+   "Download the ZIP."
+  ],
+  "faqs": [
+   [
+    "Is there a limit?",
+    "You can add up to 1,000 files. The total size depends on your device's memory."
+   ],
+   [
+    "Why didn't my photos get smaller?",
+    "JPG photos, videos and PDFs are already compressed. A ZIP keeps them together, but hardly shrinks them."
+   ],
+   [
+    "Are my files uploaded?",
+    "No. ZIP File Creator works inside your browser, so your files stay on your device."
+   ]
+  ],
+  "related": [
+   "zip-extractor",
+   "password-protected-zip",
+   "batch-file-renamer",
+   "file-size-calculator"
+  ]
+ },
+ {
+  "slug": "zip-extractor",
+  "name": "ZIP Extractor",
+  "icon": "zip",
+  "primary": "files",
+  "cats": [
+   "files"
+  ],
+  "group": "files",
+  "deps": [
+   "lib/kit"
+  ],
+  "short": "Open a ZIP and take out only the files you need.",
+  "title": "ZIP Extractor — Free Online, No Upload | MiThinkBot",
+  "desc": "Extract ZIP files online for free. See what is inside, pick the files you need and save them. Password-protected and AES ZIPs work too.",
+  "h1": "ZIP Extractor",
+  "sub": "See what is inside a ZIP and save only the files you want, even on a phone.",
+  "accept": ".zip",
+  "multiple": false,
+  "steps": [
+   "Add your .zip file to see the list.",
+   "Tick the files you want, and type the password if there is one.",
+   "Save them one by one or all together."
+  ],
+  "faqs": [
+   [
+    "Can it open a ZIP with a password?",
+    "Yes, if you know the password. It supports both AES and the older ZIP protection. It can't find a lost password."
+   ],
+   [
+    "Does it open RAR or 7z?",
+    "No, only ZIP files."
+   ],
+   [
+    "Are my files uploaded?",
+    "No. ZIP Extractor works inside your browser, so your files stay on your device."
+   ]
+  ],
+  "related": [
+   "zip-creator",
+   "password-protected-zip",
+   "file-type-identifier",
+   "duplicate-file-finder"
+  ],
+  "badge": "New"
+ },
+ {
+  "slug": "batch-file-renamer",
+  "name": "Batch File Renamer",
+  "icon": "edit",
+  "primary": "files",
+  "cats": [
+   "files",
+   "edit"
+  ],
+  "group": "files",
+  "deps": [
+   "lib/kit"
+  ],
+  "short": "Rename hundreds of files with numbers, dates or new words.",
+  "title": "Batch File Renamer — Free Online, No Upload | MiThinkBot",
+  "desc": "Rename many files at once for free. Number them, find and replace words, add a date or fix capitals, and see every new name before you save.",
+  "h1": "Batch File Renamer",
+  "sub": "Give hundreds of files neat names, and see each new name before you save.",
+  "accept": "*",
+  "multiple": true,
+  "steps": [
+   "Add your files or a folder.",
+   "Choose numbering, find and replace, or added text.",
+   "Check the new names and download the renamed copies in a ZIP."
+  ],
+  "faqs": [
+   [
+    "Are my original files changed?",
+    "No. You get renamed copies. The originals stay where they are."
+   ],
+   [
+    "Can I use the date in the name?",
+    "Yes. Write {date} in the name. It uses the file's last-changed date."
+   ],
+   [
+    "Are my files uploaded?",
+    "No. Batch File Renamer works inside your browser, so your files stay on your device."
+   ]
+  ],
+  "related": [
+   "file-extension-changer",
+   "zip-creator",
+   "duplicate-file-finder",
+   "text-case-converter"
+  ]
+ },
+ {
+  "slug": "file-checksum-generator",
+  "name": "File Checksum Generator",
+  "icon": "hash",
+  "primary": "files",
+  "cats": [
+   "files"
+  ],
+  "group": "files",
+  "deps": [
+   "lib/kit"
+  ],
+  "short": "Make MD5, SHA-256 and other checksums, or check a download.",
+  "title": "File Checksum Generator — Free Online, No Upload | MiThinkBot",
+  "desc": "Generate MD5, SHA-1, SHA-256, SHA-512 and CRC32 checksums for free. Paste a checksum to see if your download is exactly the right file.",
+  "h1": "File Checksum Generator",
+  "sub": "Check that a download is complete and unchanged, or make checksums to share.",
+  "accept": "*",
+  "multiple": true,
+  "steps": [
+   "Add one or more files.",
+   "Tick the checksums you need, or paste one to compare.",
+   "Copy the values or download them as a CSV."
+  ],
+  "faqs": [
+   [
+    "Which checksum should I use?",
+    "SHA-256 for checking downloads. MD5 and SHA-1 are older, but some sites still list them."
+   ],
+   [
+    "What does it mean if it doesn't match?",
+    "The file is damaged, incomplete or different. Download it again from the official site."
+   ],
+   [
+    "Are my files uploaded?",
+    "No. File Checksum Generator works inside your browser, so your files stay on your device."
+   ]
+  ],
+  "related": [
+   "duplicate-file-finder",
+   "file-type-identifier",
+   "zip-extractor",
+   "file-size-calculator"
+  ]
+ },
+ {
+  "slug": "duplicate-file-finder",
+  "name": "Duplicate File Finder",
+  "icon": "copy",
+  "primary": "files",
+  "cats": [
+   "files"
+  ],
+  "group": "files",
+  "deps": [
+   "lib/kit"
+  ],
+  "minFiles": 2,
+  "short": "Find copies of the same file, even with different names.",
+  "title": "Duplicate File Finder — Free Online, No Upload | MiThinkBot",
+  "desc": "Find duplicate files online for free. Add a folder and the bot compares the content, not the names, and shows how much space you can free.",
+  "h1": "Duplicate File Finder",
+  "sub": "Add a folder and find every copy, even when the names are different.",
+  "accept": "*",
+  "multiple": true,
+  "steps": [
+   "Add files or a whole folder.",
+   "Choose which copy to keep.",
+   "Read the list of copies that are safe to delete."
+  ],
+  "faqs": [
+   [
+    "Does it delete files?",
+    "No. A website can't delete files on your computer. You get a clear list and delete them yourself."
+   ],
+   [
+    "Does it find similar photos?",
+    "No. It finds exact copies. A resized or edited photo is a different file."
+   ],
+   [
+    "Are my files uploaded?",
+    "No. Duplicate File Finder works inside your browser, so your files stay on your device."
+   ]
+  ],
+  "related": [
+   "remove-duplicate-rows",
+   "file-checksum-generator",
+   "batch-file-renamer",
+   "file-size-calculator"
+  ]
+ },
+ {
+  "slug": "file-size-calculator",
+  "name": "File Size Calculator",
+  "icon": "calc",
+  "primary": "files",
+  "cats": [
+   "files"
+  ],
+  "group": "files",
+  "deps": [
+   "lib/kit"
+  ],
+  "noFiles": true,
+  "short": "Add up file sizes and convert KB, MB and GB.",
+  "title": "File Size Calculator — Free Online, No Upload | MiThinkBot",
+  "desc": "Free file size calculator. Add up the size of files or folders, convert between KB, MB, GB and TB, and see how long a download or upload will take.",
+  "h1": "File Size Calculator",
+  "sub": "Add up your files, convert KB to MB, and see how long sending will take.",
+  "accept": "*",
+  "multiple": true,
+  "steps": [
+   "Choose files or a folder to see the total, or type a size.",
+   "Read the size in every unit.",
+   "Type your internet speed to see the transfer time."
+  ],
+  "faqs": [
+   [
+    "Why does my 500 GB drive show 465 GB?",
+    "Makers count 1 GB as 1,000 MB, but Windows counts it as 1,024 MB. The table shows both."
+   ],
+   [
+    "Will my files fit in an email?",
+    "Gmail allows 25 MB for one email. The tool tells you when your files are over that."
+   ],
+   [
+    "Are my files uploaded?",
+    "No. File Size Calculator works inside your browser, so your files stay on your device."
+   ]
+  ],
+  "related": [
+   "zip-creator",
+   "compress-pdf",
+   "duplicate-file-finder",
+   "file-checksum-generator"
+  ]
+ },
+ {
+  "slug": "batch-file-converter",
+  "name": "Batch File Converter",
+  "icon": "convert",
+  "primary": "files",
+  "cats": [
+   "files",
+   "pdf",
+   "convert"
+  ],
+  "from": "Files",
+  "to": "PDF",
+  "group": "files",
+  "deps": [
+   "lib/kit"
+  ],
+  "short": "Turn a mix of Word, Excel, photos and text into PDF at once.",
+  "title": "Batch File Converter — Mixed Files to PDF | MiThinkBot",
+  "desc": "Convert many different files to PDF at once for free. Mix Word, Excel, images, TIFF, text, Markdown and HTML, and get separate PDFs or one joined file.",
+  "h1": "Batch File Converter",
+  "sub": "Drop a mix of Word, Excel, photos and text. Everything comes back as PDF.",
+  "accept": ".docx,.xlsx,.xls,.csv,.ods,.jpg,.jpeg,.png,.webp,.gif,.bmp,.tif,.tiff,.txt,.md,.html,.htm,.pdf",
+  "multiple": true,
+  "steps": [
+   "Add all your files and drag them into order.",
+   "Choose one PDF for each file, or everything in one PDF.",
+   "Download the result."
+  ],
+  "faqs": [
+   [
+    "What if one file fails?",
+    "The others still convert, and the bot shows which file failed and why."
+   ],
+   [
+    "Can I add PowerPoint files?",
+    "Not yet. Save the presentation as PDF in PowerPoint or Google Slides, then add that PDF here to join it."
+   ],
+   [
+    "Are my files uploaded?",
+    "No. Batch File Converter works inside your browser, so your files stay on your device."
+   ]
+  ],
+  "related": [
+   "word-to-pdf",
+   "merge-pdf",
+   "jpg-to-pdf",
+   "image-converter"
+  ]
+ },
+ {
+  "slug": "file-type-identifier",
+  "name": "File Type Identifier",
+  "icon": "search",
+  "primary": "files",
+  "cats": [
+   "files"
+  ],
+  "group": "files",
+  "deps": [
+   "lib/kit"
+  ],
+  "short": "Find out what a file really is, whatever its name says.",
+  "title": "File Type Identifier — Free Online, No Upload | MiThinkBot",
+  "desc": "Identify unknown files online for free. The bot reads the first bytes of a file and tells you if it is a PDF, photo, Word file, video or something else.",
+  "h1": "File Type Identifier",
+  "sub": "A file won't open or has no ending? Find out what it really is.",
+  "accept": "*",
+  "multiple": true,
+  "steps": [
+   "Add one or more files.",
+   "Press Identify files.",
+   "See the real type and the right ending for each one."
+  ],
+  "faqs": [
+   [
+    "How does it know?",
+    "Most file types begin with a fixed pattern of bytes. The bot reads that pattern, not the name."
+   ],
+   [
+    "Is it a virus check?",
+    "No. It only tells you the type. Use antivirus software for files you don't trust."
+   ],
+   [
+    "Are my files uploaded?",
+    "No. File Type Identifier works inside your browser, so your files stay on your device."
+   ]
+  ],
+  "related": [
+   "file-extension-changer",
+   "file-checksum-generator",
+   "zip-extractor",
+   "image-converter"
+  ]
+ },
+ {
+  "slug": "password-protected-zip",
+  "name": "Password-Protected ZIP",
+  "icon": "lock",
+  "primary": "files",
+  "cats": [
+   "files"
+  ],
+  "group": "files",
+  "deps": [
+   "lib/kit"
+  ],
+  "short": "Lock files in a ZIP with strong AES-256 protection.",
+  "title": "Password-Protected ZIP — Free Online, No Upload | MiThinkBot",
+  "desc": "Create a password-protected ZIP online for free. Lock files with AES-256 in your browser, so neither the files nor the password is ever uploaded.",
+  "h1": "Password-Protected ZIP",
+  "sub": "Lock your files in a ZIP with AES-256. The password never leaves your device.",
+  "accept": "*",
+  "multiple": true,
+  "steps": [
+   "Add your files or a folder.",
+   "Type a strong password twice.",
+   "Download the protected ZIP, and send the password in a separate message."
+  ],
+  "faqs": [
+   [
+    "How do I open it?",
+    "With 7-Zip, WinRAR, Keka or the ZIP Extractor on this site. Windows' own Extract can't open AES ZIPs, so there is a compatible option too."
+   ],
+   [
+    "What if I forget the password?",
+    "It can't be recovered by us or anyone else. Save it somewhere safe."
+   ],
+   [
+    "Are my files uploaded?",
+    "No. Password-Protected ZIP works inside your browser, so your files stay on your device."
+   ]
+  ],
+  "related": [
+   "protect-pdf",
+   "zip-creator",
+   "zip-extractor",
+   "document-metadata-remover"
+  ]
+ },
+ {
+  "slug": "file-extension-changer",
+  "name": "File Extension Changer",
+  "icon": "edit",
+  "primary": "files",
+  "cats": [
+   "files",
+   "edit"
+  ],
+  "group": "files",
+  "deps": [
+   "lib/kit"
+  ],
+  "short": "Change the ending of many file names at once.",
+  "title": "File Extension Changer — Free Online, No Upload | MiThinkBot",
+  "desc": "Change file extensions online for free. Fix wrong or missing endings such as .jfif or .log on many files at once. The content of the files isn't changed.",
+  "h1": "File Extension Changer",
+  "sub": "Fix wrong or missing file endings on many files at once.",
+  "accept": "*",
+  "multiple": true,
+  "steps": [
+   "Add your files.",
+   "Type the new ending, such as txt or jpg.",
+   "Download the files with their new names."
+  ],
+  "faqs": [
+   [
+    "Does this convert my file?",
+    "No. It changes only the name. To turn a PNG into a JPG, or a Word file into a PDF, use one of the converters."
+   ],
+   [
+    "When is it useful?",
+    "When a photo is saved as .jfif, a download has no ending, or you want to open a log file as text."
+   ],
+   [
+    "Are my files uploaded?",
+    "No. File Extension Changer works inside your browser, so your files stay on your device."
+   ]
+  ],
+  "related": [
+   "file-type-identifier",
+   "batch-file-renamer",
+   "image-converter",
+   "batch-file-converter"
   ]
  }
 ]

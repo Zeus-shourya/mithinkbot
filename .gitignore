@@ -2,3 +2,5 @@
 data/
 __pycache__/
 *.tmp
+# reference exports, only needed while making samples
+dev/samples/deck-*-png/

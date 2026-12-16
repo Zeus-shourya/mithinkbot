@@ -1,7 +1,7 @@
 {
   "name": "MiThinkBot — PDF & Image Tools",
   "short_name": "MiThinkBot",
-  "description": "Free, private PDF and image tools that run in your browser.",
+  "description": "135 free, private tools for PDF, Word, Excel, PowerPoint and photos that run in your browser.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

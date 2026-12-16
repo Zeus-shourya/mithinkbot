@@ -26,6 +26,8 @@
     return { code, out, log: log.join("\n") };
   }
 
+  YP.qpdf = qpdf;
+
   /* is this PDF encrypted? (pdf-lib refuses encrypted files without ignoreEncryption) */
   async function isEncrypted(file) {
     const PDFLib = await lib.pdfLib();

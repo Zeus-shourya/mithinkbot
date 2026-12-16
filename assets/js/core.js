@@ -109,8 +109,9 @@
     const btn = dd.querySelector("button");
     let t;
     const open = (v) => { dd.classList.toggle("open", v); btn.setAttribute("aria-expanded", v); };
-    btn.addEventListener("click", () => open(!dd.classList.contains("open")));
-    dd.addEventListener("mouseenter", () => { clearTimeout(t); open(true); });
+    let at = 0; // a mouse click right after hover opened the menu must not close it again
+    btn.addEventListener("click", () => { if (Date.now() - at > 500) open(!dd.classList.contains("open")); });
+    dd.addEventListener("mouseenter", () => { clearTimeout(t); if (!dd.classList.contains("open")) at = Date.now(); open(true); });
     dd.addEventListener("mouseleave", () => { t = setTimeout(() => open(false), 180); });
     document.addEventListener("click", (e) => { if (!dd.contains(e.target)) open(false); });
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") open(false); });
@@ -133,9 +134,15 @@
     separate: "split", extract: "split ocr", cut: "crop split", sign: "edit", signature: "edit", annotate: "edit", write: "edit",
     password: "protect unlock", encrypt: "protect", decrypt: "unlock", doc: "word", docx: "word", xls: "excel", xlsx: "excel",
     sheet: "excel", spreadsheet: "excel", photo: "image jpg", picture: "image jpg", text: "ocr word", scan: "ocr jpg",
-    transparent: "background", bg: "background", cutout: "background", id: "passport", visa: "passport", number: "page numbers",
+    ppt: "powerpoint", pptx: "powerpoint", slides: "powerpoint", presentation: "powerpoint", csv: "csv excel", gst: "invoice quotation",
+    po: "purchase", payslip: "salary", hra: "rent", bill: "invoice receipt", letter: "letterhead", estimate: "quotation", rupees: "amount", cheque: "amount", caps: "case", uppercase: "case", lowercase: "case",
+    unzip: "extractor zip", archive: "zip", rar: "zip", rename: "renamer", hash: "checksum", md5: "checksum", sha256: "checksum", blackout: "redact", hide: "redact", corrupt: "repair", damaged: "repair", broken: "repair",
+    difference: "compare", diff: "compare", changes: "compare", duplicates: "duplicate", formula: "formula", vlookup: "formula", attested: "attested", label: "barcode", index: "contents", toc: "contents", black: "grayscale", gray: "grayscale", grey: "grayscale",
+    searchable: "searchable", webpage: "html", website: "html", md: "markdown", tif: "tiff", vector: "svg", certificate: "certificate", transparent: "background", bg: "background", cutout: "background", id: "passport", visa: "passport", number: "page numbers",
     stamp: "watermark", logo: "watermark", turn: "rotate", jpeg: "jpg", webp: "image compress", heic: "jpg"
   };
+  // one-word searches where one tool is the usual meaning
+  const PIN = { password: "protect-pdf", merge: "merge-pdf", split: "split-pdf", compress: "compress-pdf", compare: "compare-pdf", crop: "image-cropper", metadata: "edit-pdf-metadata", invoice: "invoice-generator" };
   YP.searchTools = function (q) {
     q = (q || "").toLowerCase().trim();
     if (!q) return TOOLS.slice(0, 8);
@@ -146,6 +153,7 @@
       const name = t.name.toLowerCase(), hay = (t.name + " " + t.short + " " + t.cats.join(" ") + " " + (t.kw || "")).toLowerCase();
       let s = 0;
       if (name === q) s += 100;
+      if (PIN[q] === t.slug) s += 200;
       if (name.startsWith(q)) s += 40;
       if (name.includes(q)) s += 25;
       words.forEach((w) => {
@@ -159,8 +167,12 @@
   /* ---------- Ask MiThinkBot: plain-language requests → tool + pre-filled settings ---------- */
   const EXAMS = { ssc: "ssc", upsc: "upsc", ibps: "ibps", sbi: "sbi", neet: "neet", jee: "jee", rrb: "rrb", railway: "rrb", cuet: "cuet" };
   const COUNTRY = { india: "in-pass", indian: "in-pass", us: "us", usa: "us", america: "us", uk: "uk", britain: "uk", canada: "ca", australia: "au", schengen: "eu", europe: "eu", china: "cn", oci: "in-visa", visa: "in-visa" };
-  const FMT = { pdf: "pdf", word: "word", docx: "word", doc: "word", excel: "excel", xlsx: "excel", xls: "excel", jpg: "jpg", jpeg: "jpg", png: "png", webp: "webp", heic: "heic", text: "text", txt: "text", image: "jpg", images: "jpg", photo: "jpg", photos: "jpg" };
-  const PAIR = { "jpg>pdf": "jpg-to-pdf", "png>pdf": "png-to-pdf", "pdf>jpg": "pdf-to-jpg", "pdf>png": "pdf-to-png", "word>pdf": "word-to-pdf", "pdf>word": "pdf-to-word", "excel>pdf": "excel-to-pdf", "pdf>excel": "pdf-to-excel", "jpg>png": "jpg-to-png", "png>jpg": "png-to-jpg", "heic>jpg": "heic-to-jpg", "pdf>text": "pdf-to-text", "text>pdf": "text-to-pdf", "jpg>webp": "image-converter", "png>webp": "image-converter", "webp>jpg": "image-converter", "webp>png": "image-converter" };
+  const FMT = { pdf: "pdf", word: "word", docx: "word", doc: "word", excel: "excel", xlsx: "excel", xls: "excel", sheet: "excel", spreadsheet: "excel", jpg: "jpg", jpeg: "jpg", png: "png", webp: "webp", heic: "heic", text: "text", txt: "text", image: "jpg", images: "jpg", photo: "jpg", photos: "jpg", picture: "jpg", pictures: "jpg",
+    powerpoint: "ppt", ppt: "ppt", pptx: "ppt", slides: "ppt", presentation: "ppt", csv: "csv", json: "json", html: "html", webpage: "html", markdown: "md", md: "md", svg: "svg", tiff: "tiff", tif: "tiff", words: "words", booklet: "booklet", grayscale: "gray", greyscale: "gray" };
+  const PAIR = { "png>pdf": "png-to-pdf", "jpg>webp": "image-converter", "png>webp": "image-converter", "webp>jpg": "image-converter", "webp>png": "image-converter", "pdf>ppt": "pdf-to-powerpoint", "ppt>text": "powerpoint-to-text", "ppt>jpg": "", "ppt>pdf": "", "md>pdf": "markdown-to-pdf", "word>md": "word-to-markdown", "pdf>booklet": "pdf-booklet-maker", "pdf>gray": "grayscale-pdf", "jpg>text": "ocr-image-to-text", "png>text": "ocr-image-to-text" };
+  /* "merge / split / compress / compare" + file type */
+  const VERB = [[/\b(merge|combine|join|append)\b/, "merge", { pdf: "merge-pdf", word: "merge-word", excel: "merge-excel", ppt: "merge-powerpoint" }], [/\b(split|separate|divide)\b/, "split", { pdf: "split-pdf", word: "split-word", excel: "split-excel", ppt: "split-powerpoint" }],
+    [/\b(compress|shrink|reduce|smaller)\b/, "compress", { pdf: "compress-pdf", word: "compress-word", ppt: "compress-powerpoint", jpg: "image-compressor", png: "image-compressor" }], [/\b(compare|difference|differences|diff|changed?)\b/, "compare", { pdf: "compare-pdf", word: "compare-word", excel: "compare-excel" }]];
   YP.intent = function (q) {
     q = (q || "").toLowerCase().trim();
     if (q.length < 3) return null;
@@ -176,6 +188,8 @@
     const size = q.match(/(\d+(?:\.\d+)?)\s*(kb|mb|k\b)/);
     if (size) {
       const kb = Math.round(parseFloat(size[1]) * (size[2] === "mb" ? 1024 : 1));
+      if (has(/\bwords?\b|docx?\b/)) return out("compress-word", {}, "Compress Word file");
+      if (has(/power ?point|pptx?\b|presentation/)) return out("compress-powerpoint", {}, "Compress PowerPoint");
       if (has(/pdf/)) return out("compress-pdf", { target: kb }, "Compress PDF to under " + (kb >= 1024 ? (kb / 1024).toFixed(kb % 1024 ? 1 : 0) + " MB" : kb + " KB"));
       return out("compress-image-to-kb", { kb }, `Resize photo to ${kb} KB`);
     }
@@ -185,12 +199,28 @@
     }
     const m = q.match(/\b(\w+)\s+(?:to|into|2|->|→)\s+(\w+)/);
     if (m && FMT[m[1]] && FMT[m[2]]) {
-      const slug = PAIR[FMT[m[1]] + ">" + FMT[m[2]]];
+      const a = FMT[m[1]], b = FMT[m[2]], slug = PAIR[a + ">" + b] ?? `${a}-to-${b}`;
       if (slug && find(slug)) return out(slug, slug === "image-converter" ? { fmt: FMT[m[2]] } : {}, find(slug).name);
     }
-    const rules = [[/\bscan|camera|scanner/, "document-scanner"], [/resume|\bcv\b|biodata/, "resume-builder"], [/invoice|\bbill\b/, "invoice-generator"], [/\bqr\b|upi/, "qr-code-generator"],
-      [/signature|e-?sign/, has(/pdf/) ? "edit-pdf" : "signature-maker"], [/heic|iphone/, "heic-to-jpg"], [/background|\bbg\b|cut ?out/, "background-remover"],
-      [/exif|location|gps|metadata/, has(/pdf/) ? "edit-pdf-metadata" : "remove-exif"], [/reorder|organi[sz]e|rearrange/, "organize-pdf"], [/delete pages?|remove pages?/, "delete-pdf-pages"],
+    const types = q.match(/\w+/g).map((w) => FMT[w]).filter(Boolean);
+    for (const [re, , map] of VERB) if (re.test(q)) { const t = types.find((x) => map[x]); if (t) return out(map[t], {}, find(map[t]).name); }
+    const amt = q.replace(/,/g, "").match(/(\d+(?:\.\d+)?)\s*(?:rs|rupees|₹)?\s*(?:in|to|into)\s+words?/);
+    if (amt) return out("amount-to-words", { amt: amt[1] }, `Write ₹${(+amt[1]).toLocaleString("en-IN")} in words`);
+    const isPdf = has(/pdf/), isX = has(/excel|xlsx?|sheet|csv|rows?|columns?/);
+    const rules = [
+      [/(read|scan|check|decode|open)\b.*\bqr\b|\bqr\b.*\b(scan|read|scanner|reader)/, "qr-code-scanner"], [/barcode/, "barcode-generator"], [/searchable|\bocr\b.*pdf|pdf.*\bocr\b|scanned pdf/, "searchable-pdf"],
+      [/redact|black ?out|hide\b.*(text|details?|info|numbers?|names?)|aadhaar.*(hide|mask)|mask/, "redact-pdf"], [/repair|corrupt|damaged|broken|(not|won.?t) open/, "repair-pdf"], [/flatten/, "flatten-pdf"], [/gr[ae]y ?scale|black (and|&) white/, "grayscale-pdf"],
+      [/blank pages?|empty pages?/, "remove-blank-pages"], [/booklet/, "pdf-booklet-maker"], [/\bcrop\b|trim/, isPdf ? "crop-pdf" : "image-cropper"], [/margin/, "pdf-margin-adjuster"], [/header|footer/, "pdf-header-footer"], [/bates/, "bates-numbering"], [/contents|\btoc\b/, "pdf-table-of-contents"],
+      [/(\d+|two|four|multiple) pages? (on|per|in) (one|a|each|1)|pages per sheet|n-?up/, "n-up-pdf"], [/page size|\ba4\b.*\bsize\b|to a[345]\b/, "change-pdf-page-size"], [/long (image|picture|screenshot)/, "pdf-to-long-image"],
+      [/(extract|save|get).*(images?|pictures?|photos?).*(ppt|power|slides|presentation)/, "extract-images-from-powerpoint"], [/(extract|save|get).*(images?|pictures?|photos?)/, "extract-images-from-pdf"], [/slide order|reorder slides|(move|delete|rearrange).*slides?/, "powerpoint-slide-reorder"],
+      [/formula|vlookup|sumif|xlookup|countif/, "excel-formula-generator"], [/duplicate|repeated/, has(/file|folder|photo/) ? "duplicate-file-finder" : isX ? "remove-duplicate-rows" : "remove-duplicate-lines"], [/clean.*(data|excel|sheet)|messy/, "excel-data-cleaner"], [/(merge|join|combine).*columns?/, "excel-column-merger"],
+      [/quotation|quote|estimate/, "quotation-maker"], [/purchase order|\bpo\b/, "purchase-order-maker"], [/challan/, "delivery-challan-maker"], [/proforma/, "proforma-invoice-maker"], [/salary|pay ?slip/, "salary-slip-maker"], [/rent|\bhra\b/, "rent-receipt-maker"], [/receipt/, "payment-receipt-maker"],
+      [/debit note/, "debit-note-maker"], [/credit note/, "credit-note-maker"], [/work order/, "work-order-maker"], [/letter ?head/, "letterhead-maker"], [/certificate/, "certificate-maker"], [/attendance/, "attendance-sheet-maker"], [/\bid ?cards?\b|identity card/, "id-card-maker"], [/expense/, "expense-sheet-maker"], [/checklist/, "document-checklist-maker"], [/attest/, "self-attested-document"],
+      [/amount.*words?|rupees.*words?|in words/, "amount-to-words"], [/count.*pages?|pages? count/, "word-page-counter"], [/(count|how many).*(words?|characters?|letters?)|(word|character|letter) count/, "word-counter"], [/upper ?case|lower ?case|title case|capital letters?|caps lock/, "text-case-converter"], [/find (and|&) replace|replace (text|words?)/, "find-and-replace"],
+      [/(password|lock|protect|encrypt).*zip|zip.*(password|lock|protect|encrypt)/, "password-protected-zip"], [/unzip|(open|extract).*zip/, "zip-extractor"], [/\bzip\b/, "zip-creator"], [/rename/, "batch-file-renamer"], [/extension/, "file-extension-changer"], [/checksum|\bmd5\b|\bsha-?\d+|\bhash\b/, "file-checksum-generator"], [/(what|which|unknown).*(file|format)|file type/, "file-type-identifier"], [/file size|folder size|kb to mb|mb to gb/, "file-size-calculator"],
+      [/\bscan|camera|scanner/, "document-scanner"], [/resume|\bcv\b|biodata/, "resume-builder"], [/invoice|\bbill\b/, "invoice-generator"], [/\bqr\b|upi/, "qr-code-generator"],
+      [/signature|e-?sign/, isPdf ? "edit-pdf" : "signature-maker"], [/heic|iphone/, "heic-to-jpg"], [/background|\bbg\b|cut ?out/, isPdf ? "pdf-background-changer" : "background-remover"],
+      [/exif|location|gps|metadata|author/, isPdf ? "edit-pdf-metadata" : has(/word|excel|docx|xlsx|pptx?|power|document|office/) ? "document-metadata-remover" : "remove-exif"], [/reorder|organi[sz]e|rearrange/, "organize-pdf"], [/delete pages?|remove pages?/, "delete-pdf-pages"],
       [/password|lock|encrypt/, has(/remove|unlock|open|forgot/) ? "unlock-pdf" : "protect-pdf"], [/\bocr\b|extract text|copy text/, "ocr-image-to-text"]];
     for (const [re, slug] of rules) if (re.test(q) && find(slug)) return out(slug, {}, find(slug).name);
     return null;
@@ -235,7 +265,7 @@
   /* typing suggestions in the mascot's speech bubble */
   const typed = YP.$("[data-bot-typed]");
   if (typed && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    const lines = ["I can compress your PDF to 200 KB", "Need an SSC photo in 20–50 KB?", "Turn these photos into one PDF?", "Scan notes with your camera", "Make a GST invoice in 1 minute", "Remove a background — on your device", "Convert PDF to Word for you"];
+    const lines = ["I can compress your PDF to 200 KB", "Need a quotation with GST?", "Merge Excel files into one sheet?", "Black out private details in a PDF?", "Need an SSC photo in 20–50 KB?", "Turn these photos into one PDF?", "Scan notes with your camera", "Make a GST invoice in 1 minute", "Remove a background — on your device", "Convert PDF to Word for you"];
     let li = 0, ci = typed.textContent.length, del = false;
     const step = () => {
       const L = lines[li];
@@ -293,6 +323,13 @@
       YP.track("category_filter", { cat: c });
     }));
   }
+  /* all-tools page: filter as you type */
+  const atq = YP.$("[data-at-search]");
+  if (atq) atq.addEventListener("input", () => {
+    const w = atq.value.toLowerCase().split(/\s+/).filter(Boolean); let any = false;
+    YP.$$(".at-sec").forEach((s) => { let n = 0; YP.$$(".at-item", s).forEach((a) => { const ok = w.every((x) => a.textContent.toLowerCase().includes(x)); a.hidden = !ok; if (ok) n++; }); s.hidden = !n; any = any || n; });
+    YP.$("[data-at-none]").hidden = !!any;
+  });
   /* spotlight hover on cards */
   document.addEventListener("pointermove", (e) => {
     const card = e.target.closest && e.target.closest(".tool-card");
@@ -407,24 +444,28 @@
     const picker = YP.h("input", { type: "file", multiple: true, hidden: true });
     document.body.appendChild(picker);
     const KIND = [
-      [/\.pdf$/i, "pdf", ["compress-pdf", "merge-pdf", "split-pdf", "pdf-to-word", "edit-pdf", "organize-pdf", "pdf-to-jpg", "protect-pdf"]],
+      [/\.pdf$/i, "pdf", ["compress-pdf", "merge-pdf", "split-pdf", "pdf-to-word", "edit-pdf", "organize-pdf", "searchable-pdf", "redact-pdf", "pdf-to-jpg", "protect-pdf"]],
       [/\.(heic|heif)$/i, "heic", ["heic-to-jpg", "image-converter"]],
-      [/\.(jpe?g|png|webp|avif|gif|bmp)$/i, "image", ["image-compressor", "jpg-to-pdf", "background-remover", "image-resizer", "image-cropper", "image-converter", "passport-photo-maker", "ocr-image-to-text"]],
-      [/\.docx$/i, "word", ["word-to-pdf"]],
-      [/\.(xlsx|xls|csv|ods)$/i, "sheet", ["excel-to-pdf"]],
-      [/\.(txt|md|log)$/i, "text", ["text-to-pdf"]]
+      [/\.tiff?$/i, "tiff", ["tiff-to-pdf", "batch-file-converter"]],
+      [/\.(jpe?g|png|webp|avif|gif|bmp)$/i, "image", ["image-compressor", "jpg-to-pdf", "background-remover", "image-resizer", "image-cropper", "image-converter", "passport-photo-maker", "ocr-image-to-text", "qr-code-scanner"]],
+      [/\.docx$/i, "word", ["word-to-pdf", "merge-word", "compress-word", "word-to-jpg", "compare-word", "split-word", "word-page-counter", "word-to-text", "document-metadata-remover"]],
+      [/\.(xlsx|xls|ods)$/i, "sheet", ["excel-to-pdf", "merge-excel", "split-excel", "excel-to-csv", "excel-data-cleaner", "remove-duplicate-rows", "compare-excel", "excel-to-jpg", "excel-to-json"]],
+      [/\.(csv|tsv)$/i, "csv", ["csv-to-excel", "merge-excel", "excel-data-cleaner", "excel-to-json", "excel-to-pdf"]],
+      [/\.pptx$/i, "slides", ["compress-powerpoint", "merge-powerpoint", "split-powerpoint", "powerpoint-slide-reorder", "powerpoint-to-text", "extract-images-from-powerpoint"]],
+      [/\.zip$/i, "zip", ["zip-extractor", "file-checksum-generator"]],
+      [/\.json$/i, "json", ["json-to-excel"]], [/\.html?$/i, "html", ["html-to-pdf", "html-to-word"]], [/\.(md|markdown)$/i, "md", ["markdown-to-pdf", "word-counter"]],
+      [/\.(txt|log)$/i, "text", ["text-to-pdf", "text-to-word", "word-counter", "find-and-replace", "remove-duplicate-lines"]]
     ];
-    const LABEL = { pdf: "PDF", heic: "iPhone photo", image: "image", word: "Word document", sheet: "spreadsheet", text: "text file" };
+    const LABEL = { pdf: "PDF", heic: "iPhone photo", tiff: "TIFF scan", image: "image", word: "Word document", sheet: "Excel file", csv: "CSV file", slides: "presentation", zip: "ZIP file", json: "JSON file", html: "HTML file", md: "Markdown file", text: "text file", any: "file" };
+    const ANY = ["zip-creator", "password-protected-zip", "batch-file-renamer", "duplicate-file-finder", "file-type-identifier", "file-checksum-generator"];
     const show = (files) => {
       files = Array.from(files || []);
       if (!files.length) return;
       const kinds = files.map((f) => KIND.find(([re]) => re.test(f.name)) || null);
-      const k = kinds[0];
+      let k = kinds[0];
       out.hidden = false;
-      if (!k || kinds.some((x) => !x || x[1] !== k[1])) {
-        out.innerHTML = `<p class="muted" style="margin:0">${k ? "Please drop files of one type at a time." : "We don't have a tool for that file type yet — try a PDF, image, Word or Excel file."}</p>`;
-        return;
-      }
+      // mixed or unknown files still get useful suggestions
+      if (kinds.some((x) => !x || x[1] !== kinds[0][1])) k = [null, "any", (kinds.every((x) => x && !["heic", "slides", "zip", "json"].includes(x[1])) ? ["batch-file-converter"] : []).concat(ANY)];
       const tools = k[2].map((s) => TOOLS.find((t) => t.slug === s)).filter(Boolean);
       out.innerHTML = `<p style="margin:0;font-weight:600;color:var(--text)">${files.length} ${LABEL[k[1]]}${files.length > 1 ? "s" : ""} ready — what would you like to do?</p>`;
       const row = YP.h("div", { class: "quick-chips" });

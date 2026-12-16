@@ -17,87 +17,23 @@
     preload: () => load("jszip.min.js").then(() => load("docx-preview.min.js", "html2canvas.min.js", "jspdf.umd.min.js")),
     options: () =>
       ui.seg("q", "Output quality", [["1.5", "Standard"], ["2", "High"], ["3", "Print"]], "2", "Higher quality gives sharper text and bigger files.") +
-      ui.note("Works with .docx files. Pages are rendered exactly as laid out; text in the PDF is not selectable."),
+      ui.note("Works with .docx files. Text in the PDF is not selectable."),
     async process(files, o, ctx) {
-      await load("jszip.min.js"); await load("docx-preview.min.js", "html2canvas.min.js", "jspdf.umd.min.js");
-      const { jsPDF } = window.jspdf;
-      const outs = [];
+      await load("jspdf.umd.min.js"); const { jsPDF } = window.jspdf, outs = [];
       for (let fi = 0; fi < files.length; fi++) {
-        const f = files[fi];
-        const sub = (fr, t) => ctx.progress((fi + fr) / files.length, (files.length > 1 ? `File ${fi + 1}/${files.length} · ` : "") + t);
-        sub(0.05, "Reading document…");
-        const host = h("div", { style: { position: "fixed", left: "-10000px", top: "0", width: "1000px", background: "#fff", color: "#000" } });
-        document.body.appendChild(host);
-        try {
-          await window.docx.renderAsync(await lib.buffer(f), host, null, {
-            className: "docx", inWrapper: false, ignoreWidth: false, ignoreHeight: false, breakPages: true,
-            ignoreLastRenderedPageBreak: false, renderHeaders: true, renderFooters: true, renderFootnotes: true, useBase64URL: true
-          });
-        } catch (e) {
-          host.remove();
-          throw new Error(`Couldn't read “${f.name}”. Make sure it's a .docx file (not .doc), then try again.`);
-        }
-        await document.fonts.ready;
-        await YP.sleep(60);
-        const sections = Array.from(host.querySelectorAll("section.docx"));
-        if (!sections.length) { host.remove(); throw new Error("This document appears to be empty."); }
+        const f = files[fi], sub = (fr, t) => ctx.progress((fi + fr) / files.length, (files.length > 1 ? `File ${fi + 1}/${files.length} · ` : "") + t);
         let pdf = null;
-        for (let s = 0; s < sections.length; s++) {
-          ctx.check();
-          sub(0.1 + 0.85 * (s / sections.length), `Rendering page ${s + 1} of ${sections.length}…`);
-          const sec = sections[s];
-          const pageWpx = sec.offsetWidth;
-          const pageHpx = parseFloat(sec.style.minHeight) || parseFloat(getComputedStyle(sec).minHeight) || pageWpx * 1.414;
-          const canvas = await window.html2canvas(sec, { scale: +o.q, backgroundColor: "#ffffff", useCORS: true, logging: false });
-          // px (96dpi) → pt
-          const wPt = pageWpx * 0.75, hPt = pageHpx * 0.75;
-          if (!pdf) pdf = new jsPDF({ unit: "pt", format: [wPt, hPt], orientation: wPt > hPt ? "l" : "p", compress: true });
-          // a section can overflow its page height: paginate it, cutting on blank rows and keeping page margins
-          const S = +o.q, cs = getComputedStyle(sec);
-          const pageHc = Math.round(pageHpx * S), padT = (parseFloat(cs.paddingTop) || 0) * S, padB = (parseFloat(cs.paddingBottom) || 0) * S;
-          let y = 0, k = 0;
-          while (y < canvas.height - 2) {
-            const fitsAll = k === 0 && canvas.height <= pageHc + 2;
-            const avail = k === 0 ? pageHc - padB : pageHc - padT - padB;
-            let end = fitsAll ? canvas.height : Math.min(canvas.height, y + avail);
-            if (!fitsAll && end < canvas.height) end = blankRow(canvas, end, y + avail * 0.7);
-            const part = document.createElement("canvas");
-            part.width = canvas.width; part.height = pageHc;
-            const px = part.getContext("2d"); px.fillStyle = "#fff"; px.fillRect(0, 0, part.width, part.height);
-            const dy = k === 0 ? 0 : padT;
-            px.drawImage(canvas, 0, y, canvas.width, end - y, 0, dy, canvas.width, end - y);
-            if (s > 0 || k > 0) pdf.addPage([wPt, hPt], wPt > hPt ? "l" : "p");
-            pdf.addImage(part.toDataURL("image/jpeg", 0.92), "JPEG", 0, 0, wPt, hPt, undefined, "FAST");
-            part.width = part.height = 0;
-            y = end; k++;
-            if (k > 200) break;
-          }
-          canvas.width = canvas.height = 0;
-          await ctx.tick();
-        }
-        host.remove();
+        await YP.kit.docxPages(f, +o.q, sub, ctx, async (c, n, w, hh) => {
+          const dir = w > hh ? "l" : "p";
+          if (!pdf) pdf = new jsPDF({ unit: "pt", format: [w, hh], orientation: dir, compress: true }); else pdf.addPage([w, hh], dir);
+          pdf.addImage(c.toDataURL("image/jpeg", 0.92), "JPEG", 0, 0, w, hh, undefined, "FAST");
+        });
         pdf.setProperties({ title: YP.baseName(f.name), creator: "MiThinkBot" });
         outs.push({ name: YP.baseName(f.name) + ".pdf", blob: pdf.output("blob") });
       }
       return outs;
     }
   });
-
-  /* find the nearest fully blank (white) pixel row at or above `y`, not above `minY` */
-  function blankRow(canvas, y, minY) {
-    const x = canvas.getContext("2d", { willReadFrequently: true });
-    const w = canvas.width, from = Math.floor(y), to = Math.max(0, Math.floor(minY));
-    const data = x.getImageData(0, to, w, from - to + 1).data;
-    for (let r = from - to; r >= 0; r--) {
-      let blank = true;
-      for (let c = 0; c < w; c += 3) {
-        const i = (r * w + c) * 4;
-        if (data[i] < 240 || data[i + 1] < 240 || data[i + 2] < 240) { blank = false; break; }
-      }
-      if (blank) return to + r;
-    }
-    return from;
-  }
 
   /* ======================================================== PDF → Word */
   async function pageLines(page) {

@@ -1,21 +1,41 @@
 {
   "name": "MiThinkBot",
   "url": "https://zeus-shourya.github.io/mithinkbot",
-  "tagline": "Your smart bot for PDF & image tools — free, fast and private.",
+  "tagline": "Your smart bot for PDF, Office and image tools. Free, fast and private.",
   "email": "hello@mithinkbot.com",
   "twitter": "@mithinkbot",
   "categories": [
-    {
-      "id": "all",
-      "name": "All tools"
-    },
     {
       "id": "pdf",
       "name": "PDF"
     },
     {
+      "id": "word",
+      "name": "Word"
+    },
+    {
+      "id": "excel",
+      "name": "Excel"
+    },
+    {
+      "id": "ppt",
+      "name": "PowerPoint"
+    },
+    {
       "id": "image",
       "name": "Image"
+    },
+    {
+      "id": "business",
+      "name": "Office work"
+    },
+    {
+      "id": "text",
+      "name": "Text"
+    },
+    {
+      "id": "files",
+      "name": "Files"
     },
     {
       "id": "convert",
@@ -28,10 +48,6 @@
     {
       "id": "compress",
       "name": "Compress"
-    },
-    {
-      "id": "business",
-      "name": "Business"
     }
   ]
 }

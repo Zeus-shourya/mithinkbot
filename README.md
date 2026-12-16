@@ -1,7 +1,7 @@
 # MiThinkBot
 
-Your smart bot for PDF & image tools — 42 tools that run entirely in the
-browser. Light/neon design built on the `lo.pdf` palette (violet `#541388`,
+Your smart bot for PDF, Word, Excel, PowerPoint, image and office-work tools —
+135 free tools that run entirely in the browser. Light/neon design built on the `lo.pdf` palette (violet `#541388`,
 magenta `#D90368`, cream `#F1E9DA`, navy `#2E294E`, periwinkle `#9DACFF`).
 
 ## Run locally
@@ -36,12 +36,24 @@ py build.py
 
 | Group | Tools | Engine (all in-browser) |
 | --- | --- | --- |
-| `pdf-basic.js` | JPG/PNGâ†’PDF, PDFâ†’JPG/PNG, Merge, Split, Compress, Rotate, Watermark, Page numbers | pdf-lib, PDF.js |
+| `pdf-basic.js` | JPG/PNG→PDF, PDF→JPG/PNG, Merge, Split, Compress, Rotate, Watermark, Page numbers | pdf-lib, PDF.js |
 | `pdf-secure.js` | Protect (AES-256), Unlock | qpdf (WebAssembly) |
 | `pdf-edit.js` | Edit PDF (text, draw, highlight, shapes, white-out, images, signature) | PDF.js + Fabric.js + pdf-lib |
-| `office.js` | Wordâ†’PDF, PDFâ†’Word, Excelâ†’PDF, PDFâ†’Excel | docx-preview + html2canvas + jsPDF, SheetJS, jsPDF-AutoTable |
-| `image.js` | Compressor, Resizer, Cropper, JPGâ†’PNG, PNGâ†’JPG | Canvas, Cropper.js |
+| `office.js` | Word→PDF, PDF→Word, Excel→PDF, PDF→Excel | docx-preview + html2canvas + jsPDF, SheetJS, jsPDF-AutoTable |
+| `image.js` | Compressor, Resizer, Cropper, JPG→PNG, PNG→JPG | Canvas, Cropper.js |
 | `ai.js` | Background remover, Passport photo maker, OCR | @imgly/background-removal, Tesseract.js |
+| `lib/kit.js` | Shared engine for the newer tools (HTML → PDF, Word page drawing, Office packages, diff, rupee words) | html2canvas, docx-preview, JSZip, ExcelJS |
+| `pdf-pages.js` | Crop, page size, margins, N-up, booklet, header/footer, background, Bates, blank pages, contents, flatten, repair, grayscale | pdf-lib, PDF.js, qpdf |
+| `pdf-convert.js` | Compare, redact, searchable PDF, extract images, long image, PDF → PPTX/HTML/SVG/TIFF, HTML/Markdown/TIFF → PDF | PDF.js, Tesseract.js, PptxGenJS, UTIF, marked |
+| `word.js` | Word → JPG/PNG/text/HTML/Markdown, text/HTML → Word, merge, split, compare, compress, page counter | docx-preview, mammoth, Turndown, JSZip |
+| `excel.js` | CSV/JSON/HTML/picture conversions, merge, split, duplicates, compare, cleaner, formulas, sheets, columns | ExcelJS, SheetJS |
+| `powerpoint.js` | Compress, merge, split, text, images, slide reorder | JSZip (works on the .pptx package) |
+| `makers.js` | 16 office documents (quotation, PO, challan, receipts, payslip, letterhead, certificates, ID cards …) | kit.js |
+| `text-tools.js` | Amount in words, word counter, text clean-up, metadata remover, self-attested copies, barcodes, QR scanner | JsBarcode, jsQR |
+| `files.js` | ZIP tools, renamer, checksums, duplicates, sizes, batch converter, file types | zip.js, kit.js |
+
+Not offered on purpose: PDF → PDF/A, PowerPoint → PDF/JPG/PNG. They can't be made
+reliable without a server, so they stay out until they can.
 
 Libraries are vendored in `assets/vendor/` (no CDN needed), except the
 background-removal model and OCR language data, which download once on first use.
@@ -53,5 +65,8 @@ background-removal model and OCR language data, which download once on first use
   `test-helpers.js` is used for in-browser testing and is not loaded by the site).
 
 ## Testing
+
+`dev/backtest-new.js` holds the checks for the newer tools. They use real Word, Excel and
+PowerPoint files from `dev/samples/` (made by `dev/make-samples.ps1`).
 
 Open <http://localhost:4431/dev/backtest.html> and press **Run all** — it opens every page and runs every tool with generated files plus edge cases (corrupt files, wrong passwords, bad ranges, cancel, hand-off, Ask-the-bot intents).

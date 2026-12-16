@@ -45,7 +45,13 @@ TODAY = datetime.date.today().isoformat()
 SITE_URL = SITE["url"].rstrip("/")
 BASE_PATH = urlparse(SITE_URL).path.rstrip("/") + "/"
 
-CAT_NAME = {"pdf": "PDF", "image": "Image", "convert": "Convert", "edit": "Edit", "compress": "Compress", "business": "Business"}
+CATS = [(c["id"], c["name"]) for c in SITE["categories"]]
+CAT_NAME = dict(CATS)
+
+# shown first on the homepage; everything else is one tap away
+POPULAR = ["merge-pdf", "compress-pdf", "pdf-to-word", "word-to-pdf", "jpg-to-pdf", "pdf-to-jpg", "edit-pdf", "split-pdf", "exam-photo-resizer", "image-compressor", "background-remover",
+           "passport-photo-maker", "document-scanner", "searchable-pdf", "redact-pdf", "pdf-to-powerpoint", "merge-word", "merge-excel", "csv-to-excel", "invoice-generator", "quotation-maker",
+           "qr-code-scanner", "word-counter", "zip-extractor"]
 
 LOGO = (
     '<svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="yplg" x1="0" y1="0" x2="1" y2="1">'
@@ -89,51 +95,61 @@ def esc(s):
     return html.escape(s, quote=True)
 
 
-def tool_card(t, root, heading="h3"):
+def tool_card(t, root, heading="h3", hidden=False):
     badge = f'<span class="badge">{esc(t["badge"])}</span>' if t.get("badge") else ""
     fmt = ""
     if t.get("from"):
         fmt = f'<span class="fmt"><span>{t["from"]}</span>→<span>{t["to"]}</span></span>'
-    cats = " ".join(t["cats"])
+    cats = " ".join(t["cats"] + (["popular"] if t["slug"] in POPULAR else []))
+    hide = " is-hidden" if hidden else ""
     return (
-        f'<a class="tool-card cat-{t["primary"]}" href="{root}{t["slug"]}/" data-cats="{cats}">'
+        f'<a class="tool-card cat-{t["primary"]}{hide}" href="{root}{t["slug"]}/" data-cats="{cats}">'
         f'<span class="tool-icon">{icon(t["icon"])}</span>{badge}<span class="go">{icon("arrow")}</span>'
         f'<{heading}>{esc(t["name"])}</{heading}><p>{esc(t["short"])}</p>{fmt}</a>'
     )
 
 
 MEGA_GROUPS = [
-    ("Organize & edit PDF", ["merge-pdf", "split-pdf", "compress-pdf", "edit-pdf", "organize-pdf", "delete-pdf-pages", "rotate-pdf", "add-watermark", "add-page-numbers", "edit-pdf-metadata"]),
-    ("Convert", ["jpg-to-pdf", "pdf-to-jpg", "png-to-pdf", "pdf-to-png", "word-to-pdf", "pdf-to-word", "excel-to-pdf", "pdf-to-excel", "pdf-to-text", "text-to-pdf"]),
-    ("Image tools", ["image-compressor", "image-resizer", "image-cropper", "image-converter", "heic-to-jpg", "jpg-to-png", "png-to-jpg", "rotate-image", "watermark-image", "remove-exif", "compress-image-to-kb", "exam-photo-resizer", "signature-maker"]),
-    ("Smart, AI & business", ["document-scanner", "resume-builder", "invoice-generator", "qr-code-generator", "protect-pdf", "unlock-pdf", "background-remover", "passport-photo-maker", "ocr-image-to-text"]),
+    ("PDF", "pdf", ["merge-pdf", "split-pdf", "compress-pdf", "edit-pdf", "organize-pdf", "redact-pdf", "searchable-pdf", "compare-pdf", "protect-pdf"]),
+    ("Word, Excel & PowerPoint", "word", ["pdf-to-word", "word-to-pdf", "merge-word", "pdf-to-excel", "merge-excel", "csv-to-excel", "excel-data-cleaner", "pdf-to-powerpoint", "merge-powerpoint"]),
+    ("Images", "image", ["jpg-to-pdf", "pdf-to-jpg", "image-compressor", "compress-image-to-kb", "exam-photo-resizer", "passport-photo-maker", "background-remover", "image-converter", "heic-to-jpg"]),
+    ("Office work", "business", ["invoice-generator", "quotation-maker", "salary-slip-maker", "rent-receipt-maker", "certificate-maker", "resume-builder", "document-scanner", "self-attested-document", "barcode-generator"]),
+    ("Text & files", "files", ["word-counter", "amount-to-words", "text-case-converter", "zip-creator", "zip-extractor", "batch-file-converter", "batch-file-renamer", "duplicate-file-finder", "qr-code-scanner"]),
 ]
 FOOT = {
-    "foot_pdf": ["merge-pdf", "split-pdf", "compress-pdf", "edit-pdf", "organize-pdf", "delete-pdf-pages", "rotate-pdf", "protect-pdf", "unlock-pdf", "add-watermark", "add-page-numbers", "edit-pdf-metadata"],
-    "foot_convert": ["jpg-to-pdf", "pdf-to-jpg", "png-to-pdf", "pdf-to-png", "word-to-pdf", "pdf-to-word", "excel-to-pdf", "pdf-to-excel", "pdf-to-text", "text-to-pdf", "heic-to-jpg"],
-    "foot_image": ["image-compressor", "image-resizer", "image-cropper", "image-converter", "jpg-to-png", "png-to-jpg", "rotate-image", "watermark-image", "remove-exif", "background-remover", "passport-photo-maker", "ocr-image-to-text", "qr-code-generator", "invoice-generator", "compress-image-to-kb", "exam-photo-resizer", "signature-maker", "document-scanner", "resume-builder"],
+    "foot_pdf": ["merge-pdf", "split-pdf", "compress-pdf", "edit-pdf", "redact-pdf", "searchable-pdf", "compare-pdf", "protect-pdf", "unlock-pdf"],
+    "foot_convert": ["pdf-to-word", "word-to-pdf", "pdf-to-excel", "excel-to-pdf", "pdf-to-powerpoint", "jpg-to-pdf", "pdf-to-jpg", "csv-to-excel", "html-to-pdf"],
+    "foot_image": ["image-compressor", "exam-photo-resizer", "passport-photo-maker", "background-remover", "invoice-generator", "quotation-maker", "resume-builder", "qr-code-scanner", "word-counter"],
 }
 
 
 def mega_html(root):
     out = []
-    for title, slugs in MEGA_GROUPS:
-        links = "".join(
-            f'<a role="menuitem" href="{root}{s}/" class="cat-{BY_SLUG[s]["primary"]}"><span class="mini-ico">{icon(BY_SLUG[s]["icon"])}</span>{esc(BY_SLUG[s]["name"])}</a>'
-            for s in slugs
-        )
-        out.append(f"<div><h4>{title}</h4>{links}</div>")
-    return "".join(out)
+    for title, cat, slugs in MEGA_GROUPS:
+        links = "".join(f'<a href="{root}{s}/" class="cat-{BY_SLUG[s]["primary"]}"><i class="dot"></i>{esc(BY_SLUG[s]["name"])}</a>' for s in slugs)
+        out.append(f'<div><h4>{esc(title)}</h4>{links}</div>')
+    return "".join(out) + f'<a class="mega-all" href="{root}all-tools/">See all {len(TOOLS)} tools {icon("arrow")}</a>'
 
 
 def drawer_html(root):
-    out = []
-    for title, slugs in MEGA_GROUPS:
-        out.append(f"<h4>{title}</h4>")
-        out.extend(
-            f'<a href="{root}{s}/" class="cat-{BY_SLUG[s]["primary"]}"><span class="mini-ico" style="width:28px;height:28px;border-radius:9px;display:grid;place-items:center;color:#fff">{icon(BY_SLUG[s]["icon"])}</span>{esc(BY_SLUG[s]["name"])}</a>'
-            for s in slugs
-        )
+    cats = "".join(f'<a href="{root}all-tools/#{c}" class="cat-{c}"><i class="dot"></i>{esc(n)} tools<span class="count">{sum(1 for t in TOOLS if c in t["cats"])}</span></a>' for c, n in CATS[:8])
+    pop = "".join(f'<a href="{root}{s}/" class="cat-{BY_SLUG[s]["primary"]}"><i class="dot"></i>{esc(BY_SLUG[s]["name"])}</a>' for s in POPULAR[:8])
+    return f'<h4>Browse</h4>{cats}<a href="{root}all-tools/"><b>All {len(TOOLS)} tools</b></a><h4>Popular</h4>{pop}'
+
+
+def all_tools_html(root):
+    """Every tool once, under its main category."""
+    out, done = [], set()
+    for c, n in CATS[:8]:
+        ts = [t for t in TOOLS if c in t["cats"] and t["slug"] not in done]
+        if c == "pdf":  # Office converters and document makers sit under their own heading
+            ts = [t for t in ts if not {"word", "excel", "ppt", "business", "files"} & set(t["cats"])]
+        if c == "image":
+            ts = [t for t in ts if not {"business"} & set(t["cats"])]
+        done |= {t["slug"] for t in ts}
+        items = "".join(f'<a class="at-item cat-{t["primary"]}" href="{root}{t["slug"]}/"><span class="mini-ico">{icon(t["icon"])}</span><span><b>{esc(t["name"])}</b><small>{esc(t["short"])}</small></span></a>' for t in ts)
+        out.append(f'<section class="at-sec" id="{c}"><h2>{esc(n)} tools <span class="count">{len(ts)}</span></h2><div class="at-grid">{items}</div></section>')
+    assert len(done) == len(TOOLS), {t["slug"] for t in TOOLS} - done
     return "".join(out)
 
 
@@ -192,7 +208,7 @@ def build_tools():
                 if e == "JPEG":
                     continue
                 exts.append(e)
-        formats_html = "".join(f"<span>{e}</span>" for e in exts[:7])
+        formats_html = "".join(f"<span>{e}</span>" for e in exts[:7]) or "<span>Any file</span>"
         jsonld = {
             "@context": "https://schema.org",
             "@graph": [
@@ -221,7 +237,8 @@ def build_tools():
                     "@type": "BreadcrumbList",
                     "itemListElement": [
                         {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE_URL + "/"},
-                        {"@type": "ListItem", "position": 2, "name": t["name"], "item": url},
+                        {"@type": "ListItem", "position": 2, "name": "All tools", "item": SITE_URL + "/all-tools/"},
+                        {"@type": "ListItem", "position": 3, "name": t["name"], "item": url},
                     ],
                 },
             ],
@@ -243,7 +260,8 @@ def build_tools():
                 "formats_html": formats_html,
                 "drop_word": "your files" if t.get("multiple") else "your file",
                 "no_files": "true" if t.get("noFiles") else "false",
-                "group": t["group"],
+                "scripts_html": "".join(f'<script src="{root}assets/js/{s}.js?v={VER}" defer></script>\n' for s in t.get("deps", []) + ["tools/" + t["group"]]),
+                "cat_id": t["primary"] if t["primary"] in dict(CATS[:8]) else t["cats"][0],
                 "steps_html": "".join(f"<li>{esc(s)}</li>" for s in t["steps"]),
                 "faq_html": "".join(f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in t["faqs"]),
                 "related_html": "".join(tool_card(BY_SLUG[s], root) for s in t["related"]),
@@ -282,21 +300,20 @@ def build_pages():
                         "potentialAction": {"@type": "SearchAction", "target": SITE_URL + "/?q={search_term_string}", "query-input": "required name=search_term_string"},
                     },
                     {"@type": "Organization", "name": "MiThinkBot", "url": SITE_URL + "/", "logo": SITE_URL + "/assets/img/icon-512.png"},
-                    {
-                        "@type": "ItemList",
-                        "name": "MiThinkBot tools",
-                        "itemListElement": [
-                            {"@type": "ListItem", "position": i + 1, "name": t["name"], "url": f'{SITE_URL}/{t["slug"]}/'} for i, t in enumerate(TOOLS)
-                        ],
-                    },
                 ],
             }
         ctx = base_ctx(root, meta.get("page", name[:-5]), meta["title"], meta["desc"], "" if path == "404.html" else path,
                        robots=meta.get("robots", "index,follow"), jsonld=jsonld, extra_head=meta.get("extra_head", ""))
-        ctx["tool_cards"] = "".join(tool_card(t, root) for t in TOOLS)
+        if path == "all-tools/":
+            ctx["jsonld"] = json.dumps({"@context": "https://schema.org", "@type": "ItemList", "name": "All MiThinkBot tools", "numberOfItems": len(TOOLS), "itemListElement": [
+                {"@type": "ListItem", "position": i + 1, "name": t["name"], "url": f'{SITE_URL}/{t["slug"]}/'} for i, t in enumerate(TOOLS)]}, ensure_ascii=False)
+            ctx["all_tools"] = all_tools_html(root)
+            ctx["cat_links"] = "".join(f'<a class="chip cat-{c}" href="#{c}">{esc(n)}</a>' for c, n in CATS[:8])
+        if path == "":
+            ctx["tool_cards"] = "".join(tool_card(t, root, hidden=t["slug"] not in POPULAR) for t in sorted(TOOLS, key=lambda t: POPULAR.index(t["slug"]) if t["slug"] in POPULAR else 999))
+            tab = lambda c, n, k, on="false": f'<button class="cat-tab" role="tab" aria-selected="{on}" data-cat="{c}">{esc(n)} <span class="count">{k}</span></button>'
+            ctx["cat_tabs"] = tab("popular", "Popular", len(POPULAR), "true") + tab("all", "All", len(TOOLS)) + "".join(tab(c, n, sum(1 for t in TOOLS if c in t["cats"])) for c, n in CATS)
         ctx["tool_count"] = str(len(TOOLS))
-        for c in ["pdf", "image", "convert", "edit", "compress", "business"]:
-            ctx["count_" + c] = str(sum(1 for t in TOOLS if c in t["cats"]))
         doc = "{{> head}}\n{{> header}}\n" + body + "\n{{> footer}}\n{{> scripts}}\n" + "".join(
             f'<script src="{{{{root}}}}{s}?v={{{{ver}}}}" defer></script>\n' for s in meta.get("scripts", [])
         ) + "</body>\n</html>\n"
@@ -308,10 +325,23 @@ def build_pages():
     return built
 
 
+STOP = set("a an and are as at be by can for free from get in into is it its no not of on online one or so that the them this to up use with without you your every each file files make stays stay browser device download choose".split())
+
+
+def keywords(t):
+    """Search words that aren't already in the name or short text (keeps the registry small)."""
+    have = set(re.findall(r"[a-z0-9]+", (t["name"] + " " + t["short"]).lower()))
+    out = []
+    for w in re.findall(r"[a-z0-9]+", (t["title"].split("|")[0] + " " + t["desc"]).lower()):
+        if w not in STOP and w not in have and w not in out:
+            out.append(w)
+    return " ".join(out)
+
+
 def build_registry():
     tools = [
         {k: t[k] for k in ("slug", "name", "short", "cats", "primary", "icon") if k in t} | ({"badge": t["badge"]} if t.get("badge") else {}) |
-        ({"from": t["from"], "to": t["to"]} if t.get("from") else {}) | {"kw": t["title"] + " " + t["desc"]}
+        ({"from": t["from"], "to": t["to"]} if t.get("from") else {}) | {"kw": keywords(t)}
         for t in TOOLS
     ]
     js = (

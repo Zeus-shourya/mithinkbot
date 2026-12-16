@@ -237,7 +237,7 @@
   };
 
   Workspace.prototype.limits = function () {
-    return YP.config.LIMITS || { maxFileMB: 250, maxFiles: 50 };
+    return Object.assign({ maxFileMB: 250, maxFiles: 50 }, YP.config.LIMITS, this.def.limits);
   };
 
   Workspace.prototype.accepts = function (f) {
@@ -425,7 +425,7 @@
       return;
     }
     const ext = YP.ext(f.name).toUpperCase() || "FILE";
-    el.innerHTML = `<span class="ph">${icon(ext === "PDF" ? "file" : ext.startsWith("XL") || ext === "CSV" ? "excel" : ext.startsWith("DOC") ? "word" : "file")}${esc(ext)}</span>`;
+    el.innerHTML = `<span class="ph">${icon(ext === "PDF" ? "file" : ext.startsWith("XL") || ext === "CSV" ? "excel" : ext.startsWith("DOC") ? "word" : ext.startsWith("PPT") ? "ppt" : ext === "ZIP" ? "zip" : "file")}${esc(ext)}</span>`;
     if (lib.isPdf(file)) {
       try {
         const doc = await lib.openPdfjs(file);
@@ -575,7 +575,7 @@
       (async () => { try { const d = await lib.openPdfjs(o.blob); const c = await lib.renderPage(await d.getPage(1), 0.45); th.replaceChildren(c); d.destroy(); } catch (e) {} })();
     } else {
       const ext = YP.ext(o.name).toUpperCase();
-      th.innerHTML = `<span class="ph">${icon(ext.startsWith("XL") ? "excel" : ext.startsWith("DOC") ? "word" : "file")}${esc(ext)}</span>`;
+      th.innerHTML = `<span class="ph">${icon(ext.startsWith("XL") ? "excel" : ext.startsWith("DOC") ? "word" : ext.startsWith("PPT") ? "ppt" : ext === "ZIP" ? "zip" : "file")}${esc(ext)}</span>`;
     }
     return card;
   };
