@@ -248,7 +248,7 @@ function handle_(p) {
 }
 
 /** Branded password-reset email. It is sent FROM the Google account that deployed this script,
- *  so deploy it from your brand Gmail (e.g. mithinkbot.help@gmail.com). */
+ *  so deploy it from your brand Gmail (e.g. mithinkbot@gmail.com). */
 function sendResetEmail_(to, name, code) {
   var first = String(name || 'there').split(' ')[0].replace(/[<>&"]/g, '');
   var props = PropertiesService.getScriptProperties();

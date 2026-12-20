@@ -59,7 +59,7 @@ or use the site's `/admin/` page → *Download Excel (.xlsx)*.
 ## Reset emails ("Forgot password?")
 
 Password-reset codes are emailed from a Gmail account you own. Create one for the brand
-(for example **mithinkbot.help@gmail.com** — any free name that's available) and turn on
+(for example **mithinkbot@gmail.com** — any free name that's available) and turn on
 **2-Step Verification** for it.
 
 **Live site (Google Sheet backend):** deploy the Apps Script *while signed in to that Gmail*
@@ -73,7 +73,7 @@ Gmail's free limit is about 100 emails/day.
 (never committed):
 
 ```json
-{ "user": "mithinkbot.help@gmail.com", "app_password": "abcd efgh ijkl mnop", "from_name": "MiThinkBot",
+{ "user": "mithinkbot@gmail.com", "app_password": "abcd efgh ijkl mnop", "from_name": "MiThinkBot",
   "site": "https://zeus-shourya.github.io/mithinkbot/" }
 ```
 

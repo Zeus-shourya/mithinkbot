@@ -13,7 +13,7 @@ window.YP_CONFIG = {
      See backend/SETUP.md.
      --------------------------------------------------------------------- */
   BACKEND: "auto",
-  SHEETS_URL: "",          // e.g. "https://script.google.com/macros/s/AKfy.../exec"
+  SHEETS_URL: "https://script.google.com/macros/s/AKfycbyTj9SwEuf3EzDuuHO-cf81wtz_9QcFq8FxOnN-BfMA5smoq44-S2rZU3xcQUpEDoF3Mg/exec",
   API_URL: "/api",
 
   /* Anonymous tool-usage events (tool name, file count, sizes, duration).
@@ -42,5 +42,5 @@ window.YP_CONFIG = {
   /* Per-visit limits (nothing is uploaded; these only protect the visitor's device memory) */
   LIMITS: { maxFileMB: 250, maxFiles: 50 },
 
-  CONTACT_EMAIL: "hello@mithinkbot.com"
+  CONTACT_EMAIL: "mithinkbot@gmail.com"
 };
