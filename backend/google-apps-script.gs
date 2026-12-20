@@ -252,7 +252,7 @@ function handle_(p) {
 function sendResetEmail_(to, name, code) {
   var first = String(name || 'there').split(' ')[0].replace(/[<>&"]/g, '');
   var props = PropertiesService.getScriptProperties();
-  var site = props.getProperty('SITE_URL') || 'https://zeus-shourya.github.io/mithinkbot/';
+  var site = props.getProperty('SITE_URL') || 'https://mithinkbot.com/';
   var brand = props.getProperty('BRAND') || 'MiThinkBot';
   var html = '<div style="font-family:Segoe UI,Arial,sans-serif;background:#f5f0ff;padding:28px 10px"><div style="max-width:480px;margin:auto;background:#fff;border-radius:18px;overflow:hidden">' +
     '<div style="background:linear-gradient(115deg,#541388,#8A3FFC 45%,#FF2E97);padding:20px 26px;color:#fff;font-size:22px;font-weight:800">' + brand + '</div>' +
@@ -279,7 +279,7 @@ function setup() {
   if (!props.getProperty('ADMIN_KEY')) props.setProperty('ADMIN_KEY', (Utilities.getUuid() + Utilities.getUuid()).replace(/-/g, '').slice(0, 24));
   if (!props.getProperty('NOTIFY_EMAIL')) props.setProperty('NOTIFY_EMAIL', Session.getEffectiveUser().getEmail());
   if (!props.getProperty('BRAND')) props.setProperty('BRAND', 'MiThinkBot');
-  if (!props.getProperty('SITE_URL')) props.setProperty('SITE_URL', 'https://zeus-shourya.github.io/mithinkbot/');
+  if (!props.getProperty('SITE_URL')) props.setProperty('SITE_URL', 'https://mithinkbot.com/');
   // a small, visible "Setup" sheet so the owner can find the admin key without opening the script
   var info = ss.getSheetByName('Setup') || ss.insertSheet('Setup', 0);
   info.clear();
