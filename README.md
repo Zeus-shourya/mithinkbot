@@ -32,6 +32,13 @@ py build.py
 | `assets/js/config.js` | Backend URL, file limits, ads, analytics — **no rebuild needed** |
 | `assets/css/app.css` | Design system (light + dark) |
 
+## SEO
+
+* `src/seo/*.txt` holds the search title, description, explanation and extra questions of every tool, the 8 category pages and the 16 exact-need pages (for example `/compress-pdf-to-200kb/`, which opens the real tool with the size already set).
+* `py dev/seo-audit.py` checks titles, descriptions, links, structured data and duplicates. Run it after every build.
+* `py dev/make-og.py` redraws the share images. `py dev/indexnow.py` tells Bing and others which pages changed (run after publishing).
+* The document counter on the site is a real number: successful runs in the usage sheet (`?action=stats`).
+
 ## Tools and engines
 
 | Group | Tools | Engine (all in-browser) |
