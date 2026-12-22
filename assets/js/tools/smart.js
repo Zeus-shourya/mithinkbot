@@ -41,7 +41,8 @@
       const seg = new Uint8Array(4 + n); seg[0] = 0xff; seg[1] = 0xfe; seg[2] = ((n + 2) >> 8) & 255; seg[3] = (n + 2) & 255; seg.fill(32, 4);
       segs.push(seg); need -= n + 4;
     }
-    return new Blob([u8.subarray(0, 2), ...segs, u8.subarray(2)], { type: "image/jpeg" });
+    const at = u8[2] === 0xff && u8[3] === 0xe0 ? 4 + (u8[4] << 8) + u8[5] : 2; // after the JFIF header, which must come first
+    return new Blob([u8.subarray(0, at), ...segs, u8.subarray(at)], { type: "image/jpeg" });
   }
   const whiteBg = (src) => { const c = document.createElement("canvas"); c.width = src.width; c.height = src.height; const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(src, 0, 0); return c; };
   const kbStr = (b) => (b / KB).toFixed(1) + " KB";
@@ -87,23 +88,32 @@
   });
 
   /* ======================================================== exam photo & signature */
-  // Typical published requirements (they change — the UI tells users to check the latest notification)
+  // [width, height, min KB, max KB, DPI, how the notice words it]. Read in the official documents on 23 December 2026, except where "src" is empty.
+  const NOPX = "The notice sets no pixel size, only the KB range.";
+  const BANK = { photo: [200, 230, 20, 50, 200, ""], sign: [140, 60, 10, 20, 200, "Black ink. Not in capital letters."], thumb: [240, 240, 20, 50, 200, "Left thumb, black or blue ink on white paper."], decl: [800, 400, 50, 100, 200, "In your own handwriting, in English, not in capital letters."] };
   const EXAMS = {
-    ssc: { name: "SSC (CGL, CHSL, MTS, GD)", photo: [350, 450, 20, 50], sign: [400, 200, 10, 20] },
-    upsc: { name: "UPSC (CSE, NDA, CDS)", photo: [550, 550, 20, 300], sign: [550, 550, 20, 300] },
-    ibps: { name: "IBPS (PO, Clerk, RRB)", photo: [200, 230, 20, 50], sign: [140, 60, 10, 20], thumb: [240, 240, 20, 50] },
-    sbi: { name: "SBI (PO, Clerk)", photo: [200, 230, 20, 50], sign: [140, 60, 10, 20], thumb: [240, 240, 20, 50] },
-    neet: { name: "NEET (NTA)", photo: [350, 450, 10, 200], sign: [400, 150, 4, 30], thumb: [400, 300, 10, 200] },
-    jee: { name: "JEE Main (NTA)", photo: [350, 450, 10, 200], sign: [400, 150, 4, 30] },
-    cuet: { name: "CUET (NTA)", photo: [350, 450, 10, 200], sign: [400, 150, 4, 30] },
-    rrb: { name: "Railway RRB (NTPC, Group D)", photo: [350, 450, 20, 50], sign: [400, 200, 10, 40] },
-    custom: { name: "Custom size…", photo: [350, 450, 20, 50], sign: [400, 200, 10, 20], thumb: [240, 240, 20, 50] }
+    ssc: { name: "SSC (CGL, CHSL, GD)", src: "the SSC CGL, CHSL and GD 2026 notices", live: 1, sign: [709, 236, 10, 20, 300, "About 6 × 2 cm."] },
+    upsc: { name: "UPSC (CSE, NDA, CDS)", src: "UPSC's upload instructions", files: { photo: "photo", sign: "signature" }, photo: [413, 531, 20, 200, 300, "Your face should fill about three quarters of the photo. " + NOPX], sign: [500, 500, 20, 100, 300, "Sign three times, one below the other, on one white sheet in black ink. Put all three in the frame."] },
+    ibps: { name: "IBPS (PO, Clerk, RRB)", src: "the IBPS PO 2026 notification", ...BANK },
+    sbi: { name: "SBI (PO, Clerk)", src: "the SBI PO 2026 advertisement", ...BANK },
+    neet: { name: "NEET UG (NTA)", src: "the NEET UG 2026 bulletin", photo: [413, 531, 10, 200, 300, "Face 80% of the picture, white background. " + NOPX], sign: [600, 200, 10, 100, 300, NOPX], thumb: [1000, 700, 50, 200, 200, "Fingers and thumbs of both hands in one picture. The bulletin prints 10–200 KB and 50–300 KB; 50–200 KB fits both."] },
+    jee: { name: "JEE Main (NTA)", src: "the JEE Main 2027 bulletin", photo: [413, 531, 10, 200, 300, "Face 80% of the picture, white background. " + NOPX], sign: [600, 200, 10, 100, 300, NOPX] },
+    cuet: { name: "CUET UG (NTA)", src: "the CUET UG 2026 bulletin", photo: [413, 531, 10, 200, 300, "Face 80% of the picture, white background. " + NOPX], sign: [600, 200, 10, 50, 300, NOPX] },
+    rrb: { name: "Railway RRB (NTPC)", src: "", live: 1, sign: [560, 240, 30, 49, 200, "At least 140 × 60 px."] },
+    custom: { name: "Custom size…", photo: [350, 450, 20, 50], sign: [400, 200, 10, 20], thumb: [240, 240, 20, 50], decl: [800, 400, 50, 100] }
   };
+  const examKind = (o) => { const e = EXAMS[o.preset] || EXAMS.ssc; return e[o.kind] ? o.kind : e.photo ? "photo" : "sign"; };
   const examSpec = (o) => {
-    const e = EXAMS[o.preset] || EXAMS.ssc, k = e[o.kind] ? o.kind : "photo";
     if (o.preset === "custom") return [+o.cw || 350, +o.ch || 450, +o.cmin || 0, +o.cmax || 50];
-    return e[k];
+    return (EXAMS[o.preset] || EXAMS.ssc)[examKind(o)];
   };
+  /* write the print resolution into the JPEG header, because some notices give the size in cm or ask for 200 DPI */
+  async function setDpi(blob, dpi) {
+    const u = new Uint8Array(await blob.arrayBuffer());
+    if (!dpi || u[2] !== 0xff || u[3] !== 0xe0 || u[6] !== 0x4a) return blob; // not a JFIF header
+    u[13] = 1; u[14] = u[16] = dpi >> 8; u[15] = u[17] = dpi & 255;
+    return new Blob([u], { type: "image/jpeg" });
+  }
   /* make a scanned signature crisp: white paper, dark ink */
   function cleanInk(c) {
     const x = c.getContext("2d"), d = x.getImageData(0, 0, c.width, c.height), p = d.data;
@@ -130,7 +140,7 @@
       img.src = URL.createObjectURL(ws.files[0].file);
       YP.loadScript(V + "cropper.min.js").then(() => {
         if (ws.cropper) ws.cropper.destroy();
-        const s = examSpec(ws.form ? ui.read(ws.form) : { preset: "ssc", kind: "photo" });
+        const s = examSpec(ws.form ? ui.read(ws.form) : { preset: "ssc", kind: "sign" });
         ws.cropper = new window.Cropper(img, { viewMode: 1, aspectRatio: s[0] / s[1], autoCropArea: 0.85, background: false });
       });
       main.onclick = (e) => {
@@ -142,20 +152,20 @@
     },
     options: () =>
       ui.select("preset", "Exam", Object.entries(EXAMS).map(([k, v]) => [k, v.name]), "ssc") +
-      ui.seg("kind", "What is it?", [["photo", "Photo"], ["sign", "Signature"], ["thumb", "Thumb"]], "photo") +
+      ui.seg("kind", "What is it?", [["photo", "Photo"], ["sign", "Signature"], ["thumb", "Thumb"], ["decl", "Declaration"]], "photo") +
       `<div data-custom hidden><div class="row">${ui.input("cw", "Width px", "350", 'type="number" min="20"')}${ui.input("ch", "Height px", "450", 'type="number" min="20"')}</div><div class="row">${ui.input("cmin", "Min KB", "20", 'type="number" min="0"')}${ui.input("cmax", "Max KB", "50", 'type="number" min="2"')}</div></div>` +
       `<div class="opt-note" data-spec></div>` +
       ui.check("clean", "Clean up paper background (great for signatures & thumbs)", false) +
-      ui.note("Typical requirements shown — always check your exam's latest official notification.", true),
+      ui.note("Rules change. Compare the size with your own notification before you upload.", true),
     bind(ws, form) {
       const upd = () => {
         const o = ui.read(form), e = EXAMS[o.preset];
         $("[data-custom]", form).hidden = o.preset !== "custom";
-        const thumbOk = !!e.thumb;
-        const tr = form.querySelector('input[value="thumb"]');
-        if (tr) { tr.disabled = !thumbOk; tr.closest("label").style.opacity = thumbOk ? 1 : 0.4; if (!thumbOk && o.kind === "thumb") form.querySelector('input[value="photo"]').checked = true; }
+        form.querySelectorAll('input[name="kind"]').forEach((r) => { const ok = !!e[r.value]; r.disabled = !ok; r.closest("label").style.opacity = ok ? 1 : 0.4; });
+        const kind = examKind(o), pick = form.querySelector(`input[name="kind"][value="${kind}"]`); if (pick && !pick.checked) pick.checked = true;
         const s = examSpec(ui.read(form));
-        $("[data-spec]", form).innerHTML = `<b>${s[0]} × ${s[1]} px</b> · ${s[2] ? s[2] + "–" : "up to "}${s[3]} KB · JPG`;
+        $("[data-spec]", form).innerHTML = `<b>${s[0]} × ${s[1]} px</b> · ${s[2] ? s[2] + "–" : "up to "}${s[3]} KB · JPG` + (s[5] ? `<br>${esc(s[5])}` : "") + (e.live ? "<br>This form takes your photo live, so there is no photo file to prepare." : "") +
+          (o.preset === "custom" ? "" : `<br><small>${e.src ? "Checked on 23 December 2026 against " + esc(e.src) + "." : "Reported by several exam sites for CEN 06/2026. We couldn't open the official notice, so compare before you upload."}</small>`);
         if (ui.read(form).kind !== "photo" && !form.dataset.touched) form.clean.checked = true;
         if (ws.cropper) ws.cropper.setAspectRatio(s[0] / s[1]);
       };
@@ -171,11 +181,12 @@
       if (o.clean) cleanInk(c);
       ctx.progress(0.5, `Fitting into ${mn ? mn + "–" : ""}${mx} KB…`);
       const r = await fitKB(c, mx, mn, "image/jpeg", false);
-      const label = (EXAMS[o.preset] || {}).name || "custom";
+      const E = EXAMS[o.preset] || {}, label = E.name || "custom", kind = examKind(o), dpi = o.preset === "custom" ? 0 : examSpec(o)[4];
       let note = "";
+      r.blob = await setDpi(r.blob, dpi);
       if (r.under) { r.blob = await padJpeg(r.blob, mn * KB); r.under = false; note = ` · topped up to meet the ${mn} KB minimum (picture unchanged)`; }
       return {
-        outputs: [{ name: `${o.preset}-${o.kind}-${w}x${hh}-${Math.ceil(r.blob.size / KB)}kb.jpg`, blob: r.blob }],
+        outputs: [{ name: E.files ? E.files[kind] + ".jpg" : `${o.preset}-${kind}-${w}x${hh}-${Math.ceil(r.blob.size / KB)}kb.jpg`, blob: r.blob }],
         title: r.under ? "Ready — please check the size note" : "Form-ready! ✅", summary: `${label} · ${w}×${hh} px · <b>${kbStr(r.blob.size)}</b> (limit ${mn ? mn + "–" : ""}${mx} KB)${note}`
       };
     }

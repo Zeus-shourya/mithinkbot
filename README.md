@@ -35,6 +35,8 @@ py build.py
 ## SEO
 
 * `src/seo/*.txt` holds the search title, description, explanation and extra questions of every tool, the 8 category pages and the 16 exact-need pages (for example `/compress-pdf-to-200kb/`, which opens the real tool with the size already set).
+* `src/guides/*.md` are the guides. Copy the top block of an existing one and write in simple Markdown.
+* Exam sizes live in `EXAMS` in `assets/js/tools/smart.js`. Read the official notice before changing one, and update `CHECKED` in `build.py` and the date in the guide.
 * `py dev/seo-audit.py` checks titles, descriptions, links, structured data and duplicates. Run it after every build.
 * `py dev/make-og.py` redraws the share images. `py dev/indexnow.py` tells Bing and others which pages changed (run after publishing).
 * The document counter on the site is a real number: successful runs in the usage sheet (`?action=stats`).
@@ -72,6 +74,8 @@ background-removal model and OCR language data, which download once on first use
   `test-helpers.js` is used for in-browser testing and is not loaded by the site).
 
 ## Testing
+
+`py dev/run-tests.py 7` (with `py server.py` running) runs every check in several Edge windows in about 80 seconds.
 
 `dev/backtest-new.js` holds the checks for the newer tools. They use real Word, Excel and
 PowerPoint files from `dev/samples/` (made by `dev/make-samples.ps1`).

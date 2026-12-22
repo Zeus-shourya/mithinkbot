@@ -109,7 +109,7 @@
   });
 
   /* ======================================================== searchable PDF (OCR) */
-  const LANGS = [["eng", "English"], ["hin", "Hindi"], ["pan", "Punjabi"], ["ben", "Bengali"], ["guj", "Gujarati"], ["mar", "Marathi"], ["tam", "Tamil"], ["tel", "Telugu"], ["kan", "Kannada"], ["mal", "Malayalam"], ["urd", "Urdu"], ["fra", "French"], ["deu", "German"], ["spa", "Spanish"], ["por", "Portuguese"], ["ita", "Italian"], ["rus", "Russian"], ["ara", "Arabic"], ["chi_sim", "Chinese (Simplified)"], ["jpn", "Japanese"]];
+  const LANGS = [["eng", "English"], ["hin", "Hindi"], ["pan", "Punjabi"], ["ben", "Bengali"], ["guj", "Gujarati"], ["mar", "Marathi"], ["tam", "Tamil"], ["tel", "Telugu"], ["kan", "Kannada"], ["mal", "Malayalam"], ["urd", "Urdu"], ["fra", "French"], ["deu", "German"], ["spa", "Spanish"], ["por", "Portuguese"], ["ita", "Italian"], ["rus", "Russian"], ["ara", "Arabic"], ["chi_sim", "Chinese (Simplified)"], ["jpn", "Japanese"], ["kor", "Korean"]];
   YP.registerTool("searchable-pdf", {
     actionLabel: "Make searchable", preload: () => Promise.all([both(), YP.loadScript(V + "tesseract/tesseract.min.js")]),
     options: () => ui.select("lang", "Document language", LANGS, "eng") + ui.select("lang2", "Second language (optional)", [["", "None"]].concat(LANGS), "") + ui.seg("dpi", "Reading quality", [["150", "Fast"], ["200", "Standard"], ["300", "Small print"]], "200") + ui.check("skip", "Leave pages that already have text as they are", true) + ui.note("The page looks the same; an invisible text layer is added so you can search and copy. Language data downloads once and is remembered by your browser."),

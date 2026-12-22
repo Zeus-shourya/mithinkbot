@@ -129,7 +129,7 @@
    ],
    [
     "Is there a limit on the number of images?",
-    "No fixed limit. Very large batches depend on your device's memory."
+    "You can add up to 50 images at a time, each up to 250 MB. There is no limit on how often you use the tool."
    ]
   ],
   "related": [
@@ -212,7 +212,7 @@
   "faqs": [
    [
     "Is there a limit to how many PDFs I can merge?",
-    "No hard limit. Merging happens on your device, so it's only limited by your browser's memory."
+    "You can add up to 50 PDFs at a time, each up to 250 MB. There is no limit on how often you use the tool."
    ],
    [
     "Are bookmarks and links kept?",
@@ -577,7 +577,10 @@
   ]
  },
  {
-  "slug": "word-to-pdf", "deps": ["lib/kit"],
+  "slug": "word-to-pdf",
+  "deps": [
+   "lib/kit"
+  ],
   "name": "Word to PDF",
   "icon": "word",
   "primary": "convert",
@@ -972,7 +975,7 @@
    ],
    [
     "Is there a batch limit?",
-    "No fixed limit — convert as many as your device can handle."
+    "You can add up to 50 pictures at a time, each up to 250 MB. There is no limit on how often you use the tool."
    ]
   ],
   "related": [
@@ -1082,9 +1085,9 @@
   ],
   "badge": "AI",
   "group": "ai",
-  "short": "Extract text from images and scanned PDFs in 15+ languages.",
+  "short": "Extract text from images and scanned PDFs in 21 languages.",
   "title": "OCR Image to Text — Extract Text from Images & PDFs | MiThinkBot",
-  "desc": "Free OCR online: extract text from images, screenshots and scanned PDFs in English, Hindi and 15+ languages. Copy or download as TXT. Private in-browser OCR.",
+  "desc": "Free OCR online: extract text from images, screenshots and scanned PDFs in English, Hindi and 19 more languages. Copy or download as TXT. Private in-browser OCR.",
   "h1": "OCR Image to Text",
   "sub": "Copy text out of photos, screenshots and scanned PDFs — English, Hindi and more.",
   "accept": ".jpg,.jpeg,.png,.webp,.bmp,.pdf,image/*,application/pdf",
@@ -1701,7 +1704,7 @@
   ],
   "badge": "Bot pick",
   "group": "smart",
-  "short": "SSC, UPSC, IBPS, SBI, NEET, JEE & RRB photo/signature in the exact size and KB.",
+  "short": "Photo, signature and thumb for UPSC, IBPS, SBI, NEET, JEE, CUET and SSC in the right size and KB.",
   "title": "SSC, UPSC, IBPS, NEET Photo & Signature Resizer (KB + Pixels) | MiThinkBot",
   "desc": "Make your exam application photo, signature and thumb impression the exact size and KB required for SSC, UPSC, IBPS, SBI, NEET, JEE, CUET and Railway forms. Free and private.",
   "h1": "Exam Photo & Signature Resizer",
@@ -1709,18 +1712,18 @@
   "accept": ".jpg,.jpeg,.png,.webp,image/*",
   "multiple": false,
   "steps": [
-   "Upload your photo, signature or thumb impression.",
-   "Choose the exam and what it is — the required pixels and KB appear instantly.",
-   "Crop, then download a JPG that fits the form."
+   "Choose your exam, then photo, signature, thumb or declaration.",
+   "Add the picture and place the frame. The right pixels and KB are already set.",
+   "Download a JPG that fits the form."
   ],
   "faqs": [
    [
     "Which exams are supported?",
-    "SSC, UPSC, IBPS, SBI, NEET, JEE Main, CUET and Railway RRB presets, plus a custom size for any other form."
+    "UPSC, IBPS, SBI, NEET UG, JEE Main, CUET UG, SSC (signature) and Railway RRB NTPC (signature), plus a custom size for any other form."
    ],
    [
     "Are these the official sizes?",
-    "They follow commonly published requirements, but rules change between notifications — always check your exam's latest notice and use Custom if it differs."
+    "We read the official 2026 notices of UPSC, SSC, IBPS, SBI, NEET UG and CUET UG and the JEE Main 2027 bulletin on 23 December 2026. The Railway size comes from exam websites, because we couldn't open the official notice. Rules change, so compare with your own notification."
    ],
    [
     "My signature photo has a grey background. Can you fix it?",

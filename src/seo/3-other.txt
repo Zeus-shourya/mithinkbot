@@ -154,15 +154,16 @@ P: Online forms reject a photo that is 51 KB when the limit is 50. Type the limi
 Q: How do I resize a photo to between 20 KB and 50 KB?
 A: Type 50 as the maximum and 20 as the minimum. If the form also gives a size in pixels, fill in width and height.
 Q: How do I increase the KB size of an image?
-A: Set larger pixels for the width and height and a minimum KB. A bigger picture needs more KB, though it won't show more detail than before.
+A: Type the KB you need as the minimum and a larger number as the maximum. If the picture is too small, the file is topped up to your minimum without changing how it looks.
 
 ## exam-photo-resizer
-T: SSC, UPSC, IBPS & NEET Photo Signature Resizer Free
-D: Resize your photo and signature for SSC, UPSC, IBPS, SBI, NEET, JEE, CUET and Railway forms online for free. Right pixels and KB. No upload.
+T: Exam Photo & Signature Resizer – UPSC, IBPS, NEET, SSC
+D: Resize your photo and signature for UPSC, IBPS, SBI, NEET, JEE, CUET and SSC forms online for free. Sizes checked against the 2026 notices. No upload.
 H: Photo and signature in the size your form needs
-P: Choose the exam, then photo, signature or thumb impression. The frame takes the right shape, and the file is saved in the right pixels and KB. If the new notification gives other numbers, choose Custom size and type them.
+P: Choose the exam, then photo, signature, thumb impression or handwritten declaration. The frame takes the right shape, and the file is saved in the right pixels, KB and DPI. We compared the sizes with the official notices on 23 December 2026.
+P: SSC and Railway forms now take your photo live through the camera, so you only prepare a signature for them. If your notification gives other numbers, choose Custom size and type them.
 Q: How do I resize my signature to 10–20 KB?
-A: Sign on white paper with a dark pen, take a photo in good light, choose Signature and your exam. Clean up paper background makes the paper white.
+A: Sign on white paper with a dark pen, take a photo in good light, choose your exam and Signature. Clean up paper background makes the paper white. SSC, IBPS and SBI all ask for 10 to 20 KB.
 Q: Does the photo need a name and date on it?
 A: Some notifications ask for it and others don't allow it. Read the instructions for your exam before you upload.
 

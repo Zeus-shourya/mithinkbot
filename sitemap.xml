@@ -1,24 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://mithinkbot.com/about/</loc><lastmod>2026-12-22</lastmod><priority>0.5</priority></url>
-  <url><loc>https://mithinkbot.com/all-tools/</loc><lastmod>2026-12-22</lastmod><priority>0.9</priority></url>
+  <url><loc>https://mithinkbot.com/about/</loc><lastmod>2026-12-23</lastmod><priority>0.5</priority></url>
+  <url><loc>https://mithinkbot.com/all-tools/</loc><lastmod>2026-12-23</lastmod><priority>0.9</priority></url>
   <url><loc>https://mithinkbot.com/contact/</loc><lastmod>2026-12-22</lastmod><priority>0.5</priority></url>
-  <url><loc>https://mithinkbot.com/</loc><lastmod>2026-12-22</lastmod><priority>1.0</priority></url>
+  <url><loc>https://mithinkbot.com/</loc><lastmod>2026-12-23</lastmod><priority>1.0</priority></url>
   <url><loc>https://mithinkbot.com/privacy/</loc><lastmod>2026-12-22</lastmod><priority>0.3</priority></url>
   <url><loc>https://mithinkbot.com/terms/</loc><lastmod>2026-12-22</lastmod><priority>0.3</priority></url>
-  <url><loc>https://mithinkbot.com/pdf-tools/</loc><lastmod>2026-12-22</lastmod><priority>0.9</priority></url>
-  <url><loc>https://mithinkbot.com/word-tools/</loc><lastmod>2026-12-22</lastmod><priority>0.9</priority></url>
-  <url><loc>https://mithinkbot.com/excel-tools/</loc><lastmod>2026-12-22</lastmod><priority>0.9</priority></url>
-  <url><loc>https://mithinkbot.com/powerpoint-tools/</loc><lastmod>2026-12-22</lastmod><priority>0.9</priority></url>
-  <url><loc>https://mithinkbot.com/image-tools/</loc><lastmod>2026-12-22</lastmod><priority>0.9</priority></url>
-  <url><loc>https://mithinkbot.com/business-document-maker/</loc><lastmod>2026-12-22</lastmod><priority>0.9</priority></url>
-  <url><loc>https://mithinkbot.com/text-tools/</loc><lastmod>2026-12-22</lastmod><priority>0.9</priority></url>
-  <url><loc>https://mithinkbot.com/file-tools/</loc><lastmod>2026-12-22</lastmod><priority>0.9</priority></url>
+  <url><loc>https://mithinkbot.com/pdf-tools/</loc><lastmod>2026-12-23</lastmod><priority>0.9</priority></url>
+  <url><loc>https://mithinkbot.com/word-tools/</loc><lastmod>2026-12-23</lastmod><priority>0.9</priority></url>
+  <url><loc>https://mithinkbot.com/excel-tools/</loc><lastmod>2026-12-23</lastmod><priority>0.9</priority></url>
+  <url><loc>https://mithinkbot.com/powerpoint-tools/</loc><lastmod>2026-12-23</lastmod><priority>0.9</priority></url>
+  <url><loc>https://mithinkbot.com/image-tools/</loc><lastmod>2026-12-23</lastmod><priority>0.9</priority></url>
+  <url><loc>https://mithinkbot.com/business-document-maker/</loc><lastmod>2026-12-23</lastmod><priority>0.9</priority></url>
+  <url><loc>https://mithinkbot.com/text-tools/</loc><lastmod>2026-12-23</lastmod><priority>0.9</priority></url>
+  <url><loc>https://mithinkbot.com/file-tools/</loc><lastmod>2026-12-23</lastmod><priority>0.9</priority></url>
+  <url><loc>https://mithinkbot.com/exam-photo-signature-size/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
   <url><loc>https://mithinkbot.com/jpg-to-pdf/</loc><lastmod>2026-12-22</lastmod><priority>0.9</priority></url>
   <url><loc>https://mithinkbot.com/pdf-to-jpg/</loc><lastmod>2026-12-22</lastmod><priority>0.9</priority></url>
-  <url><loc>https://mithinkbot.com/png-to-pdf/</loc><lastmod>2026-12-22</lastmod><priority>0.9</priority></url>
+  <url><loc>https://mithinkbot.com/png-to-pdf/</loc><lastmod>2026-12-23</lastmod><priority>0.9</priority></url>
   <url><loc>https://mithinkbot.com/pdf-to-png/</loc><lastmod>2026-12-22</lastmod><priority>0.9</priority></url>
-  <url><loc>https://mithinkbot.com/merge-pdf/</loc><lastmod>2026-12-22</lastmod><priority>0.9</priority></url>
+  <url><loc>https://mithinkbot.com/merge-pdf/</loc><lastmod>2026-12-23</lastmod><priority>0.9</priority></url>
   <url><loc>https://mithinkbot.com/split-pdf/</loc><lastmod>2026-12-22</lastmod><priority>0.9</priority></url>
   <url><loc>https://mithinkbot.com/compress-pdf/</loc><lastmod>2026-12-22</lastmod><priority>0.9</priority></url>
   <url><loc>https://mithinkbot.com/edit-pdf/</loc><lastmod>2026-12-22</lastmod><priority>0.9</priority></url>
@@ -28,20 +29,20 @@
   <url><loc>https://mithinkbot.com/add-watermark/</loc><lastmod>2026-12-22</lastmod><priority>0.9</priority></url>
   <url><loc>https://mithinkbot.com/add-page-numbers/</loc><lastmod>2026-12-22</lastmod><priority>0.9</priority></url>
   <url><loc>https://mithinkbot.com/word-to-pdf/</loc><lastmod>2026-12-22</lastmod><priority>0.9</priority></url>
-  <url><loc>https://mithinkbot.com/pdf-to-word/</loc><lastmod>2026-12-22</lastmod><priority>0.9</priority></url>
+  <url><loc>https://mithinkbot.com/pdf-to-word/</loc><lastmod>2026-12-23</lastmod><priority>0.9</priority></url>
   <url><loc>https://mithinkbot.com/excel-to-pdf/</loc><lastmod>2026-12-22</lastmod><priority>0.9</priority></url>
-  <url><loc>https://mithinkbot.com/pdf-to-excel/</loc><lastmod>2026-12-22</lastmod><priority>0.9</priority></url>
+  <url><loc>https://mithinkbot.com/pdf-to-excel/</loc><lastmod>2026-12-23</lastmod><priority>0.9</priority></url>
   <url><loc>https://mithinkbot.com/image-compressor/</loc><lastmod>2026-12-22</lastmod><priority>0.9</priority></url>
   <url><loc>https://mithinkbot.com/image-resizer/</loc><lastmod>2026-12-22</lastmod><priority>0.9</priority></url>
   <url><loc>https://mithinkbot.com/image-cropper/</loc><lastmod>2026-12-22</lastmod><priority>0.9</priority></url>
   <url><loc>https://mithinkbot.com/jpg-to-png/</loc><lastmod>2026-12-22</lastmod><priority>0.9</priority></url>
-  <url><loc>https://mithinkbot.com/png-to-jpg/</loc><lastmod>2026-12-22</lastmod><priority>0.9</priority></url>
+  <url><loc>https://mithinkbot.com/png-to-jpg/</loc><lastmod>2026-12-23</lastmod><priority>0.9</priority></url>
   <url><loc>https://mithinkbot.com/background-remover/</loc><lastmod>2026-12-22</lastmod><priority>0.9</priority></url>
   <url><loc>https://mithinkbot.com/passport-photo-maker/</loc><lastmod>2026-12-22</lastmod><priority>0.9</priority></url>
   <url><loc>https://mithinkbot.com/ocr-image-to-text/</loc><lastmod>2026-12-22</lastmod><priority>0.9</priority></url>
   <url><loc>https://mithinkbot.com/organize-pdf/</loc><lastmod>2026-12-22</lastmod><priority>0.9</priority></url>
   <url><loc>https://mithinkbot.com/delete-pdf-pages/</loc><lastmod>2026-12-22</lastmod><priority>0.9</priority></url>
-  <url><loc>https://mithinkbot.com/pdf-to-text/</loc><lastmod>2026-12-22</lastmod><priority>0.9</priority></url>
+  <url><loc>https://mithinkbot.com/pdf-to-text/</loc><lastmod>2026-12-23</lastmod><priority>0.9</priority></url>
   <url><loc>https://mithinkbot.com/edit-pdf-metadata/</loc><lastmod>2026-12-22</lastmod><priority>0.9</priority></url>
   <url><loc>https://mithinkbot.com/text-to-pdf/</loc><lastmod>2026-12-22</lastmod><priority>0.9</priority></url>
   <url><loc>https://mithinkbot.com/image-converter/</loc><lastmod>2026-12-22</lastmod><priority>0.9</priority></url>
@@ -51,11 +52,11 @@
   <url><loc>https://mithinkbot.com/remove-exif/</loc><lastmod>2026-12-22</lastmod><priority>0.9</priority></url>
   <url><loc>https://mithinkbot.com/qr-code-generator/</loc><lastmod>2026-12-22</lastmod><priority>0.9</priority></url>
   <url><loc>https://mithinkbot.com/invoice-generator/</loc><lastmod>2026-12-22</lastmod><priority>0.9</priority></url>
-  <url><loc>https://mithinkbot.com/compress-image-to-kb/</loc><lastmod>2026-12-22</lastmod><priority>0.9</priority></url>
-  <url><loc>https://mithinkbot.com/exam-photo-resizer/</loc><lastmod>2026-12-22</lastmod><priority>0.9</priority></url>
-  <url><loc>https://mithinkbot.com/document-scanner/</loc><lastmod>2026-12-22</lastmod><priority>0.9</priority></url>
-  <url><loc>https://mithinkbot.com/signature-maker/</loc><lastmod>2026-12-22</lastmod><priority>0.9</priority></url>
-  <url><loc>https://mithinkbot.com/resume-builder/</loc><lastmod>2026-12-22</lastmod><priority>0.9</priority></url>
+  <url><loc>https://mithinkbot.com/compress-image-to-kb/</loc><lastmod>2026-12-23</lastmod><priority>0.9</priority></url>
+  <url><loc>https://mithinkbot.com/exam-photo-resizer/</loc><lastmod>2026-12-23</lastmod><priority>0.9</priority></url>
+  <url><loc>https://mithinkbot.com/document-scanner/</loc><lastmod>2026-12-23</lastmod><priority>0.9</priority></url>
+  <url><loc>https://mithinkbot.com/signature-maker/</loc><lastmod>2026-12-23</lastmod><priority>0.9</priority></url>
+  <url><loc>https://mithinkbot.com/resume-builder/</loc><lastmod>2026-12-23</lastmod><priority>0.9</priority></url>
   <url><loc>https://mithinkbot.com/crop-pdf/</loc><lastmod>2026-12-22</lastmod><priority>0.9</priority></url>
   <url><loc>https://mithinkbot.com/change-pdf-page-size/</loc><lastmod>2026-12-22</lastmod><priority>0.9</priority></url>
   <url><loc>https://mithinkbot.com/pdf-margin-adjuster/</loc><lastmod>2026-12-22</lastmod><priority>0.9</priority></url>
@@ -71,7 +72,7 @@
   <url><loc>https://mithinkbot.com/grayscale-pdf/</loc><lastmod>2026-12-22</lastmod><priority>0.9</priority></url>
   <url><loc>https://mithinkbot.com/compare-pdf/</loc><lastmod>2026-12-22</lastmod><priority>0.9</priority></url>
   <url><loc>https://mithinkbot.com/redact-pdf/</loc><lastmod>2026-12-22</lastmod><priority>0.9</priority></url>
-  <url><loc>https://mithinkbot.com/searchable-pdf/</loc><lastmod>2026-12-22</lastmod><priority>0.9</priority></url>
+  <url><loc>https://mithinkbot.com/searchable-pdf/</loc><lastmod>2026-12-23</lastmod><priority>0.9</priority></url>
   <url><loc>https://mithinkbot.com/extract-images-from-pdf/</loc><lastmod>2026-12-22</lastmod><priority>0.9</priority></url>
   <url><loc>https://mithinkbot.com/pdf-to-long-image/</loc><lastmod>2026-12-22</lastmod><priority>0.9</priority></url>
   <url><loc>https://mithinkbot.com/pdf-to-powerpoint/</loc><lastmod>2026-12-22</lastmod><priority>0.9</priority></url>
@@ -111,7 +112,7 @@
   <url><loc>https://mithinkbot.com/compress-powerpoint/</loc><lastmod>2026-12-22</lastmod><priority>0.9</priority></url>
   <url><loc>https://mithinkbot.com/merge-powerpoint/</loc><lastmod>2026-12-22</lastmod><priority>0.9</priority></url>
   <url><loc>https://mithinkbot.com/split-powerpoint/</loc><lastmod>2026-12-22</lastmod><priority>0.9</priority></url>
-  <url><loc>https://mithinkbot.com/powerpoint-to-text/</loc><lastmod>2026-12-22</lastmod><priority>0.9</priority></url>
+  <url><loc>https://mithinkbot.com/powerpoint-to-text/</loc><lastmod>2026-12-23</lastmod><priority>0.9</priority></url>
   <url><loc>https://mithinkbot.com/extract-images-from-powerpoint/</loc><lastmod>2026-12-22</lastmod><priority>0.9</priority></url>
   <url><loc>https://mithinkbot.com/powerpoint-slide-reorder/</loc><lastmod>2026-12-22</lastmod><priority>0.9</priority></url>
   <url><loc>https://mithinkbot.com/quotation-maker/</loc><lastmod>2026-12-22</lastmod><priority>0.9</priority></url>
@@ -137,7 +138,7 @@
   <url><loc>https://mithinkbot.com/document-metadata-remover/</loc><lastmod>2026-12-22</lastmod><priority>0.9</priority></url>
   <url><loc>https://mithinkbot.com/self-attested-document/</loc><lastmod>2026-12-22</lastmod><priority>0.9</priority></url>
   <url><loc>https://mithinkbot.com/barcode-generator/</loc><lastmod>2026-12-22</lastmod><priority>0.9</priority></url>
-  <url><loc>https://mithinkbot.com/qr-code-scanner/</loc><lastmod>2026-12-22</lastmod><priority>0.9</priority></url>
+  <url><loc>https://mithinkbot.com/qr-code-scanner/</loc><lastmod>2026-12-23</lastmod><priority>0.9</priority></url>
   <url><loc>https://mithinkbot.com/document-checklist-maker/</loc><lastmod>2026-12-22</lastmod><priority>0.9</priority></url>
   <url><loc>https://mithinkbot.com/zip-creator/</loc><lastmod>2026-12-22</lastmod><priority>0.9</priority></url>
   <url><loc>https://mithinkbot.com/zip-extractor/</loc><lastmod>2026-12-22</lastmod><priority>0.9</priority></url>
@@ -154,14 +155,14 @@
   <url><loc>https://mithinkbot.com/compress-pdf-to-300kb/</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
   <url><loc>https://mithinkbot.com/compress-pdf-to-500kb/</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
   <url><loc>https://mithinkbot.com/compress-pdf-to-1mb/</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
-  <url><loc>https://mithinkbot.com/resize-image-to-20kb/</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
-  <url><loc>https://mithinkbot.com/resize-image-to-50kb/</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
-  <url><loc>https://mithinkbot.com/resize-image-to-100kb/</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
-  <url><loc>https://mithinkbot.com/resize-image-to-200kb/</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
-  <url><loc>https://mithinkbot.com/ssc-photo-resizer/</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
-  <url><loc>https://mithinkbot.com/upsc-photo-resizer/</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
-  <url><loc>https://mithinkbot.com/neet-photo-resizer/</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
-  <url><loc>https://mithinkbot.com/ibps-photo-resizer/</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
+  <url><loc>https://mithinkbot.com/resize-image-to-20kb/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
+  <url><loc>https://mithinkbot.com/resize-image-to-50kb/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
+  <url><loc>https://mithinkbot.com/resize-image-to-100kb/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
+  <url><loc>https://mithinkbot.com/resize-image-to-200kb/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
+  <url><loc>https://mithinkbot.com/ssc-photo-resizer/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
+  <url><loc>https://mithinkbot.com/upsc-photo-resizer/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
+  <url><loc>https://mithinkbot.com/neet-photo-resizer/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
+  <url><loc>https://mithinkbot.com/ibps-photo-resizer/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
   <url><loc>https://mithinkbot.com/webp-to-jpg/</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
   <url><loc>https://mithinkbot.com/webp-to-png/</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
   <url><loc>https://mithinkbot.com/jpg-to-webp/</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>

@@ -265,7 +265,7 @@
   /* typing suggestions in the mascot's speech bubble */
   const typed = YP.$("[data-bot-typed]");
   if (typed && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    const lines = ["I can compress your PDF to 200 KB", "Need a quotation with GST?", "Merge Excel files into one sheet?", "Black out private details in a PDF?", "Need an SSC photo in 20–50 KB?", "Turn these photos into one PDF?", "Scan notes with your camera", "Make a GST invoice in 1 minute", "Remove a background — on your device", "Convert PDF to Word for you"];
+    const lines = ["I can compress your PDF to 200 KB", "Need a quotation with GST?", "Merge Excel files into one sheet?", "Black out private details in a PDF?", "Need an SSC signature in 10–20 KB?", "Turn these photos into one PDF?", "Scan notes with your camera", "Make a GST invoice in 1 minute", "Remove a background — on your device", "Convert PDF to Word for you"];
     let li = 0, ci = typed.textContent.length, del = false;
     const step = () => {
       const L = lines[li];

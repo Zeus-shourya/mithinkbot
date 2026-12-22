@@ -2,6 +2,18 @@
 
 > 135 free online tools for PDF, Word, Excel, PowerPoint, image, text and file jobs. Everything runs in the visitor's browser: files are never uploaded, there is no watermark and no sign-up. Made in India, with exam, GST and rupee formats built in.
 
+## Facts
+
+- Price: free, with no paid plan, no watermark and no daily limit
+- Sign-up: not needed; an account is optional
+- Files: processed in the visitor's browser, never uploaded
+- Limits: up to 50 files at a time and 250 MB for each file in most tools; ZIP and file tools take up to 1,000 files and 1 GB each
+- Text recognition: 21 languages, including Hindi and nine other Indian languages
+- Not offered: PowerPoint to PDF, PDF/A, old .doc and .ppt files, RAR and 7z
+- Exam sizes: read in the official 2026 notices on 23 December 2026 (Railway: reported by exam websites)
+- Independent website, not connected with any exam body, bank or government office, or with products of a similar name
+- Contact: mithinkbot@gmail.com
+
 ## PDF tools
 
 - [Free PDF tools online](https://mithinkbot.com/pdf-tools/): Merge, compress, edit, sign, redact and convert PDFs. Everything runs on your own device, so private papers stay private.
@@ -111,14 +123,14 @@
 - [PNG to JPG](https://mithinkbot.com/png-to-jpg/): Convert PNG to smaller JPG files, choose background colour and quality.
 - [Background Remover](https://mithinkbot.com/background-remover/): AI removes image backgrounds automatically. Get a transparent PNG.
 - [Passport Photo Maker](https://mithinkbot.com/passport-photo-maker/): Make passport & visa photos in official sizes, with printable sheets.
-- [OCR Image to Text](https://mithinkbot.com/ocr-image-to-text/): Extract text from images and scanned PDFs in 15+ languages.
+- [OCR Image to Text](https://mithinkbot.com/ocr-image-to-text/): Extract text from images and scanned PDFs in 21 languages.
 - [Image Converter](https://mithinkbot.com/image-converter/): Convert between JPG, PNG, WebP, AVIF and iPhone HEIC — batch supported.
 - [HEIC to JPG](https://mithinkbot.com/heic-to-jpg/): Turn iPhone HEIC photos into JPGs that open everywhere.
 - [Rotate & Flip Image](https://mithinkbot.com/rotate-image/): Rotate by 90°, 180° or any angle, and mirror images — in batches.
 - [Watermark Image](https://mithinkbot.com/watermark-image/): Stamp text or your logo on photos to protect them — batch ready.
 - [Remove Photo Metadata](https://mithinkbot.com/remove-exif/): See and strip hidden GPS location, camera and date data from photos.
 - [Resize Photo to KB](https://mithinkbot.com/compress-image-to-kb/): Shrink any photo to an exact size — 20 KB, 50 KB, 100 KB — for online forms.
-- [Exam Photo & Signature](https://mithinkbot.com/exam-photo-resizer/): SSC, UPSC, IBPS, SBI, NEET, JEE & RRB photo/signature in the exact size and KB.
+- [Exam Photo & Signature](https://mithinkbot.com/exam-photo-resizer/): Photo, signature and thumb for UPSC, IBPS, SBI, NEET, JEE, CUET and SSC in the right size and KB.
 
 ## Office work tools
 
@@ -180,13 +192,17 @@
 - [Resize image to 50 KB](https://mithinkbot.com/resize-image-to-50kb/): The limit is set to 50 KB, the most common limit for a form photo.
 - [Resize image to 100 KB](https://mithinkbot.com/resize-image-to-100kb/): The limit is set to 100 KB. Photos stay clear at this size.
 - [Resize image to 200 KB](https://mithinkbot.com/resize-image-to-200kb/): The limit is set to 200 KB. Good for photos with details, documents and listings.
-- [SSC photo and signature resizer](https://mithinkbot.com/ssc-photo-resizer/): SSC is already chosen. Add your photo or signature, place the frame and download a JPG that fits.
-- [UPSC photo and signature resizer](https://mithinkbot.com/upsc-photo-resizer/): UPSC is already chosen. Add your photo or signature and download a square JPG in the right KB range.
-- [NEET photo, signature and thumb resizer](https://mithinkbot.com/neet-photo-resizer/): NEET is already chosen. Prepare your photo, signature and thumb impression one after another.
-- [IBPS photo and signature resizer](https://mithinkbot.com/ibps-photo-resizer/): IBPS is already chosen. Add your photo, signature or thumb impression and download the right size.
+- [SSC signature and photo resizer](https://mithinkbot.com/ssc-photo-resizer/): SSC forms need a signature of 10 to 20 KB, about 6 × 2 cm. The size is already set.
+- [UPSC triple signature and photo resizer](https://mithinkbot.com/upsc-photo-resizer/): UPSC wants three signatures in one picture of 20 to 100 KB, and a photo of 20 to 200 KB. Both sizes are set.
+- [NEET photo, signature and thumb resizer](https://mithinkbot.com/neet-photo-resizer/): NEET UG needs a photo of 10 to 200 KB and a signature of 10 to 100 KB. The limits are already set.
+- [IBPS photo, signature and declaration resizer](https://mithinkbot.com/ibps-photo-resizer/): All four IBPS pictures in the right size: photo, signature, left thumb impression and handwritten declaration.
 - [WebP to JPG converter](https://mithinkbot.com/webp-to-jpg/): Turn WebP pictures from websites into JPG files that open everywhere.
 - [WebP to PNG converter](https://mithinkbot.com/webp-to-png/): Change WebP into PNG without losing the transparent background.
 - [JPG to WebP converter](https://mithinkbot.com/jpg-to-webp/): Make website pictures smaller with the same look.
+
+## Guides
+
+- [Photo and Signature Size for Government Exams 2026](https://mithinkbot.com/exam-photo-signature-size/): UPSC, SSC, NEET, JEE Main, CUET, IBPS and SBI in one table, with the KB, the pixels and what to do. Checked against the official notices on 2026-12-23.
 
 ## About
 

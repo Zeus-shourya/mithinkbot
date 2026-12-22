@@ -68,7 +68,7 @@ def read_seo(name):
             cur = out[slug] = {"P": [], "S": [], "QA": []}
             continue
         key, _, val = line.partition(": ")
-        assert val and key in ("T", "D", "H", "P", "Q", "A", "N", "L", "S", "PATH", "BASE", "SET", "SHORT", "FAMILY"), f"{name}:{n} bad line"
+        assert val and key in ("T", "D", "H", "P", "Q", "A", "N", "L", "S", "PATH", "BASE", "SET", "SHORT", "FAMILY", "CHECK"), f"{name}:{n} bad line"
         if key in ("P", "S"):
             cur[key].append(val)
         elif key == "Q":
@@ -112,7 +112,7 @@ def group_tools():
 GROUPS = group_tools()
 HOME_CAT = {t["slug"]: c for c, ts in GROUPS.items() for t in ts}
 CAT_PATH = {c: CAT_SEO[c]["PATH"] for c, _ in CATS[:8]}
-ORG = {"@type": "Organization", "@id": SITE_URL + "/#organization", "name": "MiThinkBot", "url": SITE_URL + "/", "email": SITE["email"], "logo": {"@type": "ImageObject", "url": SITE_URL + "/assets/img/icon-512.png", "width": 512, "height": 512}}
+ORG = {"@type": "Organization", "@id": SITE_URL + "/#organization", "name": "MiThinkBot", "url": SITE_URL + "/", "email": SITE["email"], "description": f"Free website with {len(TOOLS)} tools for PDF, Office files, images and text. Files are processed in the visitor's browser and never uploaded.", "contactPoint": {"@type": "ContactPoint", "email": SITE["email"], "contactType": "customer support"}, "logo": {"@type": "ImageObject", "url": SITE_URL + "/assets/img/icon-512.png", "width": 512, "height": 512}}
 WEBSITE = {"@type": "WebSite", "@id": SITE_URL + "/#website", "name": "MiThinkBot", "alternateName": ["Mi Think Bot", "mithinkbot.com"], "url": SITE_URL + "/", "inLanguage": "en-IN", "publisher": {"@id": SITE_URL + "/#organization"}}
 
 
@@ -154,9 +154,20 @@ def linkify(text, root, me, used):
     return re.sub("\x00(\\d+)\x00", lambda m: marks[int(m.group(1))], text)
 
 
+CHECKED = "2026-12-23"  # day the exam sizes were compared with the official documents
+
+
+def checks(s):
+    return [tuple(x.strip() for x in part.split(" | ")) for part in s.get("CHECK", "").split(" ; ") if part]
+
+
 def about_html(s, root, me):
-    used = set()
-    return f'<h2>{esc(s["H"])}</h2>' + "".join(f"<p>{linkify(p, root, me, used)}</p>" for p in s["P"])
+    used, src = set(), checks(s)
+    d = datetime.date.fromisoformat(CHECKED)
+    line = f'<p class="checked">{icon("check")} <span>Checked on <time datetime="{CHECKED}">{d.day} {d:%B %Y}</time> against: ' + ", ".join(f'<a href="{esc(u)}" rel="noopener">{esc(n)}</a>' for n, u in src) + ".</span></p>" if src else ""
+    if me == "exam-photo-resizer" or s.get("FAMILY") == "exam":
+        line += f'<p><a href="{root}exam-photo-signature-size/">See the sizes for all exams in one table</a></p>'
+    return f'<h2>{esc(s["H"])}</h2>{line}' + "".join(f"<p>{linkify(p, root, me, used)}</p>" for p in s["P"])
 
 
 def variant_chips(base, root, me=None):
@@ -283,6 +294,7 @@ def render(template, ctx):
 def base_ctx(root, page, title, desc, path, robots="index,follow,max-image-preview:large,max-snippet:-1", jsonld=None, extra_head="", og="home"):
     ctx = {
         "og_image": f"{SITE_URL}/assets/img/og/{og}.png",
+        "foot_guides": "".join(f'<li><a href="{root}{k}/">{esc(g["short"])}</a></li>' for k, g in GUIDES.items()),
         "foot_cats": "".join(f'<li><a href="{root}{CAT_PATH[c]}/">{esc(cat_label(c))}</a></li>' for c, n in CATS[:8]),
         "root": root,
         "home": root if root else "./",
@@ -348,7 +360,10 @@ def build_tools():
     for slug, v in VARIANTS.items():
         t, url = BY_SLUG[v["BASE"]], f"{SITE_URL}/{slug}/"
         title, c = full_title(v["T"]), HOME_CAT[v["BASE"]]
-        jsonld = {"@context": "https://schema.org", "@graph": [app_ld(v["N"], url, v["D"]), faq_ld(v["QA"]), crumbs_ld([("Home", SITE_URL + "/"), (cat_label(c), f"{SITE_URL}/{CAT_PATH[c]}/"), (t["name"], f'{SITE_URL}/{v["BASE"]}/'), (v["SHORT"], url)])]}
+        app = app_ld(v["N"], url, v["D"])
+        if checks(v):
+            app.update({"dateModified": CHECKED, "citation": [{"@type": "DigitalDocument", "name": n, "url": u} for n, u in checks(v)]})
+        jsonld = {"@context": "https://schema.org", "@graph": [app, faq_ld(v["QA"]), crumbs_ld([("Home", SITE_URL + "/"), (cat_label(c), f"{SITE_URL}/{CAT_PATH[c]}/"), (t["name"], f'{SITE_URL}/{v["BASE"]}/'), (v["SHORT"], url)])]}
         ctx, _ = tool_ctx(t, root, url, title, v["D"], f"{slug}/", jsonld)
         ctx.update({
             "h1": esc(v["N"]), "sub": esc(v["L"]), "preset": f' data-preset="{esc(v["SET"])}" data-preset-name="{esc(v["SHORT"])}"', "how_h": "How to " + esc(v["N"][0].lower() + v["N"][1:]) if v["BASE"] in ("compress-pdf", "compress-image-to-kb") else "How to use the " + esc(v["N"]),
@@ -360,6 +375,83 @@ def build_tools():
         write(os.path.join(ROOT, slug, "index.html"), out)
         built.append((f"{slug}/", "0.8", out))
     print(f"  {len(TOOLS)} tool pages, {len(VARIANTS)} exact-need pages")
+    return built
+
+
+def md_html(text, root):
+    """The small part of Markdown the guides use: headings, paragraphs, lists, tables, bold, italics, links, one picture form."""
+    def inline(t):
+        t = esc(t)
+        t = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", lambda m: f'<a href="{root + m.group(2)[1:] if m.group(2).startswith("/") else m.group(2)}"' + ("" if m.group(2).startswith("/") else ' rel="noopener"') + f">{m.group(1)}</a>", t)
+        t = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
+        return re.sub(r"(?<![\w*])\*([^*]+)\*(?![\w*])", r"<em>\1</em>", t)
+    out, lines, i = [], text.split("\n"), 0
+    while i < len(lines):
+        l = lines[i].strip()
+        if not l:
+            i += 1; continue
+        m = re.match(r"!\[(.*?)\]\((\S+) (\d+) (\d+) (.*)\)$", l)
+        if m:
+            alt, src, w, h, cap = m.groups()
+            assert os.path.exists(os.path.join(ROOT, src)), src
+            out.append(f'<figure><img src="{root}{src}" width="{w}" height="{h}" alt="{esc(alt)}" loading="lazy" decoding="async"><figcaption>{esc(cap)}</figcaption></figure>'); i += 1; continue
+        m = re.match(r"(#{2,3}) (.+)", l)
+        if m:
+            n = len(m.group(1)); slug = re.sub(r"[^a-z0-9]+", "-", m.group(2).lower()).strip("-")
+            out.append(f'<h{n} id="{slug}">{inline(m.group(2))}</h{n}>'); i += 1; continue
+        if l.startswith("|"):
+            rows = []
+            while i < len(lines) and lines[i].strip().startswith("|"):
+                rows.append([c.strip() for c in lines[i].strip().strip("|").split("|")]); i += 1
+            head, rest = rows[0], rows[2:]
+            out.append('<div class="table-wrap"><table class="stack"><thead><tr>' + "".join(f"<th>{inline(c)}</th>" for c in head) + "</tr></thead><tbody>" +
+                       "".join("<tr>" + "".join(f'<td data-l="{esc(head[k])}">{inline(c)}</td>' for k, c in enumerate(r)) + "</tr>" for r in rest) + "</tbody></table></div>"); continue
+        m = re.match(r"(\d+\.|-) ", l)
+        if m:
+            tag, items = ("ul" if m.group(1) == "-" else "ol"), []
+            while i < len(lines) and re.match(r"(\d+\.|-) ", lines[i].strip()):
+                items.append(inline(re.sub(r"^(\d+\.|-) ", "", lines[i].strip()))); i += 1
+            out.append(f"<{tag}>" + "".join(f"<li>{x}</li>" for x in items) + f"</{tag}>"); continue
+        para = []
+        while i < len(lines) and lines[i].strip() and not re.match(r"(#{2,3} |\||(\d+\.|-) |!\[)", lines[i].strip()):
+            para.append(lines[i].strip()); i += 1
+        q = re.fullmatch(r"\*\*(.+\?)\*\*", para[0])
+        out.append(f"<h3>{inline(q.group(1))}</h3>" + (f'<p>{inline(" ".join(para[1:]))}</p>' if para[1:] else "") if q else f'<p>{inline(" ".join(para))}</p>')
+    return "\n".join(out)
+
+
+def read_guides():
+    out, d = {}, os.path.join(SRC, "guides")
+    for name in sorted(os.listdir(d)) if os.path.isdir(d) else []:
+        m = re.match(r"<!--guide\n(.*?)\n-->\n(.*)", read(os.path.join(d, name)), re.S)
+        g = dict(l.split(": ", 1) for l in m.group(1).split("\n")); g["body"] = m.group(2)
+        out[name[:-3]] = g
+    return out
+
+
+GUIDES = read_guides()
+
+
+def build_guides():
+    tpl = read(os.path.join(SRC, "templates", "guide.html"))
+    root, built = "../", []
+    for slug, g in GUIDES.items():
+        assert slug not in BY_SLUG and slug not in VARIANTS
+        url, c = f"{SITE_URL}/{slug}/", g["category"]
+        faq = [(q, re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", " ".join(a.split("\n")))) for q, a in re.findall(r"(?m)^\*\*(.+\?)\*\*\n((?:.+\n?)+)", g["body"])]
+        cites = [{"@type": "DigitalDocument", "name": n, "url": u} for n, u in re.findall(r"\[([^\]]+)\]\((https://[^)]+)\)", g["body"])]
+        img = re.search(r"!\[.*?\]\((\S+)", g["body"])
+        art = {"@type": "Article", "@id": url + "#article", "headline": g["h1"], "description": g["desc"], "url": url, "mainEntityOfPage": url, "inLanguage": "en-IN", "datePublished": g["published"], "dateModified": g["checked"],
+               "author": {"@id": SITE_URL + "/#organization"}, "publisher": ORG, "isPartOf": {"@id": SITE_URL + "/#website"}, "image": [f"{SITE_URL}/assets/img/og/{c}.png"] + ([f"{SITE_URL}/{img.group(1)}"] if img else []), "citation": cites}
+        jsonld = {"@context": "https://schema.org", "@graph": [art] + ([faq_ld(faq)] if faq else []) + [crumbs_ld([("Home", SITE_URL + "/"), (cat_label(c), f"{SITE_URL}/{CAT_PATH[c]}/"), (g["short"], url)])]}
+        ctx = base_ctx(root, "guide", g["title"], g["desc"], slug + "/", jsonld=jsonld, og=c)
+        d = datetime.date.fromisoformat(g["checked"])
+        ctx.update({"cat": c, "cat_label": esc(cat_label(c)), "cat_url": f"{root}{CAT_PATH[c]}/", "short": esc(g["short"]), "h1": esc(g["h1"]), "lead": esc(g["lead"]), "checked": g["checked"], "checked_text": f"{d.day} {d:%B %Y}",
+                    "body": md_html(g["body"], root), "tools": "".join(tool_card(BY_SLUG[x.strip()], root) for x in g["tools"].split(","))})
+        out = render(tpl, ctx)
+        write(os.path.join(ROOT, slug, "index.html"), out)
+        built.append((slug + "/", "0.8", out))
+    print(f"  {len(built)} guides")
     return built
 
 
@@ -382,6 +474,7 @@ def build_categories():
             "cat": c, "cat_label": esc(cat_label(c)), "all_label": "All " + esc(cat_label(c)), "h1": esc(s["N"]), "lead": esc(s["L"]), "count": str(len(ts)), "items": at_items(ts, root), "about_html": about_html(s, root, ""), "faq_html": faq_html(s["QA"]),
             "also_html": f'<section class="at-sec"><h2>More tools that work with {esc(name)} files</h2><div class="at-grid">{at_items(also, root)}</div></section>' if also else "",
             "sizes_html": '<nav class="sizes" aria-label="Popular needs"><span>Popular:</span>' + "".join(f'<a class="chip" href="{root}{k}/">{esc(v["SHORT"])}</a>' for k, v in sizes) + "</nav>" if sizes else "",
+            "guides_html": "".join(f'<a class="guide-link" href="{root}{k}/">{icon("book") if "book" in ICONS else icon("check")} <span><b>Guide: {esc(g["short"])}</b><small>{esc(g["lead"])}</small></span></a>' for k, g in GUIDES.items() if g["category"] == c),
             "other_cats": "".join(f'<a class="chip cat-{o}" href="{root}{CAT_PATH[o]}/">{esc(cat_label(o))}</a>' for o, n in CATS[:8] if o != c),
         })
         out = render(tpl, ctx)
@@ -532,9 +625,13 @@ def build_sitemap(pages):
 def build_llms():
     """A plain list of the tools for AI assistants (llmstxt.org)."""
     out = [f"# MiThinkBot\n\n> {len(TOOLS)} free online tools for PDF, Word, Excel, PowerPoint, image, text and file jobs. Everything runs in the visitor's browser: files are never uploaded, there is no watermark and no sign-up. Made in India, with exam, GST and rupee formats built in.\n"]
+    out.append("\n## Facts\n\n- Price: free, with no paid plan, no watermark and no daily limit\n- Sign-up: not needed; an account is optional\n- Files: processed in the visitor's browser, never uploaded\n- Limits: up to 50 files at a time and 250 MB for each file in most tools; ZIP and file tools take up to 1,000 files and 1 GB each\n"
+               "- Text recognition: 21 languages, including Hindi and nine other Indian languages\n- Not offered: PowerPoint to PDF, PDF/A, old .doc and .ppt files, RAR and 7z\n- Exam sizes: read in the official 2026 notices on 23 December 2026 (Railway: reported by exam websites)\n"
+               f"- Independent website, not connected with any exam body, bank or government office, or with products of a similar name\n- Contact: {SITE['email']}\n")
     for c, n in CATS[:8]:
         out.append(f"\n## {cat_label(c)}\n\n- [{CAT_SEO[c]['N']}]({SITE_URL}/{CAT_PATH[c]}/): {CAT_SEO[c]['L']}\n" + "".join(f'- [{t["name"]}]({SITE_URL}/{t["slug"]}/): {t["short"]}\n' for t in GROUPS[c]))
     out.append("\n## Ready-made settings\n\n" + "".join(f'- [{v["N"]}]({SITE_URL}/{k}/): {v["L"]}\n' for k, v in VARIANTS.items()))
+    out.append("\n## Guides\n\n" + "".join(f'- [{g["h1"]}]({SITE_URL}/{k}/): {g["lead"]} Checked against the official notices on {g["checked"]}.\n' for k, g in GUIDES.items()))
     out.append(f"\n## About\n\n- [About MiThinkBot]({SITE_URL}/about/)\n- [Privacy policy]({SITE_URL}/privacy/)\n- [Contact]({SITE_URL}/contact/)\n")
     write(os.path.join(ROOT, "llms.txt"), "".join(out))
 
@@ -544,8 +641,9 @@ if __name__ == "__main__":
     build_registry()
     tools = build_tools()
     cats = build_categories()
+    guides = build_guides()
     pages = build_pages()
-    build_sitemap(pages[:1] + cats + tools + pages[1:] if pages and pages[0][0] == "" else pages + cats + tools)
+    build_sitemap(pages[:1] + cats + tools + guides + pages[1:] if pages and pages[0][0] == "" else pages + cats + guides + tools)
     build_llms()
     build_sw()
     print("Done.")

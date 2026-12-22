@@ -45,7 +45,7 @@ for p in paths:
 for k, v in list(titles.items()) + list(descs.items()):
     if len(v) > 1: bad.append((v, "same text: " + k[:70]))
 for k, v in para.items():
-    if len(v) > 1: bad.append((v[:4], f"paragraph on {len(v)} pages: " + re.sub("<[^>]+>", "", k)[:70]))
+    if len(v) > 1 and not re.fullmatch(r"<a [^>]*>[^<]*</a>", k): bad.append((v[:4], f"paragraph on {len(v)} pages: " + re.sub("<[^>]+>", "", k)[:70]))
 few = [p for p in paths if p and inlinks[p] < 2]
 print(len(paths), "pages; words: min", min(words.values()), min(words, key=words.get), "median", sorted(words.values())[len(words) // 2])
 print("pages with fewer than 2 internal links:", few or "none")

@@ -44,9 +44,9 @@ const t = (name, fn, opts = {}) => S.push({ name, fn, ...opts });
 
 // page quality: every page loads, has SEO basics, no JS errors, no horizontal scroll on phones
 const PAGES = ["", "about/", "contact/", "privacy/", "terms/", "account/", "admin/"];
-t("All pages: SEO basics, no JS errors, no mobile overflow", async () => {
+for (const part of [0, 1, 2, 3]) t(`All pages ${part + 1} of 4: SEO basics, no JS errors, no mobile overflow`, async () => {
   const tools = (await fetch("/assets/js/registry.js").then((r) => r.text())).match(/"slug": ?"[^"]+"/g).map((s) => s.match(/"([^"]+)"$/)[1] + "/");
-  const bad = [], all = [...new Set(PAGES.concat(tools, (await fetch("/sitemap.xml").then((r) => r.text())).match(/<loc>[^<]+/g).map((u) => u.replace(/<loc>https?:\/\/[^/]+\//, ""))))];
+  const bad = [], all = [...new Set(PAGES.concat(tools, (await fetch("/sitemap.xml").then((r) => r.text())).match(/<loc>[^<]+/g).map((u) => u.replace(/<loc>https?:\/\/[^/]+\//, ""))))].filter((_, i) => i % 4 === part);
   for (const p of all) {
     const w = await open("/" + p, 375);
     const d = w.document;
@@ -556,13 +556,21 @@ t("Exam photo: IBPS signature 140×60 within 10–20 KB", async () => {
   ok(img.naturalWidth === 140 && img.naturalHeight === 60 && b.size <= 20 * 1024 && b.size >= 10 * 1024, `${img.naturalWidth}x${img.naturalHeight} ${b.size}B`);
   return `${img.naturalWidth}×${img.naturalHeight}, ${(b.size / 1024).toFixed(1)} KB — ${w.document.querySelector(".result-head p").textContent.slice(0, 80)}`;
 });
-t("Exam photo: SSC photo 350×450 ≤ 50 KB", async () => {
-  const w = await open("/exam-photo-resizer/?o_preset=ssc&o_kind=photo");
-  w.YP.ws.add([await w.T.jpg(1200, 1600, "me.jpg")]); await w.T.waitFiles(); await sleep(1500);
-  await w.YP.ws.run();
-  const b = w.YP.ws.outputs[0].blob, img = await w.YP.lib.loadImage(b);
-  ok(img.naturalWidth === 350 && img.naturalHeight === 450 && b.size <= 50 * 1024 && b.size >= 20 * 1024, `${img.naturalWidth}x${img.naturalHeight} ${b.size}B`);
-  return `${(b.size / 1024).toFixed(1)} KB`;
+t("Exam pictures: every preset gives the official size, KB and DPI", async () => {
+  const want = { "ssc sign": [709, 236, 10, 20, 300], "upsc photo": [413, 531, 20, 200, 300], "upsc sign": [500, 500, 20, 100, 300], "ibps photo": [200, 230, 20, 50, 200], "ibps thumb": [240, 240, 20, 50, 200], "ibps decl": [800, 400, 50, 100, 200], "sbi sign": [140, 60, 10, 20, 200],
+    "neet photo": [413, 531, 10, 200, 300], "neet sign": [600, 200, 10, 100, 300], "neet thumb": [1000, 700, 50, 200, 200], "jee sign": [600, 200, 10, 100, 300], "cuet sign": [600, 200, 10, 50, 300], "rrb sign": [560, 240, 30, 49, 200], "ssc photo": [709, 236, 10, 20, 300] };
+  const bad = [], names = [];
+  await Promise.all([0, 1, 2].map(async (lane) => { for (const [k, v] of Object.entries(want).filter((_, i) => i % 3 === lane)) {
+    const [p, kind] = k.split(" "), f = document.createElement("iframe"); f.style.cssText = "position:fixed;left:0;top:0;width:1100px;height:800px;opacity:.01"; f.src = `/exam-photo-resizer/?o_preset=${p}&o_kind=${kind}`; document.body.appendChild(f); await new Promise((r) => (f.onload = r));
+    const w = f.contentWindow; for (let i = 0; i < 80 && !(w.YP && w.YP.ws); i++) await sleep(60);
+    const c = w.document.createElement("canvas"); c.width = 1600; c.height = 1100; const x = c.getContext("2d"); x.fillStyle = "#e9e6df"; x.fillRect(0, 0, 1600, 1100); x.strokeStyle = "#111"; x.lineWidth = 9; for (let i = 0; i < 9; i++) { x.beginPath(); x.moveTo(200, 150 + i * 90); x.bezierCurveTo(500, i * 90, 900, 400 + i * 70, 1400, 160 + i * 88); x.stroke(); }
+    w.YP.ws.add(w.Array.of(new w.File([await new Promise((r) => c.toBlob(r, "image/jpeg", 0.9))], "in.jpg", { type: "image/jpeg" }))); for (let i = 0; i < 80 && !(w.YP.ws.cropper && w.YP.ws.cropper.ready); i++) await sleep(80);
+    await w.YP.ws.run(); const o = (w.YP.ws.outputs || [])[0]; if (!o) { bad.push(k + " no output"); f.remove(); continue; }
+    const im = await w.YP.lib.loadImage(o.blob), u = new Uint8Array(await o.blob.arrayBuffer()), dpi = u[13] === 1 ? (u[14] << 8) + u[15] : 0, kb = o.blob.size / 1024;
+    if (im.naturalWidth !== v[0] || im.naturalHeight !== v[1] || kb < v[2] || kb > v[3] || dpi !== v[4]) bad.push(`${k}: ${im.naturalWidth}x${im.naturalHeight} ${kb.toFixed(1)} KB ${dpi} dpi`);
+    names.push(o.name); f.remove();
+  } }));
+  ok(!bad.length, bad.join("; ")); ok(names.includes("signature.jpg") && names.includes("photo.jpg"), "UPSC file names"); return names.length + " pictures correct";
 });
 t("Document scanner: 2 photos → clean B&W PDF", async () => {
   const w = await open("/document-scanner/");
@@ -626,6 +634,8 @@ async function runAll() {
   const withAI = document.getElementById("ai").checked;
   const only = new URLSearchParams(location.search).get("only");
   const list = S.filter((s) => (!s.ai || withAI) && (!only || only.toLowerCase().split("|").some((o) => s.name.toLowerCase().includes(o))));
+  const lane = (new URLSearchParams(location.search).get("lane") || "").split("/").map(Number); // lane=2/5: every 5th test, used by dev/run-tests.py
+  if (lane.length === 2) list.splice(0, list.length, ...list.filter((s, i) => i % lane[1] === lane[0] - 1 && !/live counter|^All pages|^Exam pictures/.test(s.name)));
   let pass = 0;
   for (let i = 0; i < list.length; i++) {
     const s = list[i];

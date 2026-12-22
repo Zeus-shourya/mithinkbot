@@ -200,89 +200,93 @@ A: Do them in two rounds. One limit applies to all the photos you add together.
 
 ## ssc-photo-resizer
 BASE: exam-photo-resizer
-SET: preset=ssc
+SET: preset=ssc&kind=sign
 FAMILY: exam
-SHORT: SSC photo & signature
-T: SSC Photo Resizer & Signature Resizer – Free Online
-D: Resize your photo and signature for SSC CGL, CHSL, MTS and GD forms online for free. Right pixels and KB are set for you. No upload, no sign-up.
-N: SSC photo and signature resizer
-L: SSC is already chosen. Add your photo or signature, place the frame and download a JPG that fits.
-S: Add your photo or signature. SSC is already chosen.
-S: Choose Photo or Signature and move the frame over it.
+SHORT: SSC signature
+CHECK: SSC CGL 2026 notice, paragraph 9.6 | https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf ; SSC CHSL 2026 notice | https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_chsl_2026.pdf ; SSC GD 2026 notice | https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CTGD_2026.pdf
+T: SSC Signature & Photo Resizer 2026 – 10 to 20 KB, Free
+D: SSC CGL, CHSL and GD 2026 need a signature of 10 to 20 KB, about 6 × 2 cm. Resize it online for free. The photo is taken live, so no file is needed.
+N: SSC signature and photo resizer
+L: SSC forms need a signature of 10 to 20 KB, about 6 × 2 cm. The size is already set.
+S: Sign on white paper with a dark pen and take a photo of it.
+S: Add the photo and place the wide frame around your signature.
 S: Press Make it form-ready and download the JPG.
-H: Sizes used for SSC forms
-P: Photo: 350 × 450 pixels, 20 to 50 KB. Signature: 400 × 200 pixels, 10 to 20 KB. Both are saved as JPG.
-P: SSC has changed its photo rules before, and some forms take a live photo with the camera. Always read the notification for your exam. If the numbers are different, choose Custom size and type the new ones.
+H: What SSC asks for in 2026
+P: Signature: JPG, 10 to 20 KB, about 6 cm wide and 2 cm high. This tool saves it at 709 × 236 pixels, which is 6 × 2 cm at 300 DPI. One annexure of the CGL notice still prints 4 × 2 cm, but the main instructions say 6 × 2 cm.
+P: Photo: you don't upload a file. The CGL, CHSL and GD forms take your photo live through a webcam or phone camera. Stand in good light in front of a plain wall, and don't wear a cap, mask or glasses.
+Q: What is the SSC photo size in KB for 2026?
+A: There is none for CGL, CHSL and GD, because the form takes the photo live. If another SSC form asks for a photo file, choose Custom size and type the numbers from its notice.
 Q: How do I make my SSC signature 10 to 20 KB?
-A: Sign on white paper with a black pen, photograph it in daylight, choose Signature and turn on Clean up paper background.
-Q: Can I wear glasses in the SSC photo?
-A: Recent notices ask for a photo without cap or spectacles. Check the instructions in your form.
-Q: Why was my photo rejected?
-A: The usual reasons are a dark or busy background, a face that is too small, or a blurry picture. Take a new one in daylight in front of a plain, light wall.
+A: Take a sharp photo of it in daylight and add it here. The tool finds the best quality under 20 KB and makes sure the file isn't below 10 KB.
+Q: Why was my SSC signature rejected?
+A: SSC rejects blurred or very small signatures. Sign larger, fill the frame from left to right and check that the picture is sharp before you upload it.
 
 ## upsc-photo-resizer
 BASE: exam-photo-resizer
-SET: preset=upsc
+SET: preset=upsc&kind=sign
 FAMILY: exam
-SHORT: UPSC photo & signature
-T: UPSC Photo Resizer & Signature Resizer – Free Online
-D: Resize your photo and signature for UPSC CSE, NDA and CDS forms online for free. Square shape and KB range are set for you. No upload.
-N: UPSC photo and signature resizer
-L: UPSC is already chosen. Add your photo or signature and download a square JPG in the right KB range.
-S: Add your photo or signature. UPSC is already chosen.
-S: Choose Photo or Signature and place the square frame.
-S: Press Make it form-ready and download the JPG.
-H: Sizes used for UPSC forms
-P: Photo and signature: square, 550 × 550 pixels, between 20 and 300 KB, saved as JPG.
-P: UPSC usually publishes detailed photo instructions with each notification, for example about how old the photo may be and whether your name and date must be on it. Follow the latest notice, and use Custom size if the numbers have changed.
-Q: Does the UPSC photo need a name and date?
-A: Some notifications ask for this. If yours does, write it on a paper slip in the photo or add it with an image editor before you resize.
-Q: Why is the photo square?
-A: UPSC sets the same smallest and largest limits for width and height, so a square picture always fits.
-Q: Can I use the same photo for NDA and CDS?
-A: Usually yes, because they use the same UPSC portal. Check the notice for each exam.
+SHORT: UPSC triple signature & photo
+CHECK: UPSC instructions for uploading photo and signature | https://upsconline.nic.in/candidate/resources/bzh30/login/upsc-candidates-portal/dist/assets/instruction-photo-signature-upload-upsc-CCLCIgId.pdf
+T: UPSC Triple Signature & Photo Resizer 2026 – Free
+D: UPSC needs three signatures in one JPG of 20 to 100 KB, 350 to 500 pixels, and a photo of 20 to 200 KB. Make both online for free. No upload.
+N: UPSC triple signature and photo resizer
+L: UPSC wants three signatures in one picture of 20 to 100 KB, and a photo of 20 to 200 KB. Both sizes are set.
+S: Sign three times, one below the other, on one plain white sheet in black ink.
+S: Take a photo of the sheet, add it here and put all three signatures in the frame.
+S: Download signature.jpg. Then choose Photo and do the same for photo.jpg.
+H: What UPSC asks for
+P: Signature: one JPG with exactly three signatures, one below the other with space between them, on plain white paper in black ink. The file must be 20 to 100 KB and 350 to 500 pixels, and be named signature. Files that don't fit are rejected. This tool saves 500 × 500 pixels.
+P: Photo: a colour JPG of 20 to 200 KB, named photo. Your face should fill about three quarters of the picture, in front of a plain white background, with both ears visible. UPSC gives no pixel size for the photo.
+Q: Can I use one signature three times?
+A: No. UPSC asks you to sign three times yourself. Don't copy one signature.
+Q: Does UPSC also take a live photo?
+A: Yes. You take it with a webcam or phone while you fill in the form. It has to match the photo you upload, so use a recent one.
+Q: Can I use the same files for NDA and CDS?
+A: The instructions cover the UPSC application form, which is used for its exams. Read the notice of your exam too, because some print other limits.
 
 ## neet-photo-resizer
 BASE: exam-photo-resizer
-SET: preset=neet
+SET: preset=neet&kind=photo
 FAMILY: exam
 SHORT: NEET photo & signature
-T: NEET Photo Resizer – Photo, Signature & Thumb, Free
-D: Resize your photo, signature and thumb impression for the NEET form online for free. The right KB limits are set for you. No upload, no sign-up.
+CHECK: NEET UG 2026 information bulletin, pages 21 and 22 | https://cdnbbsr.s3waas.gov.in/s37bc1ec1d9c3426357e69acd5bf320061/uploads/2026/02/202602231394640855.pdf
+T: NEET Photo, Signature & Thumb Resizer 2026 – Free
+D: NEET UG 2026 needs a photo of 10 to 200 KB, a signature of 10 to 100 KB and finger and thumb impressions of both hands. Resize all online for free.
 N: NEET photo, signature and thumb resizer
-L: NEET is already chosen. Prepare your photo, signature and thumb impression one after another.
-S: Add your photo. NEET is already chosen.
-S: Choose Photo, Signature or Thumb and place the frame.
-S: Download the JPG, then repeat for the next one.
-H: Sizes used for the NEET form
-P: Photo: 10 to 200 KB. Signature: 4 to 30 KB. Thumb impression: 10 to 200 KB. All are saved as JPG.
-P: NTA also asks for a postcard-size photo and finger impressions in some years. Read the information bulletin of your year and use Custom size for anything that isn't in the list.
-Q: Which background should the NEET photo have?
-A: White, with the face large and clear and both ears visible. Passport Photo Maker can change the background to white.
-Q: How do I scan my thumb impression?
-A: Press your thumb on an ink pad, then on white paper. Take a photo from straight above in good light and choose Thumb.
-Q: Can parents do this on a phone?
-A: Yes. The page works in a phone browser, and the photo can come straight from the camera.
+L: NEET UG needs a photo of 10 to 200 KB and a signature of 10 to 100 KB. The limits are already set.
+S: Add your photo and place the frame around your face.
+S: Download it, then choose Signature and add your signature.
+S: Choose Thumb for the picture with the fingers and thumbs of both hands.
+H: What the NEET UG 2026 bulletin asks for
+P: Photo: JPG, 10 to 200 KB, white background, with your face and ears filling about 80% of the picture. Signature: JPG, 10 to 100 KB. The bulletin gives no pixel size for either.
+P: Impressions: fingers and thumbs of the left and right hands, as one JPG. The bulletin prints two limits, 10 to 200 KB in the list and 50 to 300 KB in the notes. This tool aims for 50 to 200 KB, which fits both.
+Q: Does the NEET form take a live photo too?
+A: Yes. You take it with a webcam or phone while you fill in the form, in addition to the photo you upload.
+Q: How do I scan the finger and thumb impressions?
+A: Use an ink pad and press the fingers and thumbs of both hands on white paper. Take a photo from straight above in good light.
+Q: Will the size be the same for NEET 2027?
+A: It may change. Wait for the 2027 bulletin and compare the numbers. Choose Custom size if they are different.
 
 ## ibps-photo-resizer
 BASE: exam-photo-resizer
-SET: preset=ibps
+SET: preset=ibps&kind=photo
 FAMILY: exam
 SHORT: IBPS photo & signature
-T: IBPS Photo Resizer & Signature Resizer – Free Online
-D: Resize your photo, signature and thumb impression for IBPS PO, Clerk and RRB forms online for free. Pixels and KB are set for you. No upload.
-N: IBPS photo and signature resizer
-L: IBPS is already chosen. Add your photo, signature or thumb impression and download the right size.
-S: Add your picture. IBPS is already chosen.
-S: Choose Photo, Signature or Thumb and place the frame.
-S: Press Make it form-ready and download the JPG.
-H: Sizes used for IBPS forms
-P: Photo: 200 × 230 pixels, 20 to 50 KB. Signature: 140 × 60 pixels, 10 to 20 KB. Thumb impression: 240 × 240 pixels, 20 to 50 KB. SBI forms use the same sizes.
-P: IBPS also asks for a handwritten declaration, commonly 800 × 400 pixels and 50 to 100 KB. Choose Custom size for it and check the numbers in your notification.
+CHECK: IBPS CRP PO/MT XVI notification, June 2026 | https://www.ibps.in/wp-content/uploads/Detailed-Notification_CRP-PO-XVI_Final_V1_30.06.2026.pdf
+T: IBPS Photo, Signature & Declaration Resizer 2026 Free
+D: IBPS needs a 200 × 230 photo, 140 × 60 signature, thumb impression and handwritten declaration, each in its own KB range. Resize all four for free.
+N: IBPS photo, signature and declaration resizer
+L: All four IBPS pictures in the right size: photo, signature, left thumb impression and handwritten declaration.
+S: Add your photo. IBPS is already chosen.
+S: Download it, then choose Signature, Thumb and Declaration one after another.
+S: Upload the four JPGs to your form.
+H: What the IBPS PO 2026 notification asks for
+P: Photo: 200 × 230 pixels, 20 to 50 KB. Signature: 140 × 60 pixels, 10 to 20 KB, in black ink. Left thumb impression: 240 × 240 pixels, 20 to 50 KB. Handwritten declaration: 800 × 400 pixels, 50 to 100 KB. The files are saved at 200 DPI, as the notification prefers.
+P: The SBI PO 2026 advertisement gives the same sizes for all four pictures. Choose SBI in the list for those forms. Both forms also take a live photo through a webcam or phone while you fill in the form.
 Q: Can I sign in capital letters?
-A: No. IBPS notices say that a signature in capital letters isn't accepted.
-Q: Which pen should I use?
-A: Black ink on white paper. Clean up paper background then makes the paper fully white.
+A: No. IBPS doesn't accept a signature in capital letters. The declaration must not be in capitals either.
+Q: Who has to write the declaration?
+A: You, in your own handwriting and in English. If someone else writes it, or it's in another language, the application is treated as invalid.
 Q: Is this the official IBPS tool?
 A: No. MiThinkBot isn't connected with IBPS or any exam body. It only prepares your pictures.
 

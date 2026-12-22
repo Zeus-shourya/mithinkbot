@@ -489,6 +489,11 @@ class Handler(SimpleHTTPRequestHandler):
         self.wfile.write(body)
 
 
+class Server(ThreadingHTTPServer):
+    request_queue_size = 256  # the test runner opens many pages at once
+    daemon_threads = True
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--port", type=int, default=4431)
@@ -506,4 +511,4 @@ if __name__ == "__main__":
     print(f"  Admin page      : http://localhost:{a.port}/admin/   (admin key: {key})")
     mc = mail_config()
     print(f"  Reset emails    : {'sent from ' + mc['user'] if mc else 'NOT set up (codes print here) — see backend/SETUP.md'}")
-    ThreadingHTTPServer(("127.0.0.1", a.port), Handler).serve_forever()
+    Server(("127.0.0.1", a.port), Handler).serve_forever()
