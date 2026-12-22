@@ -1,0 +1,418 @@
+# Search content for the PDF tools. Read by build.py.
+# T title (brand is added when it fits) · D description · H heading · P paragraph · Q/A extra questions
+
+## jpg-to-pdf
+T: JPG to PDF Converter – Free Online, Merge Photos
+D: Convert JPG to PDF online for free. Merge many photos into one PDF, choose A4 or fit to photo, and drag to reorder. No sign-up, no watermark, no upload.
+H: Convert and merge JPG photos into one PDF
+P: Colleges, banks and job portals usually want one PDF, not ten loose photos. Add all your JPG pictures here, drag them into order and you get a single PDF with one photo on each page.
+P: A4 with a small margin suits printing and form uploads. Choose Fit image when the photo is already the right shape, such as a screenshot or a scanned card.
+Q: How do I convert JPG to PDF under 200 KB?
+A: Make the PDF here first, then open it in Compress PDF, choose Target size and type 200. If the photos are very large, choose fewer pages or shrink them with Resize Photo to KB before you start.
+Q: Can I turn a JPG into a PDF on my phone?
+A: Yes. Open this page in Chrome or Safari, choose photos from your gallery and download the PDF. You don't need an app.
+
+## pdf-to-jpg
+T: PDF to JPG Converter – High Quality, Free Online
+D: Convert PDF to JPG online in high quality for free. Choose 72, 150 or 300 DPI, export all pages or only some, and download them as a ZIP. No upload, no sign-up.
+H: High-quality JPG pictures from any PDF
+P: Turn each page into a picture you can post, send on WhatsApp or place in a presentation. 150 DPI is right for screens. 300 DPI gives about 2480 × 3508 pixels for an A4 page, which is sharp enough to print.
+P: Need only the photos inside the PDF, not the whole page? Use Extract Images from PDF instead.
+Q: How do I get a JPG under 100 KB from a PDF?
+A: Convert the page at 72 or 150 DPI, then run the picture through Resize Photo to KB and type 100. The tool finds the best quality that fits.
+Q: Why is my JPG blurry?
+A: The DPI was too low for the size you're viewing. Convert again at 300 DPI, or use PDF to PNG for pages with small text.
+
+## png-to-pdf
+T: PNG to PDF Converter – Free, No Quality Loss
+H: Turn PNG screenshots and designs into a PDF
+P: PNG files are placed in the PDF without being compressed again, so small text in screenshots stays sharp. Add several pictures to merge them into one document, or choose One per image to get a separate PDF for each.
+Q: Can I merge PNG and JPG files in one PDF?
+A: Yes. Add both kinds together, drag them into order and convert. They all go into the same PDF.
+Q: Why is my PDF so big?
+A: PNG keeps every pixel, so large screenshots make large files. Use Compress PDF afterwards, or convert the pictures to JPG first if a small file matters more.
+
+## pdf-to-png
+T: PDF to PNG Converter – High Quality, Free Online
+H: When to choose PNG instead of JPG
+P: PNG keeps edges clean, so it's the better choice for pages with text, tables, charts and line drawings. Choose 300 DPI for print or for zooming into details, and 150 DPI for slides and websites.
+P: For logos and plans that must stay sharp at any size, PDF to SVG gives you a vector file.
+Q: Can I convert only one page of a PDF to PNG?
+A: Yes. Type the page number, for example 3, in the Pages box. Ranges such as 1-4 also work.
+Q: How large will the pictures be?
+A: An A4 page is about 1240 × 1754 pixels at 150 DPI and 2480 × 3508 pixels at 300 DPI.
+
+## merge-pdf
+T: Merge PDF Files Online Free – Combine PDFs into One
+D: Merge PDF files into one PDF online for free. Drag to set the order and download in seconds. No sign-up, no watermark, and your files are never uploaded.
+H: Combine several PDFs into one file
+P: Put a marksheet, an ID proof and a form into one PDF for an application, join monthly statements, or build one report from many chapters. The pages are copied as they are, so nothing gets blurry.
+P: If your papers are photos as well as PDFs, convert the photos with JPG to PDF first, then merge everything here.
+Q: How do I merge a PDF and a JPG?
+A: Convert the photo with JPG to PDF, then add that PDF here with the others. Batch File Converter can also turn a mix of photos, Word files and text into one PDF in one go.
+Q: Can I merge only some pages of a PDF?
+A: Merge the files first, then open the result in Organize PDF and delete the pages you don't need. Or cut them out first with Split PDF.
+
+## split-pdf
+T: Split PDF Online Free – Separate or Extract Pages
+D: Split a PDF into multiple files online for free. Extract selected pages, split by range or every few pages. No size games, no sign-up, no upload.
+H: Four ways to split a PDF
+P: Cut by ranges when you know the pages, such as 1-5 and 6-20. Use every N pages for long scans where each form has the same number of pages. Single pages gives one file per page. Or click the pictures of the pages you want and save just those.
+Q: How do I split a PDF into two parts?
+A: Choose ranges and type both halves, for example 1-10, 11-20 for a 20-page file. You get two PDFs in a ZIP.
+Q: Can I split a large PDF?
+A: Yes, up to 250 MB for each file. The work happens on your device, so a computer handles very large files better than a phone.
+
+## compress-pdf
+T: Compress PDF to 200KB, 500KB or 1MB – Free Online
+D: Compress PDF online for free. Reduce PDF size to 100KB, 200KB, 500KB or 1MB for forms and email, with clear text. No sign-up, no watermark, no upload.
+H: Reduce PDF size to 100 KB, 200 KB, 500 KB or 1 MB
+P: Most portals state a limit. Choose Target size, type the limit in KB and the tool looks for the best quality that fits. For ordinary use, Recommended makes the file much smaller while the text stays sharp and selectable.
+P: Scans and phone photos shrink the most, because they are pictures. A PDF that only has text is already small, so there is little left to remove.
+Q: How can I compress a PDF without losing quality?
+A: Choose Light or Recommended. Text and drawings aren't touched, and only large pictures are saved again. Strong and Maximum save more space, but pictures get softer.
+Q: Why can't my PDF reach 100 KB?
+A: Every page needs some space to stay readable. A 20-page scan won't fit in 100 KB. Remove pages you don't need, split the file, or choose a higher limit if the form allows it.
+
+## edit-pdf
+T: Edit PDF Online Free – Add Text, Sign, No Sign-up
+D: Edit PDF online for free without sign-up. Add text, white-out, highlight, draw, insert images and sign, then download. No watermark and no upload.
+H: What you can change in a PDF
+P: Fill in a form that has no fillable boxes, correct a wrong date, add your photo or signature, highlight important lines or cover private details in a draft. Everything you add can be moved and resized until you save.
+P: White-out hides text on the page but doesn't delete it from the file. To remove private details for good, use Redact PDF.
+Q: Can I edit a PDF on my phone?
+A: Yes. The editor works in a phone browser, and you can sign with your finger. A computer is easier when you have a lot of text to place.
+Q: How do I edit the text of a whole document?
+A: Convert it with PDF to Word, change the text in Word or Google Docs and save it as a PDF again. Use this editor for small changes, notes and signatures.
+
+## rotate-pdf
+T: Rotate PDF Pages Online Free – Save Permanently
+H: Fix sideways and upside-down pages
+P: Scanners and phones often save pages in the wrong direction. Turn all of them at once, or only the pages that need it, and save. The new direction stays when you print the file or send it to someone.
+Q: How do I rotate just one page in a PDF?
+A: Each page picture has its own rotate button. Press it on the page you want to turn, leave the others and save.
+Q: Why does my PDF turn back after I rotate it in a reader?
+A: Many PDF readers only turn the view on your screen. This tool writes the new direction into the file, so it stays.
+
+## unlock-pdf
+T: Unlock PDF Online Free – Remove PDF Password
+D: Remove the password from a PDF online for free when you know it. Make bank statements, payslips and Aadhaar PDFs open without a password. No upload.
+H: Stop typing the password every time
+P: Bank statements, payslips and e-Aadhaar files open only with a password. If you know it, enter it once here and save a copy that opens directly, which makes it easier to print, merge or send to your accountant.
+P: PDFs that open normally but block printing or copying can be unlocked too, as long as you have the right to do so.
+Q: Can I unlock a PDF without the password?
+A: Only if it opens without one and just blocks printing or copying. If the file asks for a password to open, you need that password. We don't break passwords.
+Q: What is the password of my bank statement or e-Aadhaar PDF?
+A: The email or website that gave you the file explains it. It is often made from your name, date of birth or account number. Check the sender's instructions, because the rule is different for each one.
+
+## protect-pdf
+T: Protect PDF with Password Online – Free, AES-256
+D: Password protect a PDF online for free with AES-256. Lock the file, block printing, copying or editing. Your file and password never leave your device.
+H: Lock a PDF before you send it
+P: Use a password for salary slips, ID copies, contracts and medical reports that travel by email or WhatsApp. Anyone who gets the file needs the password to open it.
+P: Send the password in a different way from the file. For example, email the PDF and tell the person the password on the phone.
+Q: How do I stop people from editing or copying my PDF?
+A: Switch off Allow editing and Allow copying before you save. PDF readers follow these rules, but they are not as strong as the open password, so set that too for private files.
+Q: Which password should I choose?
+A: At least 10 characters with letters and numbers, and not your name or birth date. Write it down somewhere safe, because it can't be recovered.
+
+## add-watermark
+T: Add Watermark to PDF Online Free – Text or Logo
+H: Mark a PDF as Draft, Confidential or yours
+P: Add words such as DRAFT, CONFIDENTIAL or your company name, or place your logo on every page. Lower the opacity to 15 to 30% so that the text under it stays easy to read.
+Q: Can I add a watermark to all pages at once?
+A: Yes. It goes on every page unless you type page numbers in the Pages box.
+Q: Can someone remove the watermark?
+A: A person with the right software might be able to. For stronger protection, add the watermark and then lock the file with Protect PDF.
+
+## add-page-numbers
+T: Add Page Numbers to PDF Online Free
+D: Add page numbers to a PDF online for free. Choose the position, style such as Page 1 of 10, the start number and which pages to number. No upload.
+H: Number the pages of a report, thesis or file
+P: Page numbers help when a document is printed or discussed in a meeting. Pick the corner or the centre, choose a style such as Page 1 of 10 and set the first number.
+P: If you also need a title or a date at the top, use Add Header & Footer to PDF.
+Q: How do I add page numbers from a specific page?
+A: Type the pages you want to number, for example 3-50, and set the start number. The cover and the contents page stay clean.
+Q: Can I number several PDFs as one series?
+A: Use Bates Numbering. It continues the count from one file to the next.
+
+## organize-pdf
+T: Organize PDF Pages Online Free – Reorder & Delete
+H: Put PDF pages in the right order
+P: Pages scanned back to front, a missing blank page or one page twice: see all the pages as small pictures and fix them. Drag to move a page, or use its buttons to turn, copy or delete it.
+Q: How do I rearrange PDF pages for free?
+A: Open your PDF here, drag each page to its place and press Save. There is no watermark and no limit on how often you use it.
+Q: Can I add pages from another PDF?
+A: Join both files with Merge PDF first, then open the result here and move the pages where you want them.
+
+## delete-pdf-pages
+T: Delete Pages from PDF Online Free – No Sign-up
+H: Remove pages you don't want to share
+P: Take out an old cover, an empty sheet, an advert or a page with private details before you send the file. Click the pages, or type their numbers for long documents.
+Q: How do I delete pages from a PDF on my phone?
+A: Open the PDF here in your phone's browser, tap the bin on each page you don't need and save the new file.
+Q: Can the empty pages be found for me?
+A: Yes. Remove Blank Pages from PDF checks every page and marks the empty ones, which is quicker for long scans.
+
+## pdf-to-text
+T: PDF to Text Converter – Extract Text Free Online
+H: Copy all the text out of a PDF
+P: Get the plain words from a report, e-book chapter or notice without copying page by page. The text can go into an email, a translation tool or your notes.
+Q: How do I get text from a scanned PDF?
+A: A scan is a picture, so it needs text recognition. Use OCR Image to Text for the words only, or Searchable PDF to keep the page and make its text selectable.
+Q: Why are the columns mixed up?
+A: A text file has no layout, so pages with two columns or tables may read in a different order. PDF to Excel is better for tables.
+
+## edit-pdf-metadata
+T: PDF Metadata Editor – View, Change or Remove
+H: See and change what a PDF says about itself
+P: Every PDF can carry a title, an author, keywords and the name of the program that made it. Open the file to view these details, correct them or clear them all.
+Q: How do I check the metadata of a PDF online?
+A: Drop the file here. The title, author, subject, keywords and program are shown at once, and nothing is uploaded.
+Q: Can I clean Word and Excel files too?
+A: Yes, with Document Metadata Remover. It handles Word, Excel, PowerPoint and PDF files together.
+
+## text-to-pdf
+T: Text to PDF Converter – Free Online PDF Maker
+H: Make a PDF from typed or pasted text
+P: Write an application, save a long message or turn a .txt file into a page you can print. Choose the font, text size and margins, and page numbers are added for you.
+Q: How do I make a PDF by typing?
+A: Type in the box, choose A4 and press the button. You get a PDF that you can print or attach to an email.
+Q: Can I add bold text or headings?
+A: This tool keeps text plain. Use Markdown to PDF for headings, bold text, lists and tables.
+
+## crop-pdf
+T: Crop PDF Online Free – Trim Pages & Margins
+D: Crop PDF pages online for free. Trim white margins or keep one part of the page, such as a shipping label. Text stays sharp. No sign-up, no upload.
+H: Trim margins or cut out one part of a page
+P: Drag the frame over the part you want and everything outside it goes. It's handy for removing wide borders before reading on a phone, cutting off a scanned edge, or keeping only the label from a page that also has an invoice.
+Q: How do I crop a Flipkart or Meesho shipping label?
+A: Open the label PDF, drag the frame around the label, apply it to all pages and save. This works when the label is in the same place on every page.
+Q: Is the cropped part deleted?
+A: It's hidden, not erased, so someone with PDF software could bring it back. To remove private details for good, use Redact PDF.
+
+## change-pdf-page-size
+T: Change PDF Page Size to A4, A5 or Letter – Free
+D: Change PDF page size online for free. Convert Letter to A4, A4 to A5, or set your own size in mm. The content is scaled to fit and stays sharp.
+H: Convert Letter to A4, or A4 to A5
+P: Files from the US often use Letter paper (216 × 279 mm), which prints badly on A4 (210 × 297 mm). Pick the size you print on and every page is scaled to fit. You can also type a size in millimetres.
+Q: How do I convert a PDF from 8.5 × 11 to A4?
+A: Choose A4 and Fit inside. The whole page is scaled to the new paper, so nothing is cut off.
+Q: How do I change the orientation of a PDF?
+A: Choose Portrait or Landscape for the new pages. If the content itself is sideways, use Rotate PDF.
+
+## pdf-margin-adjuster
+T: Add Margin to PDF Online Free – Or Trim It
+D: Add margins to a PDF online for free, for printing, binding or notes. Set each side in mm, swap sides for double-sided prints, or cut wide borders away.
+H: Add white space for binding, notes or printing
+P: Text that runs to the edge gets cut by the printer or lost in the spine. Add 10 to 15 mm on the binding side and it stays readable. For double-sided printing, the space can swap sides on every second page.
+Q: How do I add margins to a PDF for printing?
+A: Choose Add, same page size, type 10 mm for each side and save. The content becomes a little smaller so that everything prints.
+Q: Can I add space on one side only?
+A: Yes. Each side has its own box. Type 40 mm on the right, for example, to leave room for handwritten notes.
+
+## n-up-pdf
+T: Print 2 or 4 PDF Pages Per Sheet – Free N-up Tool
+D: Put multiple PDF pages on one sheet online for free. Make 2, 4, 6, 9 or 16 pages per sheet with borders and gaps, and save paper when you print notes.
+H: Put multiple pages on one sheet
+P: Slides and lecture notes don't need a full sheet each. Two pages per sheet halves the paper, and four per sheet still reads well for most slides. Add thin borders so that the pages are easy to tell apart.
+Q: How do I print 2 pages per sheet in a PDF?
+A: Choose 2, keep Best fit and download. Then print the new file at 100% like any other PDF.
+Q: What if I want to fold it into a booklet?
+A: Use PDF Booklet Maker. It changes the page order so that the pages are right after folding.
+
+## pdf-booklet-maker
+T: PDF Booklet Maker – Free Online Booklet Printing
+H: Print a PDF as a folded booklet
+P: Make small books, programmes, prayer books or course notes at home. The pages are placed in pairs in the special order a booklet needs, so after you print, fold and staple, they read from first to last.
+Q: How do I print a booklet from a PDF?
+A: Download the file made here, print it on both sides with “flip on short edge”, put the sheets in a stack, fold them in the middle and staple.
+Q: How many pages can a booklet have?
+A: Any number, but very thick stacks don't fold well. About 60 pages on 15 sheets is a comfortable limit for normal paper.
+
+## pdf-header-footer
+T: Add Header and Footer to PDF Online – Free
+H: One header and footer on every page
+P: Put your company name at the top left, the date on the right and Page 2 of 10 at the bottom. Type it once and it appears on all pages. The codes {page}, {pages}, {date} and {file} fill themselves in.
+Q: Can I add a logo to the header?
+A: This tool adds text. To add a logo, use Add Watermark to PDF in image mode and place it at the top, or put a full letterhead behind the page with PDF Background Changer.
+Q: Will it cover my text?
+A: Only if the page has text near the edge. Add some space first with PDF Margin Adjuster if your pages are full.
+
+## pdf-background-changer
+T: Change PDF Background Color Online Free
+D: Change PDF background colour online for free. Add a soft tint, a brand colour or your letterhead behind every page, while the text stays selectable.
+H: Add a colour or letterhead behind your pages
+P: A light cream page is easier on the eyes than bright white, and a letterhead makes a plain document look official. The colour goes behind the content, so the text can still be selected and searched.
+Q: Can I change a black PDF background to white?
+A: This tool adds colour behind the page, so it can't remove a dark background that is already drawn in the file. If you want a cheaper print, try Grayscale PDF with Pure black & white and a higher brightness.
+Q: Can I use a picture as the background?
+A: Yes. Choose Picture / letterhead and pick a JPG or PNG with the same shape as your page.
+
+## bates-numbering
+T: Bates Numbering PDF Online Free – Stamp Many Files
+H: Number legal and audit papers in one run
+P: Add all the files of a case in order and set a prefix such as ABC-, the first number and the number of digits. Every page gets its own number, and the count continues across files.
+Q: How do I Bates stamp a PDF for free?
+A: Add your files, type the prefix, choose the corner and press the button. There is no page limit and no watermark.
+Q: Can I continue from an earlier set?
+A: Yes. If the last page was 000120, type 121 in Start at.
+
+## remove-blank-pages
+T: Remove Blank Pages from PDF Online Free
+D: Remove blank pages from a PDF automatically, online and free. Empty scanned pages are found even with dust or shadows, and you check them before saving.
+H: Find and delete empty pages automatically
+P: Double-sided scanning leaves a blank page behind every one-sided sheet. Each page is checked, the empty ones are marked in red, and you confirm before anything is removed.
+Q: Why was a blank page not found?
+A: It may have dust, a stamp or lines showing through from the other side. Choose Ignore specks and check again, or click the page yourself.
+Q: How do I remove the last blank page of a Word document?
+A: Save it as a PDF, open it here and remove the page. To fix the Word file itself, delete the empty lines or the page break at the end.
+
+## pdf-table-of-contents
+T: Add Table of Contents to PDF – Free, Clickable
+H: Give a long PDF a clickable contents page
+P: Reports, theses and manuals are easier to use with a contents page. Headings are found by their size and weight, and you can correct them, change the level or add your own. Each line links to its page.
+Q: How do I create a table of contents in a PDF?
+A: Drop your PDF, check the list of headings, choose the style and download. The new page goes at the start or after the cover.
+Q: Does it add bookmarks too?
+A: Yes, if you leave that option on. They appear in the side panel of PDF readers.
+
+## flatten-pdf
+T: Flatten PDF Online Free – Lock Forms & Comments
+H: What flattening a PDF does
+P: A filled form is made of layers: the page below and the boxes, ticks and signatures on top. Flattening joins them into one layer, so the answers can't be changed by accident and look the same in every app and printer.
+Q: Does flattening reduce quality?
+A: No. Text stays text and pictures stay as they are. Only the fields and comments become part of the page.
+Q: Can I flatten a PDF back into a form?
+A: No, so keep the original. You can always type on top of a flat page with Edit PDF.
+
+## repair-pdf
+T: Repair PDF Online Free – Fix Corrupted PDF Files
+H: Fix a PDF that won't open
+P: A file can break when a download stops, a pen drive is pulled out too early or an email cuts it short. The tool rebuilds the inner index and saves each page that can still be read, then tells you what it found.
+Q: How do I repair a corrupted PDF file?
+A: Add the file and press Repair PDF. Several methods are tried one after another. If one works, you can download the fixed copy.
+Q: What if the repair fails?
+A: Download the file again from where you got it, or ask the sender for a new copy. If the file is only a few KB, it probably has nothing left to save.
+
+## grayscale-pdf
+T: Convert PDF to Black and White – Free Online
+D: Convert a colour PDF to black and white or grayscale online for free. Save printer ink, clean up scans and meet portal rules. No sign-up, no upload.
+H: Turn a colour PDF into black and white
+P: Many print shops charge more for colour, and some courts and portals accept only black and white. Grayscale keeps soft shades for photos. Pure black & white is best for text, stamps and scanned papers.
+Q: How do I remove the grey background from a scanned PDF?
+A: Choose Pure black & white and move Brightness up a little. Light grey turns white, and the writing stays dark.
+Q: Will the file get smaller?
+A: Scans usually get smaller, most of all in pure black and white. A PDF with only text can get bigger, because each page is saved as a picture.
+
+## compare-pdf
+T: Compare PDF Files Online Free – See the Changes
+H: Find the difference between two PDFs
+P: Check what changed in a contract, price list or policy before you sign. Added words appear in one colour and removed words in another, and changes in the look are marked on the page itself.
+Q: How do I compare two PDF files side by side?
+A: Add the old file first and the new one second, choose Text and look, and read the results on screen. You can save a report for your records.
+Q: Can I compare a PDF with a Word file?
+A: Convert the Word file with Word to PDF and compare both PDFs by look, or turn the PDF into Word and use Compare Word Files.
+
+## redact-pdf
+T: Redact PDF Online Free – Black Out Text for Good
+D: Redact PDF online for free. Black out names, Aadhaar and account numbers permanently. The text is removed, not just covered. No sign-up, no upload.
+H: Really remove private details from a PDF
+P: A black box drawn in an ordinary editor only covers the text, and anyone can copy what is under it. Here, the marked pages are redrawn without that text, so the details are gone from the file.
+P: Use it for Aadhaar and PAN numbers, addresses, account numbers and names before you share a document.
+Q: How do I hide my Aadhaar number in a PDF?
+A: Drag a box over the first eight digits, or search for the number, then save. Check the new file before you send it.
+Q: Can I redact the same word on every page?
+A: Yes. Type it in Find words to black out and every match is marked. This needs real text, so run a scan through Searchable PDF first or draw the boxes yourself.
+
+## searchable-pdf
+T: OCR PDF Online Free – Make a Scanned PDF Searchable
+D: OCR a scanned PDF online for free and make it searchable. Works with Hindi, English and more. The page looks the same, but you can select and copy text.
+H: Turn a scan into a PDF you can search
+P: A scanned page is only a photo, so Ctrl+F finds nothing. OCR reads the words and puts them behind the picture as hidden text. You can then search, select and copy, while the page looks just as before.
+Q: How do I convert a scanned PDF to Word?
+A: Make it searchable here first, then open the result in PDF to Word. Check the text afterwards, because OCR can misread unclear letters.
+Q: Can it read Hindi and English on the same page?
+A: Yes. Choose Hindi as the document language and English as the second language.
+
+## extract-images-from-pdf
+T: Extract Images from PDF Online Free – Full Quality
+H: Save the pictures inside a PDF
+P: Get the original photos from a catalogue, brochure or report at the size they were placed in the file, without taking screenshots. Repeated logos and tiny icons can be skipped.
+Q: How do I extract pictures without losing quality?
+A: Choose PNG. The pictures are saved at their full size and aren't compressed again.
+Q: Why were no images found?
+A: The drawings may be made of lines instead of pictures. Save the page with PDF to PNG or PDF to SVG.
+
+## pdf-to-long-image
+T: PDF to Long Image – Join All Pages in One JPG
+H: Share a whole PDF as one tall picture
+P: Some people can't open a PDF in a chat, but everyone can open a picture. All pages are joined from top to bottom, so the reader just scrolls. It works well for menus, notices, price lists and invitations.
+Q: How do I convert a PDF to one single image?
+A: Add the PDF, keep 1080 px for phones and press the button. Short documents come back as one picture.
+Q: Which format is better for WhatsApp?
+A: JPG, because it's smaller. Send it as a document if you want WhatsApp to keep the full quality.
+
+## pdf-to-powerpoint
+T: PDF to PPT Converter – Free Online, Editable PPTX
+D: Convert PDF to PPT online for free. Get an editable PPTX with real text boxes, or slides that look exactly like the pages. No sign-up, no upload.
+H: Turn a PDF into PowerPoint slides
+P: Choose Editable text when you want to change words on the slides. Choose Exact picture when the design matters more than editing, for example for a finished brochure.
+Q: Can I open the file in Google Slides?
+A: Yes. Upload the .pptx to Google Drive and open it with Google Slides.
+Q: What about a scanned PDF?
+A: Its pages become picture slides. For editable text, run Searchable PDF first.
+
+## html-to-pdf
+T: HTML to PDF Converter – Free Online, With CSS
+H: Make a PDF from HTML code
+P: Turn an invoice template, an email design or a saved web page into a PDF. The CSS in the file is used, so colours, tables and fonts look right, and you choose the paper and margins.
+Q: How do I save a web page as a PDF?
+A: Open the page in your browser, press Ctrl+S to save it and add the saved .html file here. For a quick copy you can also press Ctrl+P and choose Save as PDF.
+Q: Why are some pictures missing?
+A: Pictures stored on another website may not allow this. Put them inside the HTML as embedded pictures to be sure.
+
+## markdown-to-pdf
+T: Markdown to PDF Converter – Free Online (MD to PDF)
+H: Convert .md files into a clean PDF
+P: Share a README, meeting notes or documentation with people who don't read Markdown. Headings, tables, code blocks and task lists are styled for you, with four looks to choose from.
+Q: How do I convert an MD file to PDF?
+A: Open the .md file or paste its text, choose a style and press the button.
+Q: Does it support Mermaid diagrams or LaTeX formulas?
+A: No. They appear as code. Add them as pictures instead.
+
+## pdf-to-html
+T: PDF to HTML Converter – Free Online, One File
+H: Put the content of a PDF on a web page
+P: Looks like the PDF gives an exact copy, which suits forms and brochures. Simple text page gives normal paragraphs that fit a phone screen and are easier to edit.
+Q: Can I edit the HTML afterwards?
+A: Yes, in any code editor. The simple version is much easier to change, because each paragraph is one piece of text.
+Q: Is the page good for Google search?
+A: Choose the simple text page. Real paragraphs and headings are easier for search engines and phones to read than an exact copy.
+
+## pdf-to-svg
+T: PDF to SVG Converter – Free Online Vector Files
+H: Get sharp vectors for logos, plans and laser cutting
+P: An SVG stays sharp at any size, so it's the right format for logos, floor plans, icons and cutting machines. Each PDF page becomes its own SVG with separate shapes and text.
+Q: Can I use the SVG in Canva, Figma or Inkscape?
+A: Yes. All three open SVG files. Very complex drawings may take a moment to load.
+Q: Will a photo turn into a vector?
+A: No. Photos and scans stay pictures inside the SVG. Only shapes and text that were already vectors in the PDF stay sharp.
+
+## pdf-to-tiff
+T: PDF to TIFF Converter – 300 DPI, Free Online
+H: Make TIFF files for fax, court and archives
+P: Create one TIFF with all pages or a separate file for each page. Black and white at 200 or 300 DPI is the usual choice for fax and official systems. Colour is better for photos.
+Q: How do I convert a PDF to TIFF without losing quality?
+A: Choose 300 DPI and Colour. The TIFF is saved with lossless compression.
+Q: Can I make a 600 DPI TIFF?
+A: No, 300 DPI is the highest setting here. It's enough for nearly all printing and archive needs.
+
+## tiff-to-pdf
+T: TIFF to PDF Converter – Free, Multi-Page TIF
+H: Open TIFF scans anywhere as a PDF
+P: Many phones can't open TIFF files from scanners and fax machines. Convert them to PDF, with all the pages of a multi-page TIFF in the right order, or merge several files into one PDF.
+Q: How do I merge TIFF files into one PDF?
+A: Add all the files, drag them into order, keep One combined PDF and press the button.
+Q: What is the difference between TIF and TIFF?
+A: None. They are two spellings of the same format, and both work here.

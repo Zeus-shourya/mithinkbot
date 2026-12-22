@@ -85,6 +85,7 @@
         case "update_profile": if (!me) throw new Error("Please log in again."); Object.assign(me, { name: p.name, role: p.role, org: p.org, phone: p.phone }); L.save(db); return { ok: true, user: L.pub(me) };
         case "history": if (!me) throw new Error("Please log in again."); return { ok: true, items: db.events.filter((e) => e.email === me.email).slice(-200).reverse() };
         case "event": db.events.push(Object.assign({ time: now, email: me ? me.email : "" }, p, { token: undefined })); if (db.events.length > 2000) db.events.splice(0, db.events.length - 2000); L.save(db); return { ok: true };
+        case "stats": return { ok: true, docs: db.events.filter((e) => e.ok).reduce((a, e) => a + Math.max(1, e.files || 0), 0) };
         case "contact": db.contact.push(Object.assign({ time: now }, p)); L.save(db); return { ok: true };
         case "newsletter": db.newsletter.push({ time: now, email: p.email }); L.save(db); return { ok: true };
         case "reset_request": throw Object.assign(new Error("Password reset needs the online backend. Please contact us from your registered email."), { noBackend: true });
@@ -147,8 +148,39 @@
   /* tool usage logging (called by workspace.js) — no file names or contents */
   YP.logUsage = function (data) {
     if (CFG.LOG_TOOL_USAGE === false) return;
-    YP.api("event", data).catch(() => {});
+    YP.api("event", data).then((r) => { if (data.ok) showDocs(r.docs); }).catch(() => {});
   };
+
+  /* ---------- live counter: how many documents have been done on the site ----------
+     A real number from the usage sheet. Tool pages and the footer show it from 100 on. */
+  function showDocs(n) {
+    n = +n; if (!(n > 0)) return;
+    YP.store.set("docs", { n, t: Date.now() });
+    document.querySelectorAll("[data-docs]").forEach((el) => {
+      const from = +el.dataset.n || 0; el.dataset.n = n;
+      const home = el.closest("[data-docs-home]"), row = el.closest("[data-docs-row]");
+      if (home) home.hidden = false; if (row) row.hidden = n < 100;
+      if (from === n) return;
+      const t0 = performance.now(), start = from && n - from < 200 ? from : Math.max(0, n - 60), quiet = matchMedia("(prefers-reduced-motion: reduce)").matches || document.hidden;
+      (function step(t) { const p = quiet ? 1 : Math.min(1, (t - t0) / 900); el.textContent = Math.round(start + (n - start) * (1 - Math.pow(1 - p, 3))).toLocaleString("en-IN"); if (p < 1) requestAnimationFrame(step); })(t0);
+    });
+  }
+  YP.docs = async function () {
+    if (!document.querySelector("[data-docs]")) return;
+    try {
+      let r;
+      if (BACKEND.kind === "local") r = await L.call("stats", {});
+      else { const res = await fetch(BACKEND.url + "?action=stats"); r = await res.json(); }
+      if (r.ok) showDocs(r.docs);
+    } catch (e) { /* the last known number stays */ }
+  };
+  (function () {
+    const last = YP.store.get("docs", null), home = document.querySelector("[data-docs-home]");
+    if (last) showDocs(last.n);
+    if (last && !home && Date.now() - last.t < 6e5) return; // tool pages: ask at most every 10 minutes
+    (window.requestIdleCallback || setTimeout)(() => YP.docs(), { timeout: 2500 });
+    if (home) setInterval(() => { if (!document.hidden) YP.docs(); }, 60000);
+  })();
 
   /* ---------- header slot ---------- */
   function initials(n) { return (n || "?").split(/\s+/).map((w) => w[0]).slice(0, 2).join("").toUpperCase(); }

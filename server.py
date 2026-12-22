@@ -254,6 +254,11 @@ def admin_key():
         return json.load(f)["adminKey"]
 
 
+def docs_done(db):
+    """Documents done so far: files of every successful run (same rule as the Google Sheets backend)."""
+    return sum(max(1, int(r[4] or 0)) for r in db["rows"]["ToolUsage"] if r[9] == "ok")
+
+
 def handle(p):
     action = p.get("action")
     with LOCK:
@@ -339,7 +344,7 @@ def handle(p):
             db["rows"]["ToolUsage"].append([t, me["email"] if me else "", vid, clean(p.get("tool"), 40), int(p.get("files") or 0), kb(p.get("inBytes")),
                                             kb(p.get("outBytes")), round((p.get("ms") or 0) / 1000, 2), dev, "ok" if p.get("ok") else "error: " + clean(p.get("error"), 160)])
             save(db)
-            return {"ok": True}
+            return {"ok": True, "docs": docs_done(db)}
 
         if action == "contact":
             email = clean(p.get("email"), 120)
@@ -437,6 +442,15 @@ class Handler(SimpleHTTPRequestHandler):
             self.send_response(200)
             self.send_header("Content-Type", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
             self.send_header("Content-Disposition", 'attachment; filename="MiThinkBot-Data.xlsx"')
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+            return
+        if u.path == "/api" and (parse_qs(u.query).get("action") or [""])[0] == "stats":
+            with LOCK:
+                body = json.dumps({"ok": True, "docs": docs_done(load())}).encode()
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
             self.send_header("Content-Length", str(len(body)))
             self.end_headers()
             self.wfile.write(body)

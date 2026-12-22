@@ -1,0 +1,129 @@
+# Category pages. N = main heading · L = lead text · the rest as in 1-pdf.txt. URL = the PATH line.
+
+## pdf
+PATH: pdf-tools
+T: Free PDF Tools Online – Merge, Compress, Edit & OCR
+D: Free online PDF tools: merge, split, compress, edit, sign, redact, OCR and more. No sign-up, no watermark, and your files are never uploaded.
+N: Free PDF tools online
+L: Merge, compress, edit, sign, redact and convert PDFs. Everything runs on your own device, so private papers stay private.
+H: Which PDF tool do I need?
+P: Is the file too big for a form or an email? Use Compress PDF. Do you have several files and need one? Use Merge PDF. If a page is in the wrong place or upside down, Organize PDF fixes the order, the direction and extra pages in one screen.
+P: For a scan that can't be searched or copied, use Searchable PDF. To hide an Aadhaar or account number for good, use Redact PDF, because a box drawn in a normal editor can be removed again.
+Q: Are these PDF tools really free?
+A: Yes. All of them are free, with no watermark, no daily limit and no sign-up.
+Q: Is it safe to use bank statements and ID papers here?
+A: Yes. The files are opened inside your browser and are never sent to a server.
+Q: Do the PDF tools work on a phone?
+A: Yes, in Chrome, Safari and other modern browsers. Very large files are faster on a computer.
+
+## word
+PATH: word-tools
+T: Free Word Tools Online – Merge, Convert & Compress DOCX
+D: Free online Word tools: convert Word to PDF, JPG or text, merge and split DOCX files, compare two drafts and shrink large documents. No upload.
+N: Free Word document tools
+L: Convert, merge, split, compare and compress .docx files without Microsoft Word.
+H: Work with Word files without installing Word
+P: You can open, convert and join .docx files on any phone or computer. Merge Word Files keeps the formatting of each document, and Compare Word Files shows each changed word when nobody used Track Changes.
+P: Old .doc files aren't supported. Open them in Word or Google Docs and save them as .docx first.
+Q: Can I turn a PDF back into Word?
+A: Yes. PDF to Word rebuilds the paragraphs and headings as text you can edit.
+Q: How do I make a Word file smaller?
+A: Use Compress Word File. It makes the pictures inside the document smaller and leaves the text alone.
+Q: Are my documents uploaded?
+A: No. They are read and changed in your browser.
+
+## excel
+PATH: excel-tools
+T: Free Excel Tools Online – Merge, Split, Clean & Convert
+D: Free online Excel tools: merge files into one sheet, split by column, remove duplicates, compare two files, clean data and convert to CSV or JSON.
+N: Free Excel tools online
+L: Merge, split, clean, compare and convert spreadsheets without macros or formulas.
+H: Finish spreadsheet jobs in a minute
+P: Some jobs in Excel need macros or hours of copying: joining thirty branch files, making one file for each salesperson, or finding what changed between two price lists. These tools do that in one step and work with .xlsx, .xls and .csv files.
+P: If your formulas give wrong answers, try Excel Data Cleaner first. Hidden spaces and numbers saved as text are the usual reasons.
+Q: How do I combine many Excel files into one sheet?
+A: Use Merge Excel Files and choose Stack rows in one sheet. Columns with the same heading are matched.
+Q: Do I need Microsoft Excel?
+A: No. The tools work in your browser, and the results open in Excel, Google Sheets and LibreOffice.
+Q: Are formulas kept?
+A: Some tools turn formulas into values so that nothing breaks when a sheet is moved. Each tool tells you when it does this.
+
+## ppt
+PATH: powerpoint-tools
+T: Free PowerPoint Tools – Merge, Split & Compress PPT
+D: Free online PowerPoint tools: merge PPT files, split slides, compress large presentations, rearrange slides and take out text or images. No upload.
+N: Free PowerPoint tools online
+L: Merge, split, compress and rearrange .pptx presentations without PowerPoint.
+H: Fix a presentation without PowerPoint
+P: Join the slides of your group, cut a long course into lessons or get a 90 MB deck small enough for email. Designs, animations and speaker notes stay as they were.
+P: We don't offer PowerPoint to PDF, because slides can lose bullets and move text when a browser draws them. In PowerPoint or Google Slides, use Save as PDF for an exact copy.
+Q: Can I convert a PDF into PowerPoint?
+A: Yes. PDF to PowerPoint makes slides with text you can edit, or exact pictures of the pages.
+Q: Do old .ppt files work?
+A: No. Open the file in PowerPoint or Google Slides and save it as .pptx.
+Q: Are animations kept when I merge or split?
+A: Yes. The slides are moved as they are.
+
+## image
+PATH: image-tools
+T: Free Image Tools – Compress, Resize to KB, Remove BG
+D: Free online image tools: compress photos, resize to 20KB or 50KB, make passport photos, remove backgrounds and convert HEIC, PNG and JPG. No upload.
+N: Free image tools online
+L: Compress, resize, crop and convert photos, and get them ready for exam forms, passports and websites.
+H: Photos in the exact size a form asks for
+P: Job, exam and government forms are strict about KB and pixels. Exam Photo & Signature Resizer has the common sizes for SSC, UPSC, IBPS, NEET and Railway forms built in. For any other form, Resize Photo to KB takes the exact limit you type.
+P: For photos of people, Passport Photo Maker sets the official size and a white background, and makes a sheet you can print at a photo shop.
+Q: How do I resize a photo to 20 KB or 50 KB?
+A: Open Resize Photo to KB, type the limit and add your photo. The tool finds the best quality that fits.
+Q: Are my photos uploaded?
+A: No. Even the AI background remover runs on your device.
+Q: Which format should I use?
+A: JPG for photos and forms, PNG for logos and pictures with a transparent background, and WebP for websites.
+
+## business
+PATH: business-document-maker
+T: Free Business Document Maker – Bills, Slips & Letters
+D: Make invoices, quotations, salary slips, rent receipts, challans, certificates and ID cards online for free. GST ready, PDF download, no login.
+N: Free office document maker
+L: Make invoices, quotations, salary slips, receipts, certificates and more. Fill in a form, see it live and download the PDF.
+H: The right paper for each step of a sale
+P: Start with a quotation. When the customer agrees, they may send you a purchase order, and you can ask for an advance with a proforma invoice. Send the goods with a delivery challan, bill them with a tax invoice and give a payment receipt when the money arrives.
+P: Your business name, address, GSTIN, logo and signature are remembered in your browser, so the next document takes less than a minute.
+Q: Do I need to log in to download the PDF?
+A: No. There is no login, no watermark and no limit on the number of documents.
+Q: Are the documents ready for GST?
+A: Invoices, quotations, orders and notes work out CGST + SGST or IGST. Your accountant should confirm what your business needs.
+Q: Where are my customer details stored?
+A: Only in your own browser. They aren't sent to us.
+
+## text
+PATH: text-tools
+T: Free Text Tools – Word Counter, Case Converter & More
+D: Free online text tools: count words, change case, remove duplicate lines, find and replace text, and write amounts in words in Indian rupees.
+N: Free text tools online
+L: Count, clean and change text in English, Hindi and other languages while you type.
+H: Clean up text before you send it
+P: Text copied from PDFs, websites and chats often has broken lines, double spaces and repeated entries. Paste it here and repair it in a few clicks. The result can be copied or saved as a file.
+P: For cheques and bills, Amount to Words writes any number in lakh and crore style.
+Q: Is my text saved anywhere?
+A: No. It stays in your browser and is never sent to us.
+Q: Do the tools work with Hindi?
+A: Yes. Word counting, find and replace and removing duplicates all work with Hindi and other Indian scripts.
+Q: Is there a length limit?
+A: There is no fixed limit. Even a full book chapter works on a normal phone.
+
+## files
+PATH: file-tools
+T: Free File Tools – ZIP, Unzip, Rename & Convert Files
+D: Free online file tools: create, open and lock ZIP files, rename files in bulk, find duplicates and convert mixed files to PDF. No upload.
+N: Free file tools online
+L: Zip, unzip, rename, check and convert files on your phone or computer, without installing anything.
+H: Put your files in order
+P: Pack a folder into one ZIP, open a ZIP that your phone can't, or give 300 photos clear names. Duplicate File Finder compares the content of files, so it finds copies even when they have different names.
+P: To hand in Word, Excel and photo files as one document, Batch File Converter turns the mix into a single PDF.
+Q: Can a website read my folders?
+A: Only the files or the folder you choose, and only while the page is open. Nothing is uploaded.
+Q: Can I open RAR or 7z files?
+A: No, only ZIP files. Use 7-Zip on Windows or an app on your phone for the others.
+Q: Is there a limit on file size?
+A: Most tools take up to 250 MB for each file. Your device's memory sets the real limit.

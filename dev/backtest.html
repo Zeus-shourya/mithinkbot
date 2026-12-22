@@ -46,8 +46,8 @@ const t = (name, fn, opts = {}) => S.push({ name, fn, ...opts });
 const PAGES = ["", "about/", "contact/", "privacy/", "terms/", "account/", "admin/"];
 t("All pages: SEO basics, no JS errors, no mobile overflow", async () => {
   const tools = (await fetch("/assets/js/registry.js").then((r) => r.text())).match(/"slug": ?"[^"]+"/g).map((s) => s.match(/"([^"]+)"$/)[1] + "/");
-  const bad = [];
-  for (const p of PAGES.concat(tools)) {
+  const bad = [], all = [...new Set(PAGES.concat(tools, (await fetch("/sitemap.xml").then((r) => r.text())).match(/<loc>[^<]+/g).map((u) => u.replace(/<loc>https?:\/\/[^/]+\//, ""))))];
+  for (const p of all) {
     const w = await open("/" + p, 375);
     const d = w.document;
     const issues = [];
@@ -63,7 +63,7 @@ t("All pages: SEO basics, no JS errors, no mobile overflow", async () => {
     if (issues.length) bad.push("/" + p + " → " + issues.join(", "));
   }
   ok(!bad.length, bad.join("\n"));
-  return (PAGES.length + tools.length) + " pages clean";
+  return all.length + " pages clean";
 });
 
 const pdfInfo = async (w, blob, pw) => w.T.pdfInfo(blob, pw);

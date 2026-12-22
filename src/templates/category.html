@@ -1,0 +1,29 @@
+{{> head}}
+{{> header}}
+<main id="main" class="cat-{{cat}}">
+  <section class="page-hero">
+    <div class="container">
+      <nav class="crumbs" aria-label="Breadcrumb" style="justify-content:center"><a href="{{home}}">Home</a><span>/</span><span aria-current="page">{{cat_label}}</span></nav>
+      <h1>{{h1}}</h1>
+      <p class="lead">{{lead}}</p>
+      {{sizes_html}}
+    </div>
+  </section>
+  <section class="section" style="padding-top:10px">
+    <div class="container">
+      <section class="at-sec"><h2>{{all_label}} <span class="count">{{count}}</span></h2><div class="at-grid">{{items}}</div></section>
+      {{also_html}}
+    </div>
+  </section>
+  <section class="section tint">
+    <div class="container"><div class="seo-grid" style="margin-top:0">
+      <div class="about-tool prose" style="margin-top:0">{{about_html}}</div>
+      <div><h2>Questions, answered</h2><div class="faq-list">{{faq_html}}</div></div>
+    </div></div>
+  </section>
+  <section class="section"><div class="container"><div class="section-head"><h2>Other tools</h2></div><div class="quick-chips">{{other_cats}}<a class="chip" href="{{root}}all-tools/">All tools</a></div></div></section>
+</main>
+{{> footer}}
+{{> scripts}}
+</body>
+</html>

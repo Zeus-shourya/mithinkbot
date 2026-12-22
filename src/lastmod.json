@@ -1,0 +1,662 @@
+{
+"about/": [
+"f888830edaf0",
+"2026-12-22"
+],
+"all-tools/": [
+"ffaf644226d5",
+"2026-12-22"
+],
+"contact/": [
+"a9fd8b5c83ea",
+"2026-12-22"
+],
+"": [
+"b8b042c3f89b",
+"2026-12-22"
+],
+"privacy/": [
+"db2b3f6c2da9",
+"2026-12-22"
+],
+"terms/": [
+"0638fc0d888c",
+"2026-12-22"
+],
+"pdf-tools/": [
+"214b38314a57",
+"2026-12-22"
+],
+"word-tools/": [
+"6c7f97ef06a2",
+"2026-12-22"
+],
+"excel-tools/": [
+"bdecc77aa9a1",
+"2026-12-22"
+],
+"powerpoint-tools/": [
+"19c713709518",
+"2026-12-22"
+],
+"image-tools/": [
+"2da957aec78f",
+"2026-12-22"
+],
+"business-document-maker/": [
+"6405a1bc0a49",
+"2026-12-22"
+],
+"text-tools/": [
+"c65d24b2877c",
+"2026-12-22"
+],
+"file-tools/": [
+"8ec540d47d91",
+"2026-12-22"
+],
+"jpg-to-pdf/": [
+"fddd2df143e7",
+"2026-12-22"
+],
+"pdf-to-jpg/": [
+"2f82664780b6",
+"2026-12-22"
+],
+"png-to-pdf/": [
+"f20fc4e0ed07",
+"2026-12-22"
+],
+"pdf-to-png/": [
+"dd79b218e575",
+"2026-12-22"
+],
+"merge-pdf/": [
+"f5823bdd925c",
+"2026-12-22"
+],
+"split-pdf/": [
+"7a7fffadbce1",
+"2026-12-22"
+],
+"compress-pdf/": [
+"a8c780e83e6a",
+"2026-12-22"
+],
+"edit-pdf/": [
+"546771a87d31",
+"2026-12-22"
+],
+"rotate-pdf/": [
+"af2d75f2d5ac",
+"2026-12-22"
+],
+"unlock-pdf/": [
+"91f6b58dce1d",
+"2026-12-22"
+],
+"protect-pdf/": [
+"5510ffe9a31c",
+"2026-12-22"
+],
+"add-watermark/": [
+"515676d0bcc4",
+"2026-12-22"
+],
+"add-page-numbers/": [
+"6658aa9907f6",
+"2026-12-22"
+],
+"word-to-pdf/": [
+"ac32147fdad0",
+"2026-12-22"
+],
+"pdf-to-word/": [
+"ea72666b3569",
+"2026-12-22"
+],
+"excel-to-pdf/": [
+"d6415c68ef60",
+"2026-12-22"
+],
+"pdf-to-excel/": [
+"4453bbc6011f",
+"2026-12-22"
+],
+"image-compressor/": [
+"90db81078c06",
+"2026-12-22"
+],
+"image-resizer/": [
+"059892d0f378",
+"2026-12-22"
+],
+"image-cropper/": [
+"0bf912974dfc",
+"2026-12-22"
+],
+"jpg-to-png/": [
+"cc5ac0d0defc",
+"2026-12-22"
+],
+"png-to-jpg/": [
+"ddb11fa05322",
+"2026-12-22"
+],
+"background-remover/": [
+"9139074f3ecf",
+"2026-12-22"
+],
+"passport-photo-maker/": [
+"946429e2c86c",
+"2026-12-22"
+],
+"ocr-image-to-text/": [
+"f03e84e71b57",
+"2026-12-22"
+],
+"organize-pdf/": [
+"0fdc4784f744",
+"2026-12-22"
+],
+"delete-pdf-pages/": [
+"59843a401fc6",
+"2026-12-22"
+],
+"pdf-to-text/": [
+"c6f2dd378cbb",
+"2026-12-22"
+],
+"edit-pdf-metadata/": [
+"880a8e3a4a12",
+"2026-12-22"
+],
+"text-to-pdf/": [
+"88797037fbba",
+"2026-12-22"
+],
+"image-converter/": [
+"c70d0873e82e",
+"2026-12-22"
+],
+"heic-to-jpg/": [
+"2bb616d25162",
+"2026-12-22"
+],
+"rotate-image/": [
+"0aa302060cab",
+"2026-12-22"
+],
+"watermark-image/": [
+"f4cc2a4c3d55",
+"2026-12-22"
+],
+"remove-exif/": [
+"fceb3147e3c6",
+"2026-12-22"
+],
+"qr-code-generator/": [
+"47dc255cd1e4",
+"2026-12-22"
+],
+"invoice-generator/": [
+"8d10f05b5e82",
+"2026-12-22"
+],
+"compress-image-to-kb/": [
+"c95a76ff731b",
+"2026-12-22"
+],
+"exam-photo-resizer/": [
+"5a7e7496b46b",
+"2026-12-22"
+],
+"document-scanner/": [
+"87c317f608b5",
+"2026-12-22"
+],
+"signature-maker/": [
+"659021ae29aa",
+"2026-12-22"
+],
+"resume-builder/": [
+"b874077957d1",
+"2026-12-22"
+],
+"crop-pdf/": [
+"163823453c99",
+"2026-12-22"
+],
+"change-pdf-page-size/": [
+"7e927f14ba8e",
+"2026-12-22"
+],
+"pdf-margin-adjuster/": [
+"9d07c61b66a3",
+"2026-12-22"
+],
+"n-up-pdf/": [
+"cbc46d9e8ca8",
+"2026-12-22"
+],
+"pdf-booklet-maker/": [
+"89e3c86e7351",
+"2026-12-22"
+],
+"pdf-header-footer/": [
+"3b3fa8b0568e",
+"2026-12-22"
+],
+"pdf-background-changer/": [
+"0a95f40f22dd",
+"2026-12-22"
+],
+"bates-numbering/": [
+"9138a871020e",
+"2026-12-22"
+],
+"remove-blank-pages/": [
+"2414234c609a",
+"2026-12-22"
+],
+"pdf-table-of-contents/": [
+"d584f495baf1",
+"2026-12-22"
+],
+"flatten-pdf/": [
+"3c01209efbf9",
+"2026-12-22"
+],
+"repair-pdf/": [
+"257718977a2a",
+"2026-12-22"
+],
+"grayscale-pdf/": [
+"cda3955d8418",
+"2026-12-22"
+],
+"compare-pdf/": [
+"aadf021459b7",
+"2026-12-22"
+],
+"redact-pdf/": [
+"bc0e63a748b1",
+"2026-12-22"
+],
+"searchable-pdf/": [
+"88c11f60563a",
+"2026-12-22"
+],
+"extract-images-from-pdf/": [
+"95525e841f21",
+"2026-12-22"
+],
+"pdf-to-long-image/": [
+"5d9500c829d6",
+"2026-12-22"
+],
+"pdf-to-powerpoint/": [
+"27276d4267d8",
+"2026-12-22"
+],
+"html-to-pdf/": [
+"2285acff2835",
+"2026-12-22"
+],
+"markdown-to-pdf/": [
+"27ff0ccba640",
+"2026-12-22"
+],
+"pdf-to-html/": [
+"6246bdab2443",
+"2026-12-22"
+],
+"pdf-to-svg/": [
+"df1afe4ee284",
+"2026-12-22"
+],
+"pdf-to-tiff/": [
+"94ae7bce916d",
+"2026-12-22"
+],
+"tiff-to-pdf/": [
+"d828dc90aa64",
+"2026-12-22"
+],
+"word-to-jpg/": [
+"8d32d40b6b8d",
+"2026-12-22"
+],
+"word-to-png/": [
+"ba6ecc3aff5e",
+"2026-12-22"
+],
+"word-to-text/": [
+"33c2a583bc04",
+"2026-12-22"
+],
+"text-to-word/": [
+"910e2db2706e",
+"2026-12-22"
+],
+"merge-word/": [
+"a63e81044f0e",
+"2026-12-22"
+],
+"split-word/": [
+"36ddc8c6e2c7",
+"2026-12-22"
+],
+"compare-word/": [
+"f3aeae05198c",
+"2026-12-22"
+],
+"compress-word/": [
+"18f3e3275b51",
+"2026-12-22"
+],
+"word-page-counter/": [
+"72d75f46c2a9",
+"2026-12-22"
+],
+"word-to-html/": [
+"2a39ef2b95c8",
+"2026-12-22"
+],
+"html-to-word/": [
+"e287cb73cc00",
+"2026-12-22"
+],
+"word-to-markdown/": [
+"dbbeeaf5c31f",
+"2026-12-22"
+],
+"excel-to-csv/": [
+"ca32d4f0e346",
+"2026-12-22"
+],
+"csv-to-excel/": [
+"116abafbd285",
+"2026-12-22"
+],
+"merge-excel/": [
+"611a78111a23",
+"2026-12-22"
+],
+"split-excel/": [
+"2992e0fee8b5",
+"2026-12-22"
+],
+"excel-to-jpg/": [
+"51e0cefcad5f",
+"2026-12-22"
+],
+"excel-to-png/": [
+"d73337e7fff4",
+"2026-12-22"
+],
+"excel-to-json/": [
+"a0672851484a",
+"2026-12-22"
+],
+"json-to-excel/": [
+"7b153ee5949b",
+"2026-12-22"
+],
+"remove-duplicate-rows/": [
+"30509a40a5ce",
+"2026-12-22"
+],
+"compare-excel/": [
+"a0c03ede6cb0",
+"2026-12-22"
+],
+"excel-data-cleaner/": [
+"124a7b6bc5be",
+"2026-12-22"
+],
+"excel-formula-generator/": [
+"471e8ef1dc5c",
+"2026-12-22"
+],
+"excel-sheet-extractor/": [
+"2b497f33f9ae",
+"2026-12-22"
+],
+"excel-column-merger/": [
+"dac5a9a27d92",
+"2026-12-22"
+],
+"excel-to-html/": [
+"efc75704b456",
+"2026-12-22"
+],
+"compress-powerpoint/": [
+"deb47694626b",
+"2026-12-22"
+],
+"merge-powerpoint/": [
+"132958c1bbd0",
+"2026-12-22"
+],
+"split-powerpoint/": [
+"03ac8b552fd8",
+"2026-12-22"
+],
+"powerpoint-to-text/": [
+"8185252e2675",
+"2026-12-22"
+],
+"extract-images-from-powerpoint/": [
+"cd42656c37b8",
+"2026-12-22"
+],
+"powerpoint-slide-reorder/": [
+"d276f2ba945e",
+"2026-12-22"
+],
+"quotation-maker/": [
+"7971476b0a23",
+"2026-12-22"
+],
+"purchase-order-maker/": [
+"a68e9577bc16",
+"2026-12-22"
+],
+"delivery-challan-maker/": [
+"262f2cdbc453",
+"2026-12-22"
+],
+"payment-receipt-maker/": [
+"d6f27785eb9f",
+"2026-12-22"
+],
+"proforma-invoice-maker/": [
+"22ff3e646ba9",
+"2026-12-22"
+],
+"salary-slip-maker/": [
+"73430ea863d8",
+"2026-12-22"
+],
+"rent-receipt-maker/": [
+"1def2fc3bce1",
+"2026-12-22"
+],
+"letterhead-maker/": [
+"1bec8608953b",
+"2026-12-22"
+],
+"certificate-maker/": [
+"48e62bccc29b",
+"2026-12-22"
+],
+"attendance-sheet-maker/": [
+"a2125d7ded55",
+"2026-12-22"
+],
+"id-card-maker/": [
+"b1843d31e59c",
+"2026-12-22"
+],
+"expense-sheet-maker/": [
+"273e767f6519",
+"2026-12-22"
+],
+"work-order-maker/": [
+"6ccc6c823eee",
+"2026-12-22"
+],
+"debit-note-maker/": [
+"0093ca706e56",
+"2026-12-22"
+],
+"credit-note-maker/": [
+"781340cd9bcf",
+"2026-12-22"
+],
+"amount-to-words/": [
+"b1d9bfd1254f",
+"2026-12-22"
+],
+"word-counter/": [
+"915f61b3fdbb",
+"2026-12-22"
+],
+"remove-duplicate-lines/": [
+"d2799fc89b84",
+"2026-12-22"
+],
+"text-case-converter/": [
+"9f3ef504b75b",
+"2026-12-22"
+],
+"find-and-replace/": [
+"e8fdd90da0c8",
+"2026-12-22"
+],
+"document-metadata-remover/": [
+"d4d05a5f99a0",
+"2026-12-22"
+],
+"self-attested-document/": [
+"8ca93817c8bd",
+"2026-12-22"
+],
+"barcode-generator/": [
+"ef310309616a",
+"2026-12-22"
+],
+"qr-code-scanner/": [
+"127cb5ae5cd7",
+"2026-12-22"
+],
+"document-checklist-maker/": [
+"a6e496d8153f",
+"2026-12-22"
+],
+"zip-creator/": [
+"00086745d4e6",
+"2026-12-22"
+],
+"zip-extractor/": [
+"dd9e480ad27c",
+"2026-12-22"
+],
+"batch-file-renamer/": [
+"fb4c69afd480",
+"2026-12-22"
+],
+"file-checksum-generator/": [
+"c75ea2994d4e",
+"2026-12-22"
+],
+"duplicate-file-finder/": [
+"ee801af98aad",
+"2026-12-22"
+],
+"file-size-calculator/": [
+"2651ab5e7db0",
+"2026-12-22"
+],
+"batch-file-converter/": [
+"98e367286d29",
+"2026-12-22"
+],
+"file-type-identifier/": [
+"5973e6d9f52a",
+"2026-12-22"
+],
+"password-protected-zip/": [
+"c4e83985a140",
+"2026-12-22"
+],
+"file-extension-changer/": [
+"98b74e3df4bc",
+"2026-12-22"
+],
+"compress-pdf-to-100kb/": [
+"fbbcba93a02f",
+"2026-12-22"
+],
+"compress-pdf-to-200kb/": [
+"24af6ffc78b9",
+"2026-12-22"
+],
+"compress-pdf-to-300kb/": [
+"22b7a10e213b",
+"2026-12-22"
+],
+"compress-pdf-to-500kb/": [
+"f4f42f6f4baa",
+"2026-12-22"
+],
+"compress-pdf-to-1mb/": [
+"8b2c0dd736c2",
+"2026-12-22"
+],
+"resize-image-to-20kb/": [
+"dac55068504b",
+"2026-12-22"
+],
+"resize-image-to-50kb/": [
+"3ce2725ae89c",
+"2026-12-22"
+],
+"resize-image-to-100kb/": [
+"98f070d5cd55",
+"2026-12-22"
+],
+"resize-image-to-200kb/": [
+"3ff6cb540cc2",
+"2026-12-22"
+],
+"ssc-photo-resizer/": [
+"7aa6567ccdb3",
+"2026-12-22"
+],
+"upsc-photo-resizer/": [
+"8b44df341f19",
+"2026-12-22"
+],
+"neet-photo-resizer/": [
+"8c8effc2f298",
+"2026-12-22"
+],
+"ibps-photo-resizer/": [
+"d218cd31a227",
+"2026-12-22"
+],
+"webp-to-jpg/": [
+"faffa3fe7bb7",
+"2026-12-22"
+],
+"webp-to-png/": [
+"999a2b178908",
+"2026-12-22"
+],
+"jpg-to-webp/": [
+"2f246e61e19d",
+"2026-12-22"
+]
+}

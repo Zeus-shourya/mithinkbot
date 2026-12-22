@@ -1,0 +1,351 @@
+# Search content for Word, Excel and PowerPoint tools. See 1-pdf.txt for the format.
+
+## word-to-pdf
+T: Word to PDF Converter Online Free – DOCX to PDF
+D: Convert Word to PDF online for free. Turn DOCX files into PDF with layout, tables and images kept. Works on phone and laptop. No sign-up, no upload.
+H: Convert DOCX to PDF without Microsoft Word
+P: Send a résumé, letter or assignment as a PDF and it looks the same on every phone and computer. You don't need Word installed. The document is laid out in your browser, and you see the pages before you save.
+Q: How do I convert Word to PDF on my phone?
+A: Open this page in your phone's browser, choose the .docx file and press Convert. The PDF is saved in your downloads.
+Q: Can I convert many Word files at once?
+A: Yes. Add them all and each one becomes its own PDF. To get a single PDF, use Merge PDF afterwards or Batch File Converter.
+
+## pdf-to-word
+T: PDF to Word Converter Online Free – Editable DOCX
+D: Convert PDF to Word online for free. Get an editable DOCX with paragraphs, headings and font sizes rebuilt. No email, no sign-up and no upload.
+H: Get text you can really edit
+P: Change a résumé you only have as a PDF, reuse a part of a report or correct an old letter. Paragraphs, headings, bold text and font sizes are rebuilt as normal Word text, not as pictures or loose boxes.
+P: Expect a clean document rather than an exact copy. Pages with columns, forms or heavy design are simplified so that the text stays easy to edit.
+Q: How do I convert a PDF to Word without losing formatting?
+A: Simple documents keep their headings, sizes and bold text well. For a page with a lot of design, turn on Page images for every page, so you have the original look next to the editable text.
+Q: Can I open the Word file on my phone?
+A: Yes, in Google Docs, the Word app or WPS Office.
+
+## excel-to-pdf
+T: Excel to PDF Converter Online Free – XLSX to PDF
+D: Convert Excel to PDF online for free. Fit wide sheets in landscape, repeat the heading row and include all sheets. XLSX, XLS and CSV. No upload.
+H: Print-ready PDFs from your spreadsheets
+P: Share a price list, mark sheet or report that nobody can change by mistake. Columns are fitted to the page, the heading row repeats on each page and the text can be selected.
+Q: How do I convert Excel to PDF in landscape?
+A: Choose Landscape under Orientation. For very wide sheets, also choose A3 paper so that the text doesn't get too small.
+Q: Can I convert all the sheets in one go?
+A: Yes. Keep All sheets, and each sheet starts on a new page.
+
+## pdf-to-excel
+T: PDF to Excel Converter Online Free – No Email Needed
+D: Convert PDF to Excel online for free. Pull tables from bank statements, invoices and reports into XLSX rows and columns. No email, no upload.
+H: Move tables from a PDF into Excel
+P: Typing a bank statement by hand takes hours. The tool reads where each word sits on the page and rebuilds the rows and columns, and amounts become real numbers that you can add up.
+P: Always compare the totals with the original, because tables without clear columns can shift.
+Q: Can I convert a bank statement PDF to Excel?
+A: Yes, if the PDF has real text. If it has a password, remove it first with Unlock PDF. Put all pages in one sheet to get one long list.
+Q: Why is everything in one column?
+A: The table has no clear gaps between columns, or the PDF is a scan. Run a scan through Searchable PDF first and try again.
+
+## word-to-jpg
+T: Word to JPG Converter – Free Online, Every Page
+H: Send a Word page as a picture
+P: Some forms accept only JPG, and many people open a picture more easily than a document. Every page of your .docx becomes its own JPG, ready for WhatsApp, Instagram or an upload form.
+Q: How do I convert Word to JPG in high quality?
+A: Choose Print under Picture size and set the JPG quality to 90% or more.
+Q: How do I convert only one page?
+A: Type its number in the Pages box, for example 1.
+
+## word-to-png
+T: Word to PNG Converter – High Quality, Free Online
+H: Sharp PNG pictures of your Word pages
+P: PNG keeps letters and thin lines crisp, so it's a good choice for certificates, notices and pages with small text that go on a website or into a presentation.
+Q: Which picture size should I choose?
+A: Sharp is right for screens. Choose Print if you will zoom in or print the picture.
+Q: Does the PNG have a transparent background?
+A: No. The page is white, as in Word.
+
+## word-to-text
+T: Word to Text Converter – DOCX to TXT Free Online
+H: Take the plain text out of a Word file
+P: Remove all fonts, colours and layout and keep only the words. This helps when you paste text into a website, a form, a translation tool or code.
+Q: How do I convert Word to a TXT file?
+A: Add the .docx, press the button and download the .txt. You can also copy the text straight from the page.
+Q: Are tables kept?
+A: The words are kept in reading order, but the grid isn't, because plain text has no tables.
+
+## text-to-word
+T: Text to Word Converter – TXT to DOCX Free Online
+H: Turn notes or a TXT file into a Word document
+P: Paste text from an email, a chat or a notes app and get a tidy .docx in the font and size you want. Lines that start with # become headings and lines that start with - become bullets.
+Q: How do I convert text to a Word document on my phone?
+A: Paste the text here, press the button and open the file in Google Docs or the Word app.
+Q: Why does every line become a new paragraph?
+A: That's the default. If your text has line breaks in the middle of sentences, choose Blank line starts a paragraph.
+
+## merge-word
+T: Merge Word Files Online Free – Combine Documents
+D: Merge Word files into one document online for free. Combine DOCX files and keep the formatting, pictures, tables and headers. No sign-up, no upload.
+H: Combine Word documents and keep the formatting
+P: Join chapters written by different people, monthly reports or assignment parts into one .docx. Each file keeps its own styles, so a heading from one file doesn't change the look of another.
+Q: How do I merge Word files into one document?
+A: Add the .docx files, drag them into order and press the button. Choose Start on a new page if each file should begin on its own page.
+Q: Can I merge Word files into a PDF?
+A: Yes. Batch File Converter turns several Word files into one PDF, or you can merge them here and use Word to PDF.
+
+## split-word
+T: Split Word Document Online Free – Into Many Files
+H: Divide a Word document into separate files
+P: Break a book into chapters, a report into sections or a batch of letters into single files. Cut at headings, at page breaks or at sections, and each part keeps the styles, pictures and header of the original.
+Q: How do I split a Word document into separate files by page?
+A: Choose Page breaks if every page was started with a page break, as letters often are. For other documents, convert to PDF and use Split PDF, which works with real page numbers.
+Q: How are the new files named?
+A: After the heading they start with, if you leave that option on. Otherwise they are numbered.
+
+## compare-word
+T: Compare Two Word Documents Online Free
+D: Compare two Word documents online for free and highlight the differences. See added, removed and changed words in colour. No sign-up, no upload.
+H: Find the differences between two Word files
+P: Check what a client, teacher or lawyer changed when Track Changes was off. Both versions are read word by word, and the changes are shown in colour in one easy text.
+Q: How do I compare two Word documents and highlight differences?
+A: Add the old version first and the new one second, then press Compare. Added words and removed words get different colours, and you can save the result.
+Q: Can I hide the parts that are the same?
+A: Yes. Turn on Show only the parts that changed, which is useful for long contracts.
+
+## compress-word
+T: Compress Word File Online Free – Reduce DOCX Size
+D: Compress a Word file online for free. Reduce DOCX size to meet 1 MB, 2 MB or 5 MB limits by shrinking pictures. Text and layout stay the same.
+H: Get a Word file under 1 MB, 2 MB or 5 MB
+P: Photos are almost always the reason a Word file is large. The tool makes them smaller inside the document and leaves your text, tables and layout alone. Start with Balanced and use Smallest if the file is still above the limit.
+Q: How do I reduce Word file size without losing quality?
+A: Choose Light. Pictures are still sharp on screen and on paper, and the text isn't changed at all.
+Q: My file is still too big. What next?
+A: Remove pictures you don't need, or convert the document with Word to PDF and use Compress PDF with a target size.
+
+## word-page-counter
+T: Word Document Page Counter – Pages & Words Free
+H: Count pages and words in many Word files
+P: Translators, typists and print shops charge by the page or by the word. Add all the files of a job at once and get the pages, words and characters of each one, plus the total for your quote.
+Q: How do I count the pages of a Word document without opening it?
+A: Drop the .docx here and press Count pages. You don't need Word on your device.
+Q: Why can the count differ from Word?
+A: A missing font can push a line to the next page. When Word saved its own number in the file, you see both.
+
+## word-to-html
+T: Word to HTML Converter – Clean Code, Free Online
+H: Clean HTML from a Word document
+P: Copying from Word into a website brings in hundreds of hidden style codes. This converter keeps only what matters: headings, paragraphs, lists, tables, links and pictures.
+Q: How do I put a Word document in WordPress?
+A: Choose Only the content code, copy it and paste it into a Custom HTML block.
+Q: Are colours and fonts kept?
+A: No, on purpose. Your website's own design gives the text its look.
+
+## html-to-word
+T: HTML to Word Converter – Free Online DOCX
+H: Make a Word document from HTML
+P: Turn a web article, an email or exported HTML into a document you can edit. Headings, lists, tables, links and pictures become real Word content.
+Q: How do I convert HTML code to a Word document?
+A: Paste the code or open the .html file, choose the font and page size, and download the .docx.
+Q: Can I convert a web page by its link?
+A: No, a browser can't read other websites from here. Save the page with Ctrl+S and add the saved file.
+
+## word-to-markdown
+T: Word to Markdown Converter – DOCX to MD Free
+H: Move Word documents to GitHub, Notion or a blog
+P: Headings become #, lists become -, and tables become Markdown tables. Pictures are saved as separate files with their links already in place, so you can put the whole folder into your project.
+Q: How do I convert DOCX to MD?
+A: Add the .docx, choose what to do with the pictures and download the .md file.
+Q: Can I turn Markdown back into Word?
+A: Use Text to Word for simple text with # headings and - bullets.
+
+## excel-to-csv
+T: Excel to CSV Converter Online Free – XLSX to CSV
+D: Convert Excel to CSV online for free. Export every sheet, pick comma, semicolon or tab, and keep Hindi text readable. XLSX and XLS. No upload.
+H: Convert XLSX and XLS files to CSV
+P: Shops, banks, CRMs and mailing tools often import only CSV. Export one sheet or all of them, choose the separator your software expects and decide whether values are written as shown or as raw numbers.
+Q: How do I convert Excel to CSV with commas?
+A: Choose Comma under Separator. Cells that contain a comma are put in quotes, so the columns stay correct.
+Q: Can I convert several Excel files at once?
+A: Yes. Add them all and download the CSV files in one ZIP.
+
+## csv-to-excel
+T: CSV to Excel Converter Online Free – CSV to XLSX
+D: Convert CSV to Excel online for free. Columns split correctly, zeros in phone numbers are kept and Indian dates are read right. No upload.
+H: Open a CSV in Excel with the columns in place
+P: When a CSV opens with everything in one column, or 0981… turns into 981…, Excel guessed wrong. This converter finds the separator, keeps leading zeros and long account numbers as text, and reads dates the Indian way.
+Q: How do I convert CSV to Excel with columns?
+A: Add the file and leave the separator on automatic. If the result still has one column, choose semicolon or tab.
+Q: Why does Excel show numbers like 1.23E+11?
+A: Excel shortens long numbers. Here, numbers longer than 15 digits are saved as text, so every digit is visible.
+
+## merge-excel
+T: Merge Excel Files into One Sheet – Free Online
+D: Merge Excel files online for free. Combine many XLSX or CSV files into one sheet or one workbook with tabs. Columns match by heading. No upload.
+H: Combine Excel files into one sheet or one workbook
+P: Collect monthly sales, branch reports or class lists in one file. Stack rows in one sheet puts all the data in one long list. Each sheet stays a tab keeps the sheets apart in one workbook.
+Q: How do I merge multiple Excel files into one sheet?
+A: Add the files, choose Stack rows in one sheet and press the button. Columns with the same heading go together, even when their order is different.
+Q: How do I know which file a row came from?
+A: Turn on Add a column with the file name.
+
+## split-excel
+T: Split Excel File into Multiple Files – Free Online
+D: Split an Excel file into multiple files online for free: by sheet, by column value such as city, or every 500 rows. Save as Excel or CSV. No upload.
+H: One file for each sheet, name or number of rows
+P: Send each salesperson only their own rows, break a list into parts for an upload limit, or save each tab as its own workbook. The heading row is repeated in every new file.
+Q: How do I split an Excel sheet by column value?
+A: Choose Values in a column and pick the column, for example City. You get one file for Delhi, one for Rohtak and so on.
+Q: Can I split a large Excel file by rows?
+A: Yes. Choose Number of rows and type how many each file should have.
+
+## excel-to-jpg
+T: Excel to JPG Converter – Free Online, High Quality
+H: Share a spreadsheet as a picture
+P: A rate list or timetable is easier to read as a picture in a WhatsApp group than as an Excel file on a phone. Colours, borders and number formats are kept, and columns can be widened so nothing is cut off.
+Q: How do I convert an Excel sheet to JPG in one page?
+A: A normal sheet comes back as one picture. Very long sheets are cut into numbered pictures so that phones can open them.
+Q: Are charts included?
+A: No. For a chart, open the file in Excel, right-click the chart and choose Save as Picture.
+
+## excel-to-png
+T: Excel to PNG Converter – Sharp Table Images Free
+H: Put an Excel table in a slide or document
+P: PNG keeps thin lines and small numbers clear, so a table looks good in a presentation, a report or on a website. Choose Print size if people will zoom in.
+Q: How do I save only a part of the sheet as a picture?
+A: Copy that part to a new sheet and convert that sheet, or convert everything and cut it with Image Cropper.
+Q: Can I hide the grid lines?
+A: Yes. Switch off Show grid lines.
+
+## excel-to-json
+T: Excel to JSON Converter – Free Online, XLSX to JSON
+H: Turn spreadsheet rows into JSON
+P: Developers get clean data for an app, an API or a database from the sheet a client sends. The heading row gives the names, numbers stay numbers and dates are written in ISO format.
+Q: How do I convert Excel to JSON?
+A: Add the file, keep List of objects and copy the result. Every row becomes one object.
+Q: Can I use this to make a GSTR-1 JSON for the GST portal?
+A: No. The GST portal needs its own fixed structure, which you make with the government's offline tool or your accounting software. This tool makes general JSON.
+
+## json-to-excel
+T: JSON to Excel Converter – Free Online, JSON to XLSX
+H: Read JSON data as a table
+P: Paste an API response, a log or an export and get rows and columns that anyone in the office can filter and sort. Nested fields such as address.city get their own columns.
+Q: How do I convert a JSON file to Excel?
+A: Open the .json file or paste its text and press the button. A list of objects becomes a table with headings.
+Q: Can I open a GST JSON file in Excel?
+A: You can view its data as tables, with one sheet for each list. It can't be changed back into a file for the GST portal.
+
+## remove-duplicate-rows
+T: Remove Duplicates in Excel Online Free
+D: Remove duplicate rows from Excel online for free. Choose the columns that must match, such as phone or email, and see every row that was removed.
+H: Clean repeated rows out of a list
+P: Merged contact lists, orders and form answers often hold the same person twice. Tick the column that makes a row unique, for example Phone, and keep the first or the last entry.
+Q: How do I remove duplicates in Excel without losing data?
+A: Use this tool and leave Add a sheet with the removed rows on. Nothing is lost, because each removed row is still in the file.
+Q: What is the shortcut in Excel itself?
+A: Select the list and press Alt, A, M in Excel for Windows. This page helps when you're on a phone or want to see what was removed.
+
+## compare-excel
+T: Compare Two Excel Files Online Free – Find Changes
+D: Compare two Excel files online for free and highlight the differences. Changed cells are coloured and new or missing rows are listed. No upload.
+H: Find the differences between two Excel sheets
+P: See which prices, marks or stock numbers changed since last month. Changed cells are coloured in a copy of your new file, and a separate sheet lists each change with the old and the new value.
+Q: How do I compare two Excel files for differences?
+A: Add the old file first and the new file second. If rows were added or sorted, match them by an ID column such as code or roll number.
+Q: Can I compare two sheets in the same file?
+A: Take them out with Excel Sheet Extractor as separate files, then compare those.
+
+## excel-data-cleaner
+T: Clean Excel Data Online Free – Fix Spaces & Text
+H: Repair messy data in one go
+P: Data from websites, software and forms comes with extra spaces, hidden characters, empty rows and numbers that Excel treats as text. Tick what to fix, and you get a clean file plus a count of each repair.
+Q: Why does VLOOKUP not find a value that is there?
+A: Usually because of a space at the end or a number saved as text. Clean both files here and try the formula again.
+Q: Can it change names to capital letters?
+A: Yes. Choose UPPER CASE, lower case or Title Case for the text.
+
+## excel-formula-generator
+T: Excel Formula Generator – Free Online, No Sign-up
+H: The right Excel formula without searching for it
+P: Choose what you want to do, such as add up by month, look up a price, work out GST or find duplicates. Type your own cells and the finished formula is ready to copy, with a short explanation.
+Q: Which formula adds GST in Excel?
+A: If the price is in A2, use =A2*1.18 for 18% GST. The generator makes this for your own cells and tax rate, and also for taking GST out of a total.
+Q: Does it work with Google Sheets?
+A: Yes. Copy the formula and paste it into Google Sheets.
+
+## excel-sheet-extractor
+T: Extract Sheet from Excel Online Free – Save Tabs
+H: Save one tab of a workbook as its own file
+P: Send a customer the price list without the cost sheet, or a teacher only their class. Tick the sheets you want and save them in one new workbook or as separate files.
+Q: How do I save one Excel sheet as a separate file?
+A: Add the workbook, tick that sheet and press the button. The new file holds only that sheet.
+Q: Will the other sheets be hidden or removed?
+A: Removed. They aren't in the new file at all, so nobody can unhide them.
+
+## excel-column-merger
+T: Merge Columns in Excel Without Losing Data – Free
+H: Join two or more columns into one
+P: Combine first and last names, or house number, street and city, for labels and letters. Excel's own Merge Cells keeps only the first value. This tool joins all of them.
+Q: How do I merge two columns in Excel with a space?
+A: Tick both columns, choose Space and press the button. To do it inside Excel, use =A2&" "&B2.
+Q: Can I keep the old columns?
+A: Yes. They stay unless you tick Delete the original columns.
+
+## excel-to-html
+T: Excel to HTML Table Converter – Free Online
+H: Show a spreadsheet on a web page
+P: Put a price list, result or timetable online. Full web page gives one file with tabs for the sheets and a search box. Only the table code is for pasting into your own site.
+Q: How do I convert an Excel table to HTML code?
+A: Choose Only the table code, copy it and paste it where the table should appear.
+Q: Does the table update when I change the Excel file?
+A: No. Convert the new version again and replace the old table.
+
+## compress-powerpoint
+T: Compress PPT Online Free – Reduce PowerPoint Size
+D: Compress PPT online for free. Reduce PPTX file size to 10 MB or 25 MB for email without changing text, animations or layout. No sign-up, no upload.
+H: Make a PPT small enough for email
+P: Email usually stops at 25 MB, and one deck full of phone photos can be 100 MB. The pictures inside the file are made smaller, while text, animations and layout stay as you made them.
+Q: How do I compress a PPT without losing quality?
+A: Choose Light. Pictures stay larger than a Full HD screen needs, so the slides still look sharp on a projector.
+Q: Can it compress old .ppt files?
+A: It reads .pptx. Open an old .ppt in PowerPoint or Google Slides and save it as .pptx first.
+
+## merge-powerpoint
+T: Merge PPT Files Online Free – Combine PowerPoints
+D: Merge PPT files online for free. Combine PPTX presentations into one and keep each slide's design, pictures, animations and notes. No upload.
+H: Combine presentations and keep every design
+P: Join the slides of each team member before a group presentation. Every slide keeps its own theme, pictures, animations and speaker notes, so nothing has to be fixed by hand.
+Q: How do I merge PPT files into one?
+A: Add the .pptx files, drag them into order, type a name and press the button.
+Q: Can I merge PPT files into a PDF?
+A: Merge them here, then save the result as PDF in PowerPoint or Google Slides. We don't offer PPT to PDF yet, because slides can lose details in a browser.
+
+## split-powerpoint
+T: Split PPT Online Free – Separate PowerPoint Slides
+H: Save slides as separate PowerPoint files
+P: Give each speaker their own part, share one slide without the rest, or cut a long course into lessons. Split by single slides, by every few slides or by your own ranges.
+Q: How do I split a PPT into 2 files?
+A: Choose My own ranges and type both parts, for example 1-10, 11-24.
+Q: Are animations kept?
+A: Yes. Each part is a normal .pptx with its animations, design and notes.
+
+## powerpoint-to-text
+T: Extract Text from PPT Online Free – Slides to Text
+H: Get all the words out of a presentation
+P: Turn lecture slides into study notes, check the spelling or send the text for translation. Slide text, tables and speaker notes come out in order.
+Q: How do I extract text from PPT slides?
+A: Add the .pptx, choose plain text or a Markdown outline, and copy the result.
+Q: Can I open the text in Word?
+A: Yes. Paste it into Word, or save the outline and open it with Text to Word to get headings.
+
+## extract-images-from-powerpoint
+T: Extract Images from PPT Online Free – Full Quality
+H: Save every picture from a PowerPoint file
+P: Get back photos when you only have the slides. The original files are taken out of the .pptx, so they are larger and sharper than screenshots.
+Q: How do I extract images from a PPTX?
+A: Add the file, keep Original files and download the ZIP.
+Q: Can it get the background picture of a slide?
+A: Yes. Tick Include pictures from the design, because backgrounds are stored with the design.
+
+## powerpoint-slide-reorder
+T: Rearrange PowerPoint Slides Online Free
+H: Change the order of slides without PowerPoint
+P: Fix the order on your phone five minutes before class. Move, copy or remove slides and save the .pptx. The design, animations and notes aren't changed.
+Q: How do I rearrange slides in PowerPoint online?
+A: Add the .pptx, drag the cards or use the arrows, and press Save new order.
+Q: Can I bring in slides from another file?
+A: Join both files with Merge PowerPoint Files first, then set the order here.

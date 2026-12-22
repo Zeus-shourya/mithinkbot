@@ -8,11 +8,13 @@ writes the finished static site into this folder:
 
     index.html, <tool-slug>/index.html (one SEO page per tool),
     about/, contact/, privacy/, terms/, account/, admin/, 404.html,
-    assets/js/registry.js, sitemap.xml, robots.txt
+    <category>/ and <exact-need>/ landing pages (src/seo/*.txt),
+    assets/js/registry.js, sitemap.xml, robots.txt, llms.txt
 
 No dependencies beyond the Python standard library.
 """
 import datetime
+import hashlib
 import html
 import json
 import os
@@ -47,6 +49,122 @@ BASE_PATH = urlparse(SITE_URL).path.rstrip("/") + "/"
 
 CATS = [(c["id"], c["name"]) for c in SITE["categories"]]
 CAT_NAME = dict(CATS)
+
+
+def cat_label(c):
+    return {"files": "File tools"}.get(c, CAT_NAME[c] + " tools")
+
+
+def read_seo(name):
+    """src/seo/*.txt -> {slug: {T, D, H, N, L, ..., P: [..], S: [..], QA: [(q, a)]}}"""
+    out, cur = {}, None
+    for n, line in enumerate(read(os.path.join(SRC, "seo", name)).splitlines(), 1):
+        line = line.strip()
+        if not line or (line.startswith("#") and not line.startswith("## ")):
+            continue
+        if line.startswith("## "):
+            slug = line[3:].strip()
+            assert slug not in out, f"{name}:{n} {slug} twice"
+            cur = out[slug] = {"P": [], "S": [], "QA": []}
+            continue
+        key, _, val = line.partition(": ")
+        assert val and key in ("T", "D", "H", "P", "Q", "A", "N", "L", "S", "PATH", "BASE", "SET", "SHORT", "FAMILY"), f"{name}:{n} bad line"
+        if key in ("P", "S"):
+            cur[key].append(val)
+        elif key == "Q":
+            cur["_q"] = val
+        elif key == "A":
+            cur["QA"].append((cur.pop("_q"), val))
+        else:
+            cur[key] = val
+    return out
+
+
+SEO = {}
+for _f in ("1-pdf.txt", "2-office.txt", "3-other.txt"):
+    SEO.update(read_seo(_f))
+CAT_SEO = read_seo("categories.txt")
+VARIANTS = read_seo("variants.txt")
+assert set(SEO) == set(BY_SLUG), set(SEO) ^ set(BY_SLUG)
+assert all(v["BASE"] in BY_SLUG and k not in BY_SLUG for k, v in VARIANTS.items())
+
+
+def full_title(t):
+    """Google shows the site name on its own line, so the brand is added only when it fits."""
+    return t + " | MiThinkBot" if len(t) <= 47 else t
+
+
+def group_tools():
+    """Every tool once, under its main category."""
+    out, done = {}, set()
+    for c, _ in CATS[:8]:
+        ts = [t for t in TOOLS if c in t["cats"] and t["slug"] not in done]
+        if c == "pdf":  # Office converters and document makers sit under their own heading
+            ts = [t for t in ts if not {"word", "excel", "ppt", "business", "files"} & set(t["cats"])]
+        if c == "image":
+            ts = [t for t in ts if not {"business"} & set(t["cats"])]
+        done |= {t["slug"] for t in ts}
+        out[c] = ts
+    assert len(done) == len(TOOLS), {t["slug"] for t in TOOLS} - done
+    return out
+
+
+GROUPS = group_tools()
+HOME_CAT = {t["slug"]: c for c, ts in GROUPS.items() for t in ts}
+CAT_PATH = {c: CAT_SEO[c]["PATH"] for c, _ in CATS[:8]}
+ORG = {"@type": "Organization", "@id": SITE_URL + "/#organization", "name": "MiThinkBot", "url": SITE_URL + "/", "email": SITE["email"], "logo": {"@type": "ImageObject", "url": SITE_URL + "/assets/img/icon-512.png", "width": 512, "height": 512}}
+WEBSITE = {"@type": "WebSite", "@id": SITE_URL + "/#website", "name": "MiThinkBot", "alternateName": ["Mi Think Bot", "mithinkbot.com"], "url": SITE_URL + "/", "inLanguage": "en-IN", "publisher": {"@id": SITE_URL + "/#organization"}}
+
+
+def faq_ld(qa):
+    return {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in qa]}
+
+
+def crumbs_ld(items):
+    return {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(items)]}
+
+
+def app_ld(name, url, desc):
+    return {"@type": "WebApplication", "@id": url + "#app", "name": name, "url": url, "description": desc, "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (runs in the browser)",
+            "browserRequirements": "Requires JavaScript and a modern browser", "inLanguage": "en-IN", "isAccessibleForFree": True, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"},
+            "isPartOf": {"@id": SITE_URL + "/#website"}, "publisher": ORG}
+
+
+def faq_html(qa):
+    return "".join(f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in qa)
+
+
+# tool names in the running text become links (each tool once per page, never to the page itself)
+_NAMES = sorted(((t["name"], t["slug"]) for t in TOOLS), key=lambda x: -len(x[0]))
+
+
+def linkify(text, root, me, used):
+    text = esc(text)
+    marks = []
+    for name, slug in _NAMES:
+        n = esc(name)
+        if slug == me or slug in used or n not in text:
+            continue
+        m = re.search(r"(?<![\w-])" + re.escape(n) + r"(?![\w-])", text)
+        if not m:
+            continue
+        used.add(slug)
+        marks.append(f'<a href="{root}{slug}/">{n}</a>')
+        text = text[:m.start()] + f"\x00{len(marks) - 1}\x00" + text[m.end():]
+    return re.sub("\x00(\\d+)\x00", lambda m: marks[int(m.group(1))], text)
+
+
+def about_html(s, root, me):
+    used = set()
+    return f'<h2>{esc(s["H"])}</h2>' + "".join(f"<p>{linkify(p, root, me, used)}</p>" for p in s["P"])
+
+
+def variant_chips(base, root, me=None):
+    fam = [(k, v) for k, v in VARIANTS.items() if v["BASE"] == base and k != me]
+    if not fam:
+        return ""
+    head = "Ready-made sizes" if base in ("compress-pdf", "compress-image-to-kb") else "Ready-made pages"
+    return f'<nav class="sizes" aria-label="{head}"><span>{head}:</span>' + "".join(f'<a class="chip" href="{root}{k}/">{esc(v["SHORT"])}</a>' for k, v in fam) + "</nav>"
 
 # shown first on the homepage; everything else is one tap away
 POPULAR = ["merge-pdf", "compress-pdf", "pdf-to-word", "word-to-pdf", "jpg-to-pdf", "pdf-to-jpg", "edit-pdf", "split-pdf", "exam-photo-resizer", "image-compressor", "background-remover",
@@ -127,30 +245,23 @@ def mega_html(root):
     out = []
     for title, cat, slugs in MEGA_GROUPS:
         links = "".join(f'<a href="{root}{s}/" class="cat-{BY_SLUG[s]["primary"]}"><i class="dot"></i>{esc(BY_SLUG[s]["name"])}</a>' for s in slugs)
-        out.append(f'<div><h4>{esc(title)}</h4>{links}</div>')
+        out.append(f'<div><h4><a href="{root}{CAT_PATH[cat]}/">{esc(title)}</a></h4>{links}</div>')
     return "".join(out) + f'<a class="mega-all" href="{root}all-tools/">See all {len(TOOLS)} tools {icon("arrow")}</a>'
 
 
 def drawer_html(root):
-    cats = "".join(f'<a href="{root}all-tools/#{c}" class="cat-{c}"><i class="dot"></i>{esc(n)} tools<span class="count">{sum(1 for t in TOOLS if c in t["cats"])}</span></a>' for c, n in CATS[:8])
+    cats = "".join(f'<a href="{root}{CAT_PATH[c]}/" class="cat-{c}"><i class="dot"></i>{esc(cat_label(c))}<span class="count">{len(GROUPS[c])}</span></a>' for c, n in CATS[:8])
     pop = "".join(f'<a href="{root}{s}/" class="cat-{BY_SLUG[s]["primary"]}"><i class="dot"></i>{esc(BY_SLUG[s]["name"])}</a>' for s in POPULAR[:8])
     return f'<h4>Browse</h4>{cats}<a href="{root}all-tools/"><b>All {len(TOOLS)} tools</b></a><h4>Popular</h4>{pop}'
 
 
+def at_items(ts, root):
+    return "".join(f'<a class="at-item cat-{t["primary"]}" href="{root}{t["slug"]}/"><span class="mini-ico">{icon(t["icon"])}</span><span><b>{esc(t["name"])}</b><small>{esc(t["short"])}</small></span></a>' for t in ts)
+
+
 def all_tools_html(root):
-    """Every tool once, under its main category."""
-    out, done = [], set()
-    for c, n in CATS[:8]:
-        ts = [t for t in TOOLS if c in t["cats"] and t["slug"] not in done]
-        if c == "pdf":  # Office converters and document makers sit under their own heading
-            ts = [t for t in ts if not {"word", "excel", "ppt", "business", "files"} & set(t["cats"])]
-        if c == "image":
-            ts = [t for t in ts if not {"business"} & set(t["cats"])]
-        done |= {t["slug"] for t in ts}
-        items = "".join(f'<a class="at-item cat-{t["primary"]}" href="{root}{t["slug"]}/"><span class="mini-ico">{icon(t["icon"])}</span><span><b>{esc(t["name"])}</b><small>{esc(t["short"])}</small></span></a>' for t in ts)
-        out.append(f'<section class="at-sec" id="{c}"><h2>{esc(n)} tools <span class="count">{len(ts)}</span></h2><div class="at-grid">{items}</div></section>')
-    assert len(done) == len(TOOLS), {t["slug"] for t in TOOLS} - done
-    return "".join(out)
+    names = dict(CATS)
+    return "".join(f'<section class="at-sec" id="{c}"><h2><a href="{root}{CAT_PATH[c]}/">{esc(cat_label(c))}</a> <span class="count">{len(ts)}</span></h2><div class="at-grid">{at_items(ts, root)}</div></section>' for c, ts in GROUPS.items())
 
 
 PARTIALS = {name[:-5]: read(os.path.join(SRC, "partials", name)) for name in os.listdir(os.path.join(SRC, "partials"))}
@@ -169,8 +280,10 @@ def render(template, ctx):
     return re.sub(r"\{\{(\w+)\}\}", sub, template)
 
 
-def base_ctx(root, page, title, desc, path, robots="index,follow", jsonld=None, extra_head=""):
+def base_ctx(root, page, title, desc, path, robots="index,follow,max-image-preview:large,max-snippet:-1", jsonld=None, extra_head="", og="home"):
     ctx = {
+        "og_image": f"{SITE_URL}/assets/img/og/{og}.png",
+        "foot_cats": "".join(f'<li><a href="{root}{CAT_PATH[c]}/">{esc(cat_label(c))}</a></li>' for c, n in CATS[:8]),
         "root": root,
         "home": root if root else "./",
         "page": page,
@@ -195,80 +308,87 @@ def base_ctx(root, page, title, desc, path, robots="index,follow", jsonld=None, 
     return ctx
 
 
+def tool_ctx(t, root, url, title, desc, path, jsonld):
+    exts = []
+    for part in t["accept"].split(","):
+        part = part.strip()
+        if part.startswith("."):
+            e = part[1:].upper()
+            if e == "JPEG":
+                continue
+            exts.append(e)
+    c = HOME_CAT[t["slug"]]
+    ctx = base_ctx(root, "tool", title, desc, path, jsonld=jsonld, og=c)
+    ctx.update({
+        "slug": t["slug"], "name": esc(t["name"]), "h1": esc(t["h1"]), "sub": esc(t["sub"]), "primary": t["primary"], "icon_svg": icon(t["icon"]), "accept": esc(t["accept"]),
+        "multiple": "true" if t.get("multiple") else "false", "min_files": str(t.get("minFiles", 1)), "formats": esc(",".join(exts)),
+        "formats_html": "".join(f"<span>{e}</span>" for e in exts[:7]) or "<span>Any file</span>",
+        "drop_word": "your files" if t.get("multiple") else "your file", "no_files": "true" if t.get("noFiles") else "false",
+        "scripts_html": "".join(f'<script src="{root}assets/js/{s}.js?v={VER}" defer></script>\n' for s in t.get("deps", []) + ["tools/" + t["group"]]),
+        "cat_label": esc(cat_label(c)), "cat_url": f"{root}{CAT_PATH[c]}/", "crumb_mid": "", "crumb_here": esc(t["name"]), "preset": "", "how_h": "How to use " + esc(t["name"]),
+        "steps_html": "".join(f"<li>{esc(s)}</li>" for s in t["steps"]),
+        "related_html": "".join(tool_card(BY_SLUG[s], root) for s in t["related"]),
+    })
+    return ctx, c
+
+
 def build_tools():
     tpl = read(os.path.join(SRC, "templates", "tool.html"))
-    root = "../"
+    root, built = "../", []
     for t in TOOLS:
-        url = f'{SITE_URL}/{t["slug"]}/'
-        exts = []
-        for part in t["accept"].split(","):
-            part = part.strip()
-            if part.startswith("."):
-                e = part[1:].upper()
-                if e == "JPEG":
-                    continue
-                exts.append(e)
-        formats_html = "".join(f"<span>{e}</span>" for e in exts[:7]) or "<span>Any file</span>"
-        jsonld = {
-            "@context": "https://schema.org",
-            "@graph": [
-                {
-                    "@type": "WebApplication",
-                    "name": f'{t["name"]} — MiThinkBot',
-                    "url": url,
-                    "applicationCategory": "UtilitiesApplication",
-                    "operatingSystem": "Any (runs in the browser)",
-                    "description": t["desc"],
-                    "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
-                    "browserRequirements": "Requires JavaScript and a modern browser",
-                },
-                {
-                    "@type": "HowTo",
-                    "name": f'How to use {t["name"]}',
-                    "step": [{"@type": "HowToStep", "position": i + 1, "text": s} for i, s in enumerate(t["steps"])],
-                },
-                {
-                    "@type": "FAQPage",
-                    "mainEntity": [
-                        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in t["faqs"]
-                    ],
-                },
-                {
-                    "@type": "BreadcrumbList",
-                    "itemListElement": [
-                        {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE_URL + "/"},
-                        {"@type": "ListItem", "position": 2, "name": "All tools", "item": SITE_URL + "/all-tools/"},
-                        {"@type": "ListItem", "position": 3, "name": t["name"], "item": url},
-                    ],
-                },
-            ],
-        }
-        ctx = base_ctx(root, "tool", t["title"], t["desc"], f'{t["slug"]}/', jsonld=jsonld)
-        ctx.update(
-            {
-                "slug": t["slug"],
-                "name": esc(t["name"]),
-                "h1": esc(t["h1"]),
-                "sub": esc(t["sub"]),
-                "primary": t["primary"],
-                "cat_name": CAT_NAME[t["cats"][0]],
-                "icon_svg": icon(t["icon"]),
-                "accept": esc(t["accept"]),
-                "multiple": "true" if t.get("multiple") else "false",
-                "min_files": str(t.get("minFiles", 1)),
-                "formats": esc(",".join(exts)),
-                "formats_html": formats_html,
-                "drop_word": "your files" if t.get("multiple") else "your file",
-                "no_files": "true" if t.get("noFiles") else "false",
-                "scripts_html": "".join(f'<script src="{root}assets/js/{s}.js?v={VER}" defer></script>\n' for s in t.get("deps", []) + ["tools/" + t["group"]]),
-                "cat_id": t["primary"] if t["primary"] in dict(CATS[:8]) else t["cats"][0],
-                "steps_html": "".join(f"<li>{esc(s)}</li>" for s in t["steps"]),
-                "faq_html": "".join(f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in t["faqs"]),
-                "related_html": "".join(tool_card(BY_SLUG[s], root) for s in t["related"]),
-            }
-        )
-        write(os.path.join(ROOT, t["slug"], "index.html"), render(tpl, ctx))
-    print(f"  {len(TOOLS)} tool pages")
+        s, url = SEO[t["slug"]], f'{SITE_URL}/{t["slug"]}/'
+        title, desc, qa = full_title(s["T"]), s.get("D") or t["desc"], [tuple(x) for x in t["faqs"]] + s["QA"]
+        c = HOME_CAT[t["slug"]]
+        jsonld = {"@context": "https://schema.org", "@graph": [app_ld(t["name"], url, desc), faq_ld(qa), crumbs_ld([("Home", SITE_URL + "/"), (cat_label(c), f"{SITE_URL}/{CAT_PATH[c]}/"), (t["name"], url)])]}
+        ctx, _ = tool_ctx(t, root, url, title, desc, f'{t["slug"]}/', jsonld)
+        ctx.update({"about_html": about_html(s, root, t["slug"]), "faq_html": faq_html(qa), "sizes_html": variant_chips(t["slug"], root)})
+        out = render(tpl, ctx)
+        write(os.path.join(ROOT, t["slug"], "index.html"), out)
+        built.append((f'{t["slug"]}/', "0.9", out))
+    for slug, v in VARIANTS.items():
+        t, url = BY_SLUG[v["BASE"]], f"{SITE_URL}/{slug}/"
+        title, c = full_title(v["T"]), HOME_CAT[v["BASE"]]
+        jsonld = {"@context": "https://schema.org", "@graph": [app_ld(v["N"], url, v["D"]), faq_ld(v["QA"]), crumbs_ld([("Home", SITE_URL + "/"), (cat_label(c), f"{SITE_URL}/{CAT_PATH[c]}/"), (t["name"], f'{SITE_URL}/{v["BASE"]}/'), (v["SHORT"], url)])]}
+        ctx, _ = tool_ctx(t, root, url, title, v["D"], f"{slug}/", jsonld)
+        ctx.update({
+            "h1": esc(v["N"]), "sub": esc(v["L"]), "preset": f' data-preset="{esc(v["SET"])}" data-preset-name="{esc(v["SHORT"])}"', "how_h": "How to " + esc(v["N"][0].lower() + v["N"][1:]) if v["BASE"] in ("compress-pdf", "compress-image-to-kb") else "How to use the " + esc(v["N"]),
+            "crumb_mid": f'<a href="{root}{v["BASE"]}/">{esc(t["name"])}</a><span>/</span>', "crumb_here": esc(v["SHORT"]),
+            "steps_html": "".join(f"<li>{esc(s)}</li>" for s in v["S"]), "about_html": about_html(v, root, slug), "faq_html": faq_html(v["QA"]), "sizes_html": variant_chips(v["BASE"], root, slug),
+            "related_html": "".join(tool_card(BY_SLUG[s], root) for s in ([v["BASE"]] + t["related"])[:4]),
+        })
+        out = render(tpl, ctx)
+        write(os.path.join(ROOT, slug, "index.html"), out)
+        built.append((f"{slug}/", "0.8", out))
+    print(f"  {len(TOOLS)} tool pages, {len(VARIANTS)} exact-need pages")
+    return built
+
+
+def build_categories():
+    tpl = read(os.path.join(SRC, "templates", "category.html"))
+    root, built = "../", []
+    for c, name in CATS[:8]:
+        s, ts = CAT_SEO[c], GROUPS[c]
+        ts = sorted(ts, key=lambda t: POPULAR.index(t["slug"]) if t["slug"] in POPULAR else 999)
+        path = CAT_PATH[c] + "/"
+        url = f"{SITE_URL}/{path}"
+        also = [t for t in TOOLS if c in t["cats"] and HOME_CAT[t["slug"]] != c][:12]
+        jsonld = {"@context": "https://schema.org", "@graph": [
+            {"@type": "CollectionPage", "@id": url + "#page", "name": s["N"], "url": url, "description": s["D"], "inLanguage": "en-IN", "isPartOf": {"@id": SITE_URL + "/#website"}, "publisher": ORG,
+             "mainEntity": {"@type": "ItemList", "numberOfItems": len(ts), "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": t["name"], "url": f'{SITE_URL}/{t["slug"]}/'} for i, t in enumerate(ts)]}},
+            faq_ld(s["QA"]), crumbs_ld([("Home", SITE_URL + "/"), (cat_label(c), url)])]}
+        ctx = base_ctx(root, "category", full_title(s["T"]), s["D"], path, jsonld=jsonld, og=c)
+        sizes = [(k, v) for k, v in VARIANTS.items() if HOME_CAT[v["BASE"]] == c]
+        ctx.update({
+            "cat": c, "cat_label": esc(cat_label(c)), "all_label": "All " + esc(cat_label(c)), "h1": esc(s["N"]), "lead": esc(s["L"]), "count": str(len(ts)), "items": at_items(ts, root), "about_html": about_html(s, root, ""), "faq_html": faq_html(s["QA"]),
+            "also_html": f'<section class="at-sec"><h2>More tools that work with {esc(name)} files</h2><div class="at-grid">{at_items(also, root)}</div></section>' if also else "",
+            "sizes_html": '<nav class="sizes" aria-label="Popular needs"><span>Popular:</span>' + "".join(f'<a class="chip" href="{root}{k}/">{esc(v["SHORT"])}</a>' for k, v in sizes) + "</nav>" if sizes else "",
+            "other_cats": "".join(f'<a class="chip cat-{o}" href="{root}{CAT_PATH[o]}/">{esc(cat_label(o))}</a>' for o, n in CATS[:8] if o != c),
+        })
+        out = render(tpl, ctx)
+        write(os.path.join(ROOT, CAT_PATH[c], "index.html"), out)
+        built.append((path, "0.9", out))
+    print(f"  {len(built)} category pages")
+    return built
 
 
 def build_pages():
@@ -290,26 +410,23 @@ def build_pages():
             root = "../" * path.count("/")
         jsonld = meta.get("jsonld")
         if path == "":
-            jsonld = {
-                "@context": "https://schema.org",
-                "@graph": [
-                    {
-                        "@type": "WebSite",
-                        "name": "MiThinkBot",
-                        "url": SITE_URL + "/",
-                        "potentialAction": {"@type": "SearchAction", "target": SITE_URL + "/?q={search_term_string}", "query-input": "required name=search_term_string"},
-                    },
-                    {"@type": "Organization", "name": "MiThinkBot", "url": SITE_URL + "/", "logo": SITE_URL + "/assets/img/icon-512.png"},
-                ],
-            }
+            faqs = [(html.unescape(q), html.unescape(re.sub(r"<[^>]+>", "", x))) for q, x in re.findall(r"<details><summary>(.*?)</summary><p>(.*?)</p></details>", body, re.S)]
+            jsonld = {"@context": "https://schema.org", "@graph": [WEBSITE, ORG, app_ld("MiThinkBot", SITE_URL + "/", meta["desc"]), faq_ld(faqs)]}
+        elif path and path != "404.html" and not jsonld:
+            kind = {"about/": "AboutPage", "contact/": "ContactPage"}.get(path, "WebPage")
+            jsonld = {"@context": "https://schema.org", "@graph": [{"@type": kind, "name": meta["title"], "url": f"{SITE_URL}/{path}", "description": meta["desc"], "inLanguage": "en-IN", "isPartOf": {"@id": SITE_URL + "/#website"}, "publisher": ORG},
+                crumbs_ld([("Home", SITE_URL + "/"), (meta["title"].split(" — ")[0].split(" | ")[0], f"{SITE_URL}/{path}")])]}
         ctx = base_ctx(root, meta.get("page", name[:-5]), meta["title"], meta["desc"], "" if path == "404.html" else path,
-                       robots=meta.get("robots", "index,follow"), jsonld=jsonld, extra_head=meta.get("extra_head", ""))
+                       robots=meta.get("robots", "index,follow,max-image-preview:large,max-snippet:-1"), jsonld=jsonld, extra_head=meta.get("extra_head", ""))
         if path == "all-tools/":
             ctx["jsonld"] = json.dumps({"@context": "https://schema.org", "@type": "ItemList", "name": "All MiThinkBot tools", "numberOfItems": len(TOOLS), "itemListElement": [
                 {"@type": "ListItem", "position": i + 1, "name": t["name"], "url": f'{SITE_URL}/{t["slug"]}/'} for i, t in enumerate(TOOLS)]}, ensure_ascii=False)
             ctx["all_tools"] = all_tools_html(root)
             ctx["cat_links"] = "".join(f'<a class="chip cat-{c}" href="#{c}">{esc(n)}</a>' for c, n in CATS[:8])
+            ctx["need_links"] = "".join(f'<a class="chip" href="{root}{k}/">{esc(v["SHORT"])}</a>' for k, v in VARIANTS.items())
         if path == "":
+            ctx["need_links"] = "".join(f'<a class="chip" href="{root}{k}/">{esc(v["SHORT"])}</a>' for k, v in VARIANTS.items())
+            ctx["cat_cards"] = "".join(f'<a class="cat-card cat-{c}" href="{root}{CAT_PATH[c]}/"><b>{esc(cat_label(c))}</b><span>{esc(CAT_SEO[c]["L"])}</span><small>{len(GROUPS[c])} tools</small></a>' for c, n in CATS[:8])
             ctx["tool_cards"] = "".join(tool_card(t, root, hidden=t["slug"] not in POPULAR) for t in sorted(TOOLS, key=lambda t: POPULAR.index(t["slug"]) if t["slug"] in POPULAR else 999))
             tab = lambda c, n, k, on="false": f'<button class="cat-tab" role="tab" aria-selected="{on}" data-cat="{c}">{esc(n)} <span class="count">{k}</span></button>'
             ctx["cat_tabs"] = tab("popular", "Popular", len(POPULAR), "true") + tab("all", "All", len(TOOLS)) + "".join(tab(c, n, sum(1 for t in TOOLS if c in t["cats"])) for c, n in CATS)
@@ -318,9 +435,10 @@ def build_pages():
             f'<script src="{{{{root}}}}{s}?v={{{{ver}}}}" defer></script>\n' for s in meta.get("scripts", [])
         ) + "</body>\n</html>\n"
         out = os.path.join(ROOT, path if path.endswith(".html") else os.path.join(path, "index.html"))
-        write(out, render(doc, ctx))
-        if meta.get("sitemap", True) and path != "404.html":
-            built.append((path, meta.get("priority", "0.6")))
+        page = render(doc, ctx)
+        write(out, page)
+        if meta.get("sitemap", True) and path != "404.html" and "noindex" not in meta.get("robots", ""):
+            built.append((path, meta.get("priority", "0.6"), page))
     print(f"  {len(built)} content pages")
     return built
 
@@ -332,7 +450,7 @@ def keywords(t):
     """Search words that aren't already in the name or short text (keeps the registry small)."""
     have = set(re.findall(r"[a-z0-9]+", (t["name"] + " " + t["short"]).lower()))
     out = []
-    for w in re.findall(r"[a-z0-9]+", (t["title"].split("|")[0] + " " + t["desc"]).lower()):
+    for w in re.findall(r"[a-z0-9]+", (SEO[t["slug"]]["T"] + " " + t["title"].split("|")[0] + " " + t["desc"]).lower()):
         if w not in STOP and w not in have and w not in out:
             out.append(w)
     return " ".join(out)
@@ -394,18 +512,40 @@ def build_sw():
 
 
 def build_sitemap(pages):
-    urls = [(f"{SITE_URL}/{p}", pr) for p, pr in pages]
-    urls += [(f'{SITE_URL}/{t["slug"]}/', "0.9") for t in TOOLS]
-    body = "".join(f"  <url><loc>{u}</loc><lastmod>{TODAY}</lastmod><priority>{pr}</priority></url>\n" for u, pr in urls)
+    """lastmod changes only when the page's own content does (kept in src/lastmod.json)."""
+    store = os.path.join(SRC, "lastmod.json")
+    old = json.loads(read(store)) if os.path.exists(store) else {}
+    new, body = {}, ""
+    for path, pr, page in pages:
+        main = re.search(r"<main.*?</main>", page, re.S).group(0)
+        head = re.search(r"<title>.*?<link rel=\"canonical\"", page, re.S).group(0)
+        h = hashlib.sha1(re.sub(r"\?v=\d+", "", head + main).encode("utf8")).hexdigest()[:12]
+        date = old[path][1] if path in old and old[path][0] == h else TODAY
+        new[path] = [h, date]
+        body += f"  <url><loc>{SITE_URL}/{path}</loc><lastmod>{date}</lastmod><priority>{pr}</priority></url>\n"
+    write(store, json.dumps(new, indent=0, ensure_ascii=False) + "\n")
     write(os.path.join(ROOT, "sitemap.xml"), f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{body}</urlset>\n')
-    write(os.path.join(ROOT, "robots.txt"), f"User-agent: *\nAllow: /\nDisallow: /admin/\n\nSitemap: {SITE_URL}/sitemap.xml\n")
+    write(os.path.join(ROOT, "robots.txt"), f"User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /dev/\n\nSitemap: {SITE_URL}/sitemap.xml\n")
+    print(f"  {len(pages)} addresses in the sitemap")
+
+
+def build_llms():
+    """A plain list of the tools for AI assistants (llmstxt.org)."""
+    out = [f"# MiThinkBot\n\n> {len(TOOLS)} free online tools for PDF, Word, Excel, PowerPoint, image, text and file jobs. Everything runs in the visitor's browser: files are never uploaded, there is no watermark and no sign-up. Made in India, with exam, GST and rupee formats built in.\n"]
+    for c, n in CATS[:8]:
+        out.append(f"\n## {cat_label(c)}\n\n- [{CAT_SEO[c]['N']}]({SITE_URL}/{CAT_PATH[c]}/): {CAT_SEO[c]['L']}\n" + "".join(f'- [{t["name"]}]({SITE_URL}/{t["slug"]}/): {t["short"]}\n' for t in GROUPS[c]))
+    out.append("\n## Ready-made settings\n\n" + "".join(f'- [{v["N"]}]({SITE_URL}/{k}/): {v["L"]}\n' for k, v in VARIANTS.items()))
+    out.append(f"\n## About\n\n- [About MiThinkBot]({SITE_URL}/about/)\n- [Privacy policy]({SITE_URL}/privacy/)\n- [Contact]({SITE_URL}/contact/)\n")
+    write(os.path.join(ROOT, "llms.txt"), "".join(out))
 
 
 if __name__ == "__main__":
     print("Building MiThinkBot…")
     build_registry()
-    build_tools()
+    tools = build_tools()
+    cats = build_categories()
     pages = build_pages()
-    build_sitemap(pages)
+    build_sitemap(pages[:1] + cats + tools + pages[1:] if pages and pages[0][0] == "" else pages + cats + tools)
+    build_llms()
     build_sw()
     print("Done.")

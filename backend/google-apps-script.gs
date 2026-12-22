@@ -25,7 +25,8 @@ var HEADERS = {
   _Resets:    ['Email', 'Code', 'Expires']
 };
 
-function doGet() {
+function doGet(e) {
+  if (e && e.parameter && e.parameter.action === 'stats') return json_({ ok: true, docs: docs_() });
   return json_({ ok: true, backend: 'google-sheets', message: 'MiThinkBot backend is running.' });
 }
 
@@ -110,6 +111,19 @@ function checkPassword_(email, clientHash) {
   return sha256_(v[1] + ':' + clientHash) === v[2];
 }
 
+/** Documents done on the site so far (successful runs only). Counted from the sheet once, then kept in a property. */
+function docs_(add) {
+  var props = PropertiesService.getScriptProperties(), n = props.getProperty('DOCS_DONE');
+  if (n === null) {
+    var sh = sheet_('ToolUsage'), last = sh.getLastRow(); n = 0;
+    if (last > 1) sh.getRange(2, 5, last - 1, 6).getValues().forEach(function (r) { if (r[5] === 'ok') n += Math.max(1, Number(r[0]) || 0); });
+    props.setProperty('DOCS_DONE', String(n)); return Number(n); // the row that was just added is already in the sheet
+  }
+  n = Number(n) || 0;
+  if (add) { n += add; props.setProperty('DOCS_DONE', String(n)); }
+  return n;
+}
+
 /* ------------------------------------------------------------------ actions */
 function handle_(p) {
   var a = p.action, t = now_();
@@ -177,7 +191,7 @@ function handle_(p) {
     case 'event': {
       var kb = function (v) { return Math.round((Number(v) || 0) / 102.4) / 10; };
       append_('ToolUsage', [t, me ? me.email : '', vid, clean_(p.tool, 40), Number(p.files) || 0, kb(p.inBytes), kb(p.outBytes), Math.round((Number(p.ms) || 0) / 10) / 100, dev, p.ok ? 'ok' : 'error: ' + clean_(p.error, 160)]);
-      return { ok: true };
+      return { ok: true, docs: docs_(p.ok ? Math.min(50, Math.max(1, Number(p.files) || 0)) : 0) };
     }
 
     case 'contact': {

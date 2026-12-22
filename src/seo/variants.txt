@@ -1,0 +1,350 @@
+# Pages for one exact need. Each one opens the real tool with the settings already filled in.
+# BASE = tool · SET = settings · SHORT = link text · FAMILY = pages linked to each other · S = steps
+
+## compress-pdf-to-100kb
+BASE: compress-pdf
+SET: level=target&target=100
+FAMILY: pdfkb
+SHORT: PDF to 100 KB
+T: Compress PDF to 100KB Online Free – No Sign-up
+D: Compress a PDF to 100KB or less online for free. The 100 KB limit is already set. Add your file and download. No sign-up, no watermark, no upload.
+N: Compress PDF to 100 KB
+L: The limit is set to 100 KB. Add your PDF and get the clearest version that fits.
+S: Drop your PDF. Target size is already set to 100 KB.
+S: Press Compress PDF and wait while different settings are tried.
+S: Check that the text is readable, then download the file.
+H: What fits in 100 KB?
+P: 100 KB is a tight limit. It works well for one or two pages, such as an ID card, a marksheet or a certificate. A page of plain text needs very little space, while a colour scan needs much more.
+P: If a scan of several pages looks blurry at 100 KB, scan it again in black and white with Document Scanner, or upload the pages as separate files if the form allows this.
+Q: My PDF is still above 100 KB. What can I do?
+A: Delete pages you don't need, turn the file into black and white with Grayscale PDF, or scan the paper again at a lower quality. Then compress it once more.
+Q: Is the text still readable at 100 KB?
+A: For one or two pages, normally yes. Always open the file and check small print before you upload it.
+Q: Will my document be uploaded to a server?
+A: No. The PDF is made smaller inside your browser and never leaves your device.
+
+## compress-pdf-to-200kb
+BASE: compress-pdf
+SET: level=target&target=200
+FAMILY: pdfkb
+SHORT: PDF to 200 KB
+T: Compress PDF to 200KB Online Free – No Sign-up
+D: Compress a PDF to 200KB or less online for free for job, exam and government forms. The limit is already set. No sign-up, no watermark, no upload.
+N: Compress PDF to 200 KB
+L: The limit is set to 200 KB, as many job and government forms ask. Add your PDF and download.
+S: Drop your PDF. Target size is already set to 200 KB.
+S: Press Compress PDF. The best quality that fits is found for you.
+S: Open the result once to check it, then upload it to your form.
+H: Get a certificate or marksheet under 200 KB
+P: 200 KB is a common limit for certificates, caste and income documents, and ID proofs. One to three scanned pages usually stay clear at this size.
+P: When the form wants several certificates in one file, merge them first and compress the joined PDF. Compressing each file and merging later can put you over the limit again.
+Q: How do I convert a photo to a PDF under 200 KB?
+A: Make the PDF with JPG to PDF, then open it here. Crop the photo first so that only the document is left, because the table around it also takes space.
+Q: The site says my file is too large, but it shows 200 KB. Why?
+A: Some sites count 200 KB as 200,000 bytes. Type 190 as the target and try again.
+Q: Does it work on a phone?
+A: Yes. Open the page in your browser, choose the PDF and save the smaller file.
+
+## compress-pdf-to-300kb
+BASE: compress-pdf
+SET: level=target&target=300
+FAMILY: pdfkb
+SHORT: PDF to 300 KB
+T: Compress PDF to 300KB Online Free – No Sign-up
+D: Compress a PDF to 300KB or less online for free. Good for multi-page certificates and application forms. The limit is already set. No upload.
+N: Compress PDF to 300 KB
+L: The limit is set to 300 KB. That's enough for a few clear pages.
+S: Drop your PDF. Target size is already set to 300 KB.
+S: Press Compress PDF and let the tool find the right quality.
+S: Download the file and check the small text.
+H: A good size for two to five pages
+P: At 300 KB, a short application with a photo or a few scanned pages usually stays easy to read. Text-only documents often fit without any visible change.
+P: Colour is what takes the most space. If the colours don't matter, black and white leaves more room for sharp letters.
+Q: Should I choose 300 KB or the exact limit of my form?
+A: Use the limit of your form. A larger file looks better, so don't go lower than you have to. You can change the number before you start.
+Q: Can I compress several PDFs to 300 KB each?
+A: Yes. Add them together, and the limit applies to each file.
+Q: Does it add a watermark?
+A: No. The file has nothing added to it.
+
+## compress-pdf-to-500kb
+BASE: compress-pdf
+SET: level=target&target=500
+FAMILY: pdfkb
+SHORT: PDF to 500 KB
+T: Compress PDF to 500KB Online Free – No Sign-up
+D: Compress a PDF to 500KB or less online for free for forms, portals and email. The limit is already set. No sign-up, no watermark, no upload.
+N: Compress PDF to 500 KB
+L: The limit is set to 500 KB. Add your PDF and get a clear file that fits.
+S: Drop your PDF. Target size is already set to 500 KB.
+S: Press Compress PDF.
+S: Compare the size before and after, then download.
+H: Clear documents for university and job portals
+P: 500 KB is a comfortable limit for résumés with a photo, transcripts and short reports. Most files of up to about ten pages keep good quality.
+P: If your résumé is far bigger than this, the reason is almost always one large photo. Crop it or make it smaller before you create the PDF.
+Q: How do I reduce a PDF from 5 MB to 500 KB?
+A: Add it here and press the button. A 5 MB scan with a few pages usually reaches 500 KB. With 50 colour pages, the pictures will get visibly softer.
+Q: Will links and text still work?
+A: If gentle compression is enough, yes. If the file has to be made much smaller, pages may be saved as pictures, and then text can't be selected. The result tells you.
+Q: Is there a daily limit?
+A: No. Use it as often as you like.
+
+## compress-pdf-to-1mb
+BASE: compress-pdf
+SET: level=target&target=1024
+FAMILY: pdfkb
+SHORT: PDF to 1 MB
+T: Compress PDF to 1MB Online Free – No Sign-up
+D: Compress a PDF to 1MB or less online for free. Good for scans, reports and email attachments. The limit is already set. No sign-up and no upload.
+N: Compress PDF to 1 MB
+L: The limit is set to 1 MB (1,024 KB). Good for longer scans, reports and portfolios.
+S: Drop your PDF. Target size is already set to 1024 KB, which is 1 MB.
+S: Press Compress PDF.
+S: Download the smaller file.
+H: Make a large scan small enough to send
+P: Phone scans often reach 10 or 20 MB. At 1 MB, ten to fifteen pages in black and white usually stay clear, and the file is quick to send even on a slow connection.
+P: For a limit of 2 MB, type 2048. For 5 MB, type 5120.
+Q: Can I compress a 100 MB PDF to 1 MB?
+A: Only if it has few pages. Split a long document first, or accept a higher limit so that it stays readable.
+Q: How small should a PDF for email be?
+A: Gmail accepts up to 25 MB in one email. Below 5 MB is kinder to people who read mail on a phone.
+Q: Are my files private?
+A: Yes. They stay on your device from start to finish.
+
+## resize-image-to-20kb
+BASE: compress-image-to-kb
+SET: kb=20
+FAMILY: imgkb
+SHORT: Photo to 20 KB
+T: Resize Image to 20KB Online Free – JPG & Signature
+D: Resize an image to 20KB or less online for free. Good for signatures and small form photos. Set width and height too. No sign-up, no upload.
+N: Resize image to 20 KB
+L: The limit is set to 20 KB. Add a photo or signature and download a JPG that fits.
+S: Drop your photo or signature. The limit is already set to 20 KB.
+S: Type the width and height if your form asks for them.
+S: Press Resize to KB and download the JPG.
+H: The usual size for signatures
+P: Many forms want the signature between 10 and 20 KB. Sign with a dark pen on white paper, crop close to the ink and it stays clear at this size.
+P: A face photo at 20 KB should be small, for example 200 × 230 pixels. A large photo with the same limit looks blocky.
+Q: How do I make a signature between 10 KB and 20 KB?
+A: Keep 20 as the maximum and type 10 as the minimum. If it comes out too small, use a larger width and height.
+Q: Why does my photo look blurry at 20 KB?
+A: There are too many pixels for such a small file. Set the width and height that the form asks for and try again.
+Q: Can I resize many photos to 20 KB together?
+A: Yes. Add up to 50 and download them in one ZIP.
+
+## resize-image-to-50kb
+BASE: compress-image-to-kb
+SET: kb=50
+FAMILY: imgkb
+SHORT: Photo to 50 KB
+T: Resize Image to 50KB Online Free – JPG Photo
+D: Resize an image to 50KB or less online for free for exam, job and college forms. Set a minimum size, width and height as well. No upload.
+N: Resize image to 50 KB
+L: The limit is set to 50 KB, the most common limit for a form photo.
+S: Drop your photo. The limit is already set to 50 KB.
+S: For a rule like “20 to 50 KB”, type 20 as the minimum.
+S: Press Resize to KB and download the JPG.
+H: The usual size for a form photo
+P: Forms often ask for a photo between 20 and 50 KB. At a size such as 350 × 450 pixels, a face stays sharp and well inside the limit.
+P: If your form is for SSC, UPSC, IBPS, NEET or Railways, the exam resizer also crops the photo to the right shape for you.
+Q: My form asks for 20 to 50 KB. What do I type?
+A: 50 as the maximum and 20 as the minimum.
+Q: How do I check the size of a photo?
+A: The new size is shown under each result. On a phone, you can also open the photo's details in your gallery.
+Q: Does the photo have to be a JPG?
+A: Most forms accept only JPG or JPEG, so that's the default here. PNG and HEIC photos are changed to JPG.
+
+## resize-image-to-100kb
+BASE: compress-image-to-kb
+SET: kb=100
+FAMILY: imgkb
+SHORT: Photo to 100 KB
+T: Resize Image to 100KB Online Free – JPG Photo
+D: Resize an image to 100KB or less online for free. Keep a clear photo for forms, websites and email. Set exact width and height. No upload.
+N: Resize image to 100 KB
+L: The limit is set to 100 KB. Photos stay clear at this size.
+S: Drop your photo. The limit is already set to 100 KB.
+S: Add a width and height if you need exact pixels.
+S: Press Resize to KB and download.
+H: Small file, clear picture
+P: 100 KB is enough for a sharp photo of about 800 to 1,000 pixels, a scanned ID card or a product picture for a website.
+P: For documents with small print, 100 KB can be tight. Crop away the background so that all the space goes to the text.
+Q: How do I reduce a photo from 5 MB to 100 KB?
+A: Add it and press the button. The picture is made smaller in pixels and quality until it fits, and it still looks good on a screen.
+Q: Can I resize a PNG to 100 KB?
+A: Yes. It's saved as a JPG, or as WebP if you choose that.
+Q: Is it free for many photos?
+A: Yes. There is no payment and no daily limit.
+
+## resize-image-to-200kb
+BASE: compress-image-to-kb
+SET: kb=200
+FAMILY: imgkb
+SHORT: Photo to 200 KB
+T: Resize Image to 200KB Online Free – JPG Photo
+D: Resize an image to 200KB or less online for free for forms, property listings and websites. High quality, many photos at once. No upload.
+N: Resize image to 200 KB
+L: The limit is set to 200 KB. Good for photos with details, documents and listings.
+S: Drop your photos. The limit is already set to 200 KB.
+S: Set a width such as 1200 pixels if the picture is for a website.
+S: Press Resize to KB and download one by one or as a ZIP.
+H: Good quality for documents and websites
+P: At 200 KB, a full-screen photo or a scanned certificate looks nearly the same as the original. It's a sensible limit for website pictures too, because pages load faster.
+Q: Which width should I choose for a website?
+A: 1200 pixels is enough for most blog and shop pictures. Use 1920 pixels for full-width banners.
+Q: Will the colours change?
+A: No. Only the size and the level of detail change.
+Q: Can I set different limits for different photos?
+A: Do them in two rounds. One limit applies to all the photos you add together.
+
+## ssc-photo-resizer
+BASE: exam-photo-resizer
+SET: preset=ssc
+FAMILY: exam
+SHORT: SSC photo & signature
+T: SSC Photo Resizer & Signature Resizer – Free Online
+D: Resize your photo and signature for SSC CGL, CHSL, MTS and GD forms online for free. Right pixels and KB are set for you. No upload, no sign-up.
+N: SSC photo and signature resizer
+L: SSC is already chosen. Add your photo or signature, place the frame and download a JPG that fits.
+S: Add your photo or signature. SSC is already chosen.
+S: Choose Photo or Signature and move the frame over it.
+S: Press Make it form-ready and download the JPG.
+H: Sizes used for SSC forms
+P: Photo: 350 × 450 pixels, 20 to 50 KB. Signature: 400 × 200 pixels, 10 to 20 KB. Both are saved as JPG.
+P: SSC has changed its photo rules before, and some forms take a live photo with the camera. Always read the notification for your exam. If the numbers are different, choose Custom size and type the new ones.
+Q: How do I make my SSC signature 10 to 20 KB?
+A: Sign on white paper with a black pen, photograph it in daylight, choose Signature and turn on Clean up paper background.
+Q: Can I wear glasses in the SSC photo?
+A: Recent notices ask for a photo without cap or spectacles. Check the instructions in your form.
+Q: Why was my photo rejected?
+A: The usual reasons are a dark or busy background, a face that is too small, or a blurry picture. Take a new one in daylight in front of a plain, light wall.
+
+## upsc-photo-resizer
+BASE: exam-photo-resizer
+SET: preset=upsc
+FAMILY: exam
+SHORT: UPSC photo & signature
+T: UPSC Photo Resizer & Signature Resizer – Free Online
+D: Resize your photo and signature for UPSC CSE, NDA and CDS forms online for free. Square shape and KB range are set for you. No upload.
+N: UPSC photo and signature resizer
+L: UPSC is already chosen. Add your photo or signature and download a square JPG in the right KB range.
+S: Add your photo or signature. UPSC is already chosen.
+S: Choose Photo or Signature and place the square frame.
+S: Press Make it form-ready and download the JPG.
+H: Sizes used for UPSC forms
+P: Photo and signature: square, 550 × 550 pixels, between 20 and 300 KB, saved as JPG.
+P: UPSC usually publishes detailed photo instructions with each notification, for example about how old the photo may be and whether your name and date must be on it. Follow the latest notice, and use Custom size if the numbers have changed.
+Q: Does the UPSC photo need a name and date?
+A: Some notifications ask for this. If yours does, write it on a paper slip in the photo or add it with an image editor before you resize.
+Q: Why is the photo square?
+A: UPSC sets the same smallest and largest limits for width and height, so a square picture always fits.
+Q: Can I use the same photo for NDA and CDS?
+A: Usually yes, because they use the same UPSC portal. Check the notice for each exam.
+
+## neet-photo-resizer
+BASE: exam-photo-resizer
+SET: preset=neet
+FAMILY: exam
+SHORT: NEET photo & signature
+T: NEET Photo Resizer – Photo, Signature & Thumb, Free
+D: Resize your photo, signature and thumb impression for the NEET form online for free. The right KB limits are set for you. No upload, no sign-up.
+N: NEET photo, signature and thumb resizer
+L: NEET is already chosen. Prepare your photo, signature and thumb impression one after another.
+S: Add your photo. NEET is already chosen.
+S: Choose Photo, Signature or Thumb and place the frame.
+S: Download the JPG, then repeat for the next one.
+H: Sizes used for the NEET form
+P: Photo: 10 to 200 KB. Signature: 4 to 30 KB. Thumb impression: 10 to 200 KB. All are saved as JPG.
+P: NTA also asks for a postcard-size photo and finger impressions in some years. Read the information bulletin of your year and use Custom size for anything that isn't in the list.
+Q: Which background should the NEET photo have?
+A: White, with the face large and clear and both ears visible. Passport Photo Maker can change the background to white.
+Q: How do I scan my thumb impression?
+A: Press your thumb on an ink pad, then on white paper. Take a photo from straight above in good light and choose Thumb.
+Q: Can parents do this on a phone?
+A: Yes. The page works in a phone browser, and the photo can come straight from the camera.
+
+## ibps-photo-resizer
+BASE: exam-photo-resizer
+SET: preset=ibps
+FAMILY: exam
+SHORT: IBPS photo & signature
+T: IBPS Photo Resizer & Signature Resizer – Free Online
+D: Resize your photo, signature and thumb impression for IBPS PO, Clerk and RRB forms online for free. Pixels and KB are set for you. No upload.
+N: IBPS photo and signature resizer
+L: IBPS is already chosen. Add your photo, signature or thumb impression and download the right size.
+S: Add your picture. IBPS is already chosen.
+S: Choose Photo, Signature or Thumb and place the frame.
+S: Press Make it form-ready and download the JPG.
+H: Sizes used for IBPS forms
+P: Photo: 200 × 230 pixels, 20 to 50 KB. Signature: 140 × 60 pixels, 10 to 20 KB. Thumb impression: 240 × 240 pixels, 20 to 50 KB. SBI forms use the same sizes.
+P: IBPS also asks for a handwritten declaration, commonly 800 × 400 pixels and 50 to 100 KB. Choose Custom size for it and check the numbers in your notification.
+Q: Can I sign in capital letters?
+A: No. IBPS notices say that a signature in capital letters isn't accepted.
+Q: Which pen should I use?
+A: Black ink on white paper. Clean up paper background then makes the paper fully white.
+Q: Is this the official IBPS tool?
+A: No. MiThinkBot isn't connected with IBPS or any exam body. It only prepares your pictures.
+
+## webp-to-jpg
+BASE: image-converter
+SET: fmt=jpg
+FAMILY: webp
+SHORT: WebP to JPG
+T: WebP to JPG Converter – Free Online, Bulk
+D: Convert WebP to JPG online for free. Change one image or up to 50 at once, choose the quality and download as a ZIP. No sign-up, no upload.
+N: WebP to JPG converter
+L: Turn WebP pictures from websites into JPG files that open everywhere.
+S: Drop your .webp files. JPG is already chosen.
+S: Keep 90% quality or change it.
+S: Press Convert and download the JPGs.
+H: Why pictures are saved as WebP
+P: Websites use WebP because it loads quickly. When you save such a picture, older programs, printers and upload forms may refuse it. JPG works in all of them.
+Q: Does WebP to JPG lose quality?
+A: A little, but you won't see it at 90% or higher.
+Q: What happens to a transparent background?
+A: JPG can't be transparent, so the area becomes a solid colour. Choose PNG to keep it.
+Q: Can I convert many WebP files together?
+A: Yes, up to 50 at a time.
+
+## webp-to-png
+BASE: image-converter
+SET: fmt=png
+FAMILY: webp
+SHORT: WebP to PNG
+T: WebP to PNG Converter – Free, Keeps Transparency
+D: Convert WebP to PNG online for free and keep the transparent background. Many files at once, no quality loss. No sign-up and no upload.
+N: WebP to PNG converter
+L: Change WebP into PNG without losing the transparent background.
+S: Drop your .webp files. PNG is already chosen.
+S: Press Convert.
+S: Download the PNGs one by one or as a ZIP.
+H: Best for logos, stickers and graphics
+P: PNG keeps transparent areas and sharp edges, so it's the right choice for logos, icons and stickers that you want to edit or place on another picture. For photos, JPG gives a much smaller file.
+Q: Is a PNG bigger than a WebP?
+A: Yes, often several times bigger, because PNG doesn't drop any detail.
+Q: Can I open the PNG in Photoshop or Canva?
+A: Yes. Every design program opens PNG.
+Q: What about an animated WebP?
+A: Only one frame is saved, because PNG pictures don't move.
+
+## jpg-to-webp
+BASE: image-converter
+SET: fmt=webp
+FAMILY: webp
+SHORT: JPG to WebP
+T: JPG to WebP Converter – Free Online, Smaller Files
+D: Convert JPG and PNG to WebP online for free and make your website faster. Set the quality and convert many images at once. No upload.
+N: JPG to WebP converter
+L: Make website pictures smaller with the same look.
+S: Drop your JPG or PNG files. WebP is already chosen.
+S: Set the quality. 80% suits most websites.
+S: Press Convert and download the files as a ZIP.
+H: Faster pages with smaller pictures
+P: A WebP file is often about a quarter smaller than a JPG that looks the same. Smaller pictures make a page load faster on mobile data, which visitors and Google both like. All modern browsers show WebP.
+Q: Does WordPress support WebP?
+A: Yes, since version 5.8. Upload the files like any other picture.
+Q: Which quality should I choose?
+A: Start with 80%. Go up to 90% for product photos with fine details.
+Q: Should I keep the JPG?
+A: Yes. Keep your originals and use the WebP copies on your website.

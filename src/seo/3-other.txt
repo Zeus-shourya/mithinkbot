@@ -1,0 +1,527 @@
+# Search content for image, business, text and file tools. See 1-pdf.txt for the format.
+
+## image-compressor
+T: Compress Image Online Free – Reduce JPG & PNG Size
+D: Compress images online for free. Reduce JPG, PNG and WebP size without visible quality loss, many photos at once. No sign-up and no upload.
+H: Reduce image size without visible loss
+P: A phone photo is often 3 to 8 MB, far more than a website, email or form needs. Lower the quality to about 75% and most photos look the same at a fraction of the size. Add a maximum width to shrink them further.
+P: If you have an exact limit, such as 50 KB, use Resize Photo to KB. It finds the right setting for you.
+Q: How do I compress an image to 50 KB or 100 KB?
+A: Open Resize Photo to KB, type the limit and add the photo. This page is better when you just want smaller files with good quality.
+Q: Can I compress many images together?
+A: Yes, up to 50 at a time. Download them one by one or as a ZIP.
+
+## image-resizer
+T: Resize Image Online Free – Pixels or Percentage
+D: Resize images online for free by pixels or percentage. Change the size of JPG, PNG and WebP photos, one or many at once. No sign-up, no upload.
+H: Change the width and height of a photo
+P: Set exact pixels for a form, a profile picture or a website banner, or scale by percentage to make a whole batch smaller. The shape stays the same unless you unlock it.
+Q: How do I resize an image in cm?
+A: Convert cm to pixels first. At 300 DPI, 1 cm is about 118 pixels, so 3.5 × 4.5 cm is 413 × 531 pixels. Type those numbers here.
+Q: How do I resize an image in KB?
+A: Pixels and KB are different things. For a file size limit such as 20 KB or 100 KB, use Resize Photo to KB.
+
+## image-cropper
+T: Crop Image Online Free – JPG, PNG & WebP
+H: Cut a photo to the right shape
+P: Remove what you don't need at the edges, or choose a fixed shape for Instagram, YouTube or a profile picture. The size in pixels is shown while you drag.
+Q: How do I crop an image to an exact size in pixels?
+A: Crop to the right shape here, then open the picture in Image Resizer and type the width and height.
+Q: Can I crop an image in a circle?
+A: No, the crop is always a rectangle. Most apps show a square photo as a circle by themselves, so crop to 1:1.
+
+## jpg-to-png
+T: JPG to PNG Converter Online Free – High Quality
+H: When to change a JPG into a PNG
+P: Some websites, design programs and forms accept only PNG. It's also better when you will edit the picture several times, because a PNG doesn't lose quality each time it's saved.
+Q: How do I convert JPG to a transparent PNG?
+A: Changing the format doesn't remove the background. Use Background Remover, which gives you a PNG with a transparent background.
+Q: Can I convert JPEG to PNG in bulk?
+A: Yes. Add up to 50 pictures and download them in one ZIP. JPG and JPEG are the same format.
+
+## png-to-jpg
+T: PNG to JPG Converter Online Free – Bulk & Fast
+H: Make PNG pictures smaller and easier to upload
+P: Many forms accept only JPG, and photos saved as PNG are often five to ten times larger than they need to be. Convert one picture or a whole folder, and choose the colour that replaces transparent areas.
+Q: How do I convert PNG to JPG without losing quality?
+A: Set the quality to 95% or higher. JPG always loses a tiny bit, but you won't see it at this setting.
+Q: Is JPEG the same as JPG?
+A: Yes. They are two endings for the same format, and forms that ask for JPEG accept .jpg files.
+
+## background-remover
+T: Background Remover – Free Online, HD PNG Download
+D: Remove the background from an image online for free with AI. Download a high-resolution transparent PNG or add a plain colour. No sign-up and no upload.
+H: Transparent PNGs without sign-up
+P: Cut out a product for your online shop, a person for a poster or your logo for a visiting card. You get the picture at up to 2,600 pixels on the long side, with a transparent background or a plain colour such as white or blue.
+Q: Can I download in HD for free?
+A: Yes. Photos up to 2,600 pixels keep their full size, and larger ones are brought down to that. There is no watermark and no payment.
+Q: How do I remove the background from a signature?
+A: Use Signature Maker and choose From a photo. It's made for ink on paper and gives a cleaner result than a photo cut-out.
+
+## passport-photo-maker
+T: Passport Size Photo Maker – Free Online, India & Visa
+D: Make a passport size photo online for free. India 35×45 mm, US 2×2 inch, UK and more, white background, and a 4×6 or A4 sheet to print. No upload.
+H: Make passport size photos at home
+P: Take a photo in daylight against a plain wall, choose the country and crop around the face. The background can be changed to white or blue, and you get a sheet with several photos to print at any photo shop.
+Q: What is the passport photo size in India?
+A: 35 × 45 mm is the common size, with a plain white background. Some forms, such as OCI, ask for 2 × 2 inches (51 × 51 mm). Check the latest rules on the official website before you apply.
+Q: How many photos fit on a 4×6 sheet?
+A: Usually eight photos of 35 × 45 mm. An A4 sheet holds many more.
+
+## ocr-image-to-text
+T: Image to Text Converter – Free Online OCR (Hindi Too)
+D: Convert image to text online for free with OCR. Copy text from photos, screenshots and scanned PDFs in Hindi, English and more. No upload.
+H: Copy text from a photo or screenshot
+P: Take a photo of a notice, a book page, a bill or a slide, and get text you can paste into WhatsApp, Word or Google Docs. Printed text works best. Handwriting usually isn't read correctly.
+Q: How do I convert an image to text in Hindi?
+A: Choose Hindi as the document language before you start. If the page also has English, set English as the second language.
+Q: How do I put the text into Word?
+A: Copy the text and paste it into Word, or download the .txt file and open it with Text to Word.
+
+## image-converter
+T: Image Converter – JPG, PNG, WebP, HEIC Free Online
+H: Change any picture to the format you need
+P: Turn a WebP from a website into a JPG, an iPhone HEIC into a PNG, or a folder of photos into small WebP files. Mixed formats can go in together, and all of them come out in the format you pick.
+Q: How do I convert WebP to JPG?
+A: Add the .webp file, choose JPG and press Convert.
+Q: Can I convert an image to PDF here?
+A: Use JPG to PDF. It accepts photos in different formats and joins them into one document.
+
+## heic-to-jpg
+T: HEIC to JPG Converter – Free Online, Bulk
+D: Convert HEIC to JPG online for free. Open iPhone photos on Windows, Android and in forms, many at once and in full quality. No software, no upload.
+H: Open iPhone photos anywhere
+P: iPhones save photos as HEIC, which many computers and upload forms can't read. Convert one photo or a whole album to JPG at full size, without installing a program.
+Q: How do I convert HEIC to JPG on Windows?
+A: Open this page in Chrome or Edge, drop the .heic files in and download the JPGs.
+Q: How do I stop my iPhone from saving HEIC?
+A: Open Settings, Camera, Formats and choose Most Compatible. New photos are then saved as JPG.
+
+## rotate-image
+T: Rotate Image Online Free – Flip & Mirror Photos
+H: Turn, mirror and straighten pictures
+P: Fix a photo that shows sideways, turn a selfie the right way round or straighten a tilted scan by a few degrees. All the pictures you add get the same change.
+Q: How do I mirror an image online?
+A: Tick Flip horizontally and set Rotate to None. The left and right sides change places.
+Q: How do I rotate an image by 5 degrees?
+A: Choose Custom and move the angle to 5°. The corners are filled with the colour you pick.
+
+## watermark-image
+T: Add Watermark to Photo Online Free – Text or Logo
+D: Add a watermark to photos online for free. Put your name or logo on many pictures at once, choose the position and opacity. No sign-up, no upload.
+H: Put your name or logo on photos
+P: Photographers, property dealers and online sellers mark their pictures so that others can't use them as their own. Set it once and it goes on all your photos in the same place and size.
+Q: How do I add a logo to a photo online?
+A: Choose Logo, pick your PNG or JPG and set the position. A PNG with a transparent background looks best.
+Q: Can I watermark photos in bulk?
+A: Yes, up to 50 at a time, and you download them in one ZIP.
+
+## remove-exif
+T: Remove Metadata from Photo – EXIF Remover Free
+D: Remove EXIF data and metadata from photos online for free. See and delete GPS location, date and camera details before sharing. No upload.
+H: Remove location and camera details from photos
+P: Photos from a phone can hold the exact place where they were taken. Check this before you post a picture of your home, your children or something you're selling. The photo looks the same after cleaning.
+Q: How do I see the metadata of a photo?
+A: Drop the photo here. The location, date, camera and other details are listed before anything is removed.
+Q: Does it work for videos?
+A: No, only for photos. For Word, Excel and PDF files use Document Metadata Remover.
+
+## qr-code-generator
+T: QR Code Generator – Free Online with Logo, UPI & Wi-Fi
+D: Create a QR code online for free with your logo and colours. For links, UPI payment, Wi-Fi, WhatsApp and contacts. Never expires. No sign-up.
+H: QR codes that work forever
+P: Many free generators stop your code after a trial. Here the information is inside the code itself, so it keeps working as long as the link or number does. Print it on menus, posters, visiting cards or packets.
+Q: How do I make a QR code for a Google Maps location?
+A: Open the place in Google Maps, tap Share, copy the link and paste it here as a website.
+Q: Which file should I use for printing?
+A: SVG, because it stays sharp at any size. PNG is fine for small prints and for sharing on a phone.
+
+## invoice-generator
+T: Free Invoice Generator with GST – No Login, PDF
+D: Make a GST invoice online for free without login. Add logo, HSN, CGST, SGST or IGST and a UPI QR code, and download the PDF. No watermark.
+H: Make a GST bill in a few minutes
+P: Enter your details once and they're filled in next time. Add the items, choose CGST + SGST for the same state or IGST for another state, and the totals are worked out as you type. Customers can pay by scanning the UPI code on the invoice.
+Q: What should a GST invoice contain?
+A: The names, addresses and GSTIN of seller and buyer, invoice number and date, HSN or SAC codes, quantity, value, tax rates and tax amounts. Ask your accountant if you're not sure about a special case.
+Q: Can I make an invoice without GST?
+A: Yes. Leave the GSTIN empty and set the tax to 0.
+
+## compress-image-to-kb
+T: Resize Image to 20KB, 50KB or 100KB – Free Online
+D: Resize an image to 20KB, 50KB, 100KB or 200KB online for free. Set exact KB, width and height for job and exam forms. No sign-up, no upload.
+H: Get a photo under an exact KB limit
+P: Online forms reject a photo that is 51 KB when the limit is 50. Type the limit and the tool tries many settings to find the best-looking photo that still fits. You can set the width, height and a minimum size as well.
+Q: How do I resize a photo to between 20 KB and 50 KB?
+A: Type 50 as the maximum and 20 as the minimum. If the form also gives a size in pixels, fill in width and height.
+Q: How do I increase the KB size of an image?
+A: Set larger pixels for the width and height and a minimum KB. A bigger picture needs more KB, though it won't show more detail than before.
+
+## exam-photo-resizer
+T: SSC, UPSC, IBPS & NEET Photo Signature Resizer Free
+D: Resize your photo and signature for SSC, UPSC, IBPS, SBI, NEET, JEE, CUET and Railway forms online for free. Right pixels and KB. No upload.
+H: Photo and signature in the size your form needs
+P: Choose the exam, then photo, signature or thumb impression. The frame takes the right shape, and the file is saved in the right pixels and KB. If the new notification gives other numbers, choose Custom size and type them.
+Q: How do I resize my signature to 10–20 KB?
+A: Sign on white paper with a dark pen, take a photo in good light, choose Signature and your exam. Clean up paper background makes the paper white.
+Q: Does the photo need a name and date on it?
+A: Some notifications ask for it and others don't allow it. Read the instructions for your exam before you upload.
+
+## document-scanner
+T: Scan Document Online Free – Phone Photo to PDF
+D: Scan documents online for free with your phone camera. Turn photos of papers into a clean black-and-white PDF without shadows. No app, no upload.
+H: Use your phone as a scanner
+P: Photograph marksheets, bills or handwritten notes and get a clean PDF with white paper and dark writing. Add as many pages as you like and put them in order before you save.
+Q: How do I scan a document and make a PDF on my phone?
+A: Open this page, tap the camera button, photograph each page and press the button to save one PDF.
+Q: Can I scan photos I already took?
+A: Yes. Add them from your gallery and choose the same clean look.
+
+## signature-maker
+T: Signature Maker – Free Online, Draw, Type or Photo
+D: Create your signature online for free. Draw it, type your name in a handwriting style or use a photo, and download a transparent PNG. No sign-up.
+H: Three ways to make a digital signature
+P: Draw with your finger for a natural look, type your name to get a neat handwriting style, or photograph your real signature on paper. The transparent PNG can be placed on PDFs, Word files and emails.
+Q: How do I create a signature from an image?
+A: Choose From a photo and add the picture. The paper is removed and only the ink stays.
+Q: Is this the same as a DSC?
+A: No. A Digital Signature Certificate is issued by a licensed authority and is needed for some government filings. This tool makes a picture of your signature.
+
+## resume-builder
+T: Free Resume Builder – No Login, PDF Download
+D: Make a resume online for free without login and download it as a PDF. ATS-friendly text, two templates, good for freshers. No watermark.
+H: Make a CV without paying at the last step
+P: Many résumé sites ask for money when you press Download. This one doesn't. Fill in your details, choose a template and colour, and save the PDF as often as you like.
+Q: How long should a resume be?
+A: One page for freshers and up to about ten years of work. Two pages are fine when you have more to show.
+Q: Can I change my resume later?
+A: Yes. Your text is saved in this browser. Come back on the same device, change it and download a new PDF.
+
+## quotation-maker
+T: Quotation Maker Online Free – No Login, PDF & GST
+D: Make a quotation online for free without login. Add items, GST, discount, logo, terms and signature, and download the PDF. No watermark.
+H: A clean quotation format for any business
+P: Contractors, shops, caterers and freelancers can send a clear price the same day. Items, quantity, rate, GST and discount are added up for you, and the amount is also written in words.
+Q: How do I make a quotation?
+A: Write your details and the customer's, list each item with its rate, add tax and the date until which the price is valid, then download the PDF.
+Q: Is a quotation the same as an invoice?
+A: No. A quotation is an offer before the work. After the customer agrees and you deliver, make the bill with Invoice Generator.
+
+## purchase-order-maker
+T: Purchase Order Maker – Free Online PO in PDF
+H: A purchase order format that is ready to fill
+P: A written order avoids arguments about price, quantity and date. Fill in the supplier, the items, the rates and where to deliver, and send a PDF with your logo and a PO number.
+Q: What should a purchase order include?
+A: A PO number and date, both parties, each item with quantity and rate, tax, delivery address and date, and payment terms.
+Q: Can I add GST to a purchase order?
+A: Yes. Set the rate for each item and choose CGST + SGST or IGST.
+
+## delivery-challan-maker
+T: Delivery Challan Maker – Free Online Format, PDF
+H: A delivery challan format in three copies
+P: Send goods for job work, repair, exhibition or on approval with a proper challan. Add the vehicle number and transport details, and print copies marked for the receiver, the transporter and the sender.
+Q: How do I make a delivery challan online?
+A: Enter both parties, list the goods with quantity, add the vehicle number and download the PDF. Prices are optional.
+Q: What is the difference between a delivery challan and an invoice?
+A: A challan shows what goods are being moved. An invoice asks for payment and shows the tax.
+
+## payment-receipt-maker
+T: Payment Receipt Maker – Free Online Cash Receipt
+H: Give a receipt for cash, UPI or cheque payments
+P: Landlords, shops, tutors and clubs can give a neat receipt in place of a handwritten slip. The amount is written in words for you, and you can show what is still to be paid.
+Q: How do I make a cash receipt?
+A: Type who paid, the amount, the reason and the date, choose Cash and download the PDF.
+Q: Do I need a revenue stamp?
+A: In India, a stamp is usually needed on receipts for cash above ₹5,000. Check the current rule before you rely on this.
+
+## proforma-invoice-maker
+T: Proforma Invoice Maker – Free Online, PDF
+H: Ask for an advance with a proforma invoice
+P: Buyers often need a document before they can release an advance or open a bank process. A proforma shows the items, tax and bank details, and says clearly that it isn't a tax invoice.
+Q: How do I make a proforma invoice?
+A: Enter both parties, the items with GST, your bank or UPI details and the valid-until date. Then download the PDF.
+Q: Can a buyer claim GST from a proforma invoice?
+A: No. The buyer needs the final tax invoice for that.
+
+## salary-slip-maker
+T: Salary Slip Maker – Free Online Payslip PDF, India
+D: Make a salary slip online for free in PDF. Add basic, HRA, allowances, PF, TDS and your logo. Net pay is worked out and written in words.
+H: A salary slip format for small companies
+P: Staff need payslips for loans, visas and rent agreements. Enter earnings and deductions once, change only what is different next month, and download a clean slip with your company logo.
+Q: What should a salary slip contain?
+A: Company and employee names, month, days worked, basic pay, allowances, deductions such as PF and TDS, and the net pay.
+Q: Can I use it to make a payslip for myself?
+A: Only the employer should issue a salary slip. Making one with wrong details for a loan or visa is fraud.
+
+## rent-receipt-maker
+T: Rent Receipt Maker – Free HRA Receipts in PDF
+D: Make rent receipts online for free for your HRA claim. All months in one PDF, with landlord PAN and space for a revenue stamp. No login.
+H: Rent receipts for the whole year in one go
+P: Employers ask for rent receipts at the end of the financial year. Enter the details once, choose April to March and get twelve receipts in one PDF. Then ask your landlord to sign them.
+Q: How do I make a rent receipt for HRA?
+A: Fill in your name, the landlord's name and address, the rent and the months. Print the PDF and get the landlord's signature.
+Q: Is a rent receipt needed for every month?
+A: Many employers accept receipts for a few months or for each quarter. Ask your HR team what they need.
+
+## letterhead-maker
+T: Letterhead Maker – Free Online Design, PDF & PNG
+H: Design a letterhead for your business
+P: A shop, school or clinic looks more official with its own letterhead. Pick a layout and colour, add the logo, address and GSTIN, and write the letter right on it or keep the page blank.
+Q: How do I make a letterhead in Word?
+A: Download the PNG made here and set it as a picture watermark in Word, or place it in the header.
+Q: Can I print blank letterheads?
+A: Yes. Leave the letter empty and print the PDF as often as you need.
+
+## certificate-maker
+T: Certificate Maker – Free Online, Printable PDF
+D: Make certificates online for free. Paste a list of names and get a printable PDF certificate for every student or team member. No login.
+H: Certificates for a whole class in one PDF
+P: Schools, coaching centres and event teams can print hundreds of certificates without typing each name on a design. Choose a style, write the reason once and paste the list.
+Q: How do I make certificates in bulk?
+A: Paste one name on each line, up to 200 at a time. Every name gets its own page in the PDF.
+Q: Which paper should I print on?
+A: Thick A4 paper of about 200 to 250 GSM looks best. Print in landscape at 100% size.
+
+## attendance-sheet-maker
+T: Attendance Sheet Maker – Excel with Formula & PDF
+D: Make a monthly attendance sheet online for free. Print the PDF register or use the Excel sheet with formulas that count present, absent and leave.
+H: An attendance format for staff and students
+P: Choose the month and paste the names. The PDF is a register you can hang on the wall and fill in by hand. The Excel file counts the days for you when you type P, A, L or H.
+Q: How do I make an attendance sheet in Excel with formula?
+A: Download the Excel file from here. The totals for present, absent, leave and paid days are already set up as formulas.
+Q: Does it mark Sundays?
+A: Yes. Choose the weekly holiday, and those days are shaded.
+
+## id-card-maker
+T: ID Card Maker – Free Online with Photo, Printable
+D: Make ID cards online for free with photo and logo. Print 9 staff, school or event cards on one A4 sheet with matching back sides. No login.
+H: Photo ID cards for staff, students and events
+P: Add the logo, the names and the photos, and print nine cards on each A4 sheet. The back sides are placed so that they line up when you print on both sides.
+Q: How do I print ID cards at home?
+A: Print on thick paper at 100%, cut along the lines and put the cards in plastic holders or laminate them.
+Q: Can I make an Aadhaar or voter card here?
+A: No. Copying a government ID is illegal. This tool is for your own company, school or event.
+
+## expense-sheet-maker
+T: Expense Sheet Maker – Free Format in Excel & PDF
+H: A simple expense format for claims
+P: List travel, food, stay and other costs with date and bill number. You see the total for each category, and an advance is taken off, so everyone knows what is still to be paid.
+Q: How do I make an expense sheet in Excel?
+A: Fill in the form here and download the Excel file. The totals are formulas, so you can add more lines later.
+Q: Can I use it for monthly home expenses?
+A: Yes. Use the categories you like and make a new sheet each month.
+
+## work-order-maker
+T: Work Order Maker – Free Online Format, PDF
+H: Put a job in writing before it starts
+P: For repairs, painting, construction or IT work, a work order says what will be done, by when and for how much. Both sides sign it, and there is less to argue about later.
+Q: What should a work order include?
+A: The work in clear words, the place, start and finish dates, price, tax, payment terms and both signatures.
+Q: Can I use it for labour contractors?
+A: Yes. List each kind of work with its quantity and rate.
+
+## debit-note-maker
+T: Debit Note Maker – Free Online Format with GST
+H: Make a debit note for returned goods
+P: When goods go back or a price was charged wrongly, a debit note records the change against the original invoice. The tax is worked out for you, and the amount is written in words.
+Q: How do I make a debit note?
+A: Enter both parties, the original invoice number and date, the reason and the items. Then download the PDF.
+Q: What is the difference between a debit note and a credit note?
+A: A debit note increases what the other side owes you. A credit note reduces it. Ask your accountant which one GST needs in your case.
+
+## credit-note-maker
+T: Credit Note Maker – Free Online Format with GST
+H: Make a credit note for returns and refunds
+P: If a customer sends goods back or you billed too much, a credit note reduces the amount of the original invoice. It names that invoice, so your books stay clear.
+Q: How do I write a credit note?
+A: Give the invoice number and date, the reason, the items and the tax, then send the PDF to your customer.
+Q: Can a credit note be used for the next purchase?
+A: Many businesses allow this. Agree on it with the customer and write it in the notes.
+
+## self-attested-document
+T: Self Attested Document Online – Sign & Stamp PDF
+D: Self-attest documents online for free. Add “Self Attested”, your signature, name and date to every page of a PDF or photo of your Aadhaar or marksheet.
+H: What self-attested means and how to do it
+P: To self-attest a copy, you write “Self Attested” or “True Copy” on it and sign, to confirm that it matches the original. Here you do that on the PDF itself, so there is no need to print, sign and scan again.
+Q: How do I self-attest my Aadhaar card or marksheet?
+A: Add the PDF or photo, draw your signature, place the stamp in an empty area and save. Check first if the office accepts a digital signature on a copy.
+Q: Can I write it in Hindi?
+A: Yes. Choose स्व-प्रमाणित from the wording list.
+
+## barcode-generator
+T: Barcode Generator – Free Online, Bulk Code 128 & EAN
+D: Create barcodes online for free in bulk. Code 128, EAN-13, UPC and more as PNG, SVG or a printable label sheet. No sign-up, no watermark.
+H: Barcodes for products, stock and files
+P: Paste a list of codes from Excel, one on each line, and get all the barcodes at once. The label sheet has 24 labels on each A4 page, so you can print and stick them.
+Q: How do I create barcodes in bulk?
+A: Paste one code per line, choose the type and save as a ZIP of pictures or as a label sheet.
+Q: Will a scanner read them?
+A: Yes, if you print them clearly in dark on white. Test one label with your scanner before you print hundreds.
+
+## qr-code-scanner
+T: QR Code Scanner Online – Camera or Image, Free
+D: Scan a QR code online for free with your camera, a photo or a screenshot. Works on phone and PC. See the link before you open it. No app needed.
+H: Scan a QR code from an image or with your camera
+P: When the QR code is on your own screen, you can't point your phone at it. Take a screenshot and open it here. On a computer, use the webcam or a saved picture.
+Q: How do I scan a QR code from a photo in my gallery?
+A: Press the button to choose a picture, pick the photo and the content is shown at once.
+Q: How do I scan a QR code on a PC?
+A: Open this page in Chrome or Edge, then use the webcam or add a screenshot of the code.
+
+## document-checklist-maker
+T: Document Checklist Maker – Free Printable PDF
+H: Know which papers you need before you go
+P: Start with a ready list for a job, a home loan, a school admission or travel, then remove what doesn't fit and add your own. Print it and tick off each paper as you collect it.
+Q: What documents are needed for a home loan?
+A: Usually ID and address proof, photos, income proof, bank statements and property papers. Each bank has its own list, so check with yours.
+Q: Can I save my checklist?
+A: Download it as a PDF. You can print it or keep it on your phone.
+
+## amount-to-words
+T: Amount in Words Converter – Indian Rupees, Free
+D: Convert numbers to words in Indian rupees online for free. Lakh and crore style for cheques and bills, with paise. Convert many amounts at once.
+H: Write any amount in words the Indian way
+P: Cheques, invoices, vouchers and agreements need the amount in words. Type the number and copy the text in lakh and crore style, with “Only” at the end.
+Q: How do I write 1,50,000 in words?
+A: One Lakh Fifty Thousand Rupees Only.
+Q: How do I convert numbers to words in Excel?
+A: Excel has no ready formula for this. Copy your column of amounts, paste it here as a list and paste the words back into Excel.
+
+## word-counter
+T: Word Counter – Free Online Word & Character Count
+D: Count words and characters online for free as you type. Works with Hindi and English, shows reading time and a limit meter for forms and essays.
+H: Count words in English and Hindi
+P: Check an essay, an application, a caption or a job form that allows only 500 characters. The numbers change while you type, and the meter shows how much room is left.
+Q: How many words fit on one page?
+A: About 500 words in 12-point text with single spacing, or 250 with double spacing.
+Q: How do I count the words in a PDF?
+A: Get the text with PDF to Text and paste it here. For Word files, use Word Page Counter.
+
+## remove-duplicate-lines
+T: Remove Duplicate Lines Online Free – Text & Lists
+H: Clean repeated lines from any list
+P: Paste a list of emails, phone numbers, names or keywords. Repeated lines are removed at once, and you can sort the list from A to Z or see which items appear most often.
+Q: How do I remove duplicate words from a text?
+A: Choose Words under Check. Only the first time each word appears is kept.
+Q: Does it work with a list from Excel?
+A: Yes. Copy the column, paste it here and copy the clean list back. For whole rows, use Remove Duplicate Rows.
+
+## text-case-converter
+T: Case Converter – Upper, Lower & Title Case Free
+H: Change capital letters without typing again
+P: Did you type a whole paragraph with Caps Lock on? Paste it and choose Sentence case. Use Title Case for headings, UPPER CASE for forms, and camelCase or snake_case for code.
+Q: How do I convert uppercase to lowercase?
+A: Paste the text and choose lower case. Choose Sentence case if each sentence should still start with a capital letter.
+Q: What is the shortcut in Word?
+A: Select the text and press Shift + F3 to switch between lower case, capitals and title case.
+
+## find-and-replace
+T: Find and Replace Text Online – Free Tool
+H: Change a word everywhere at once
+P: Replace a name in a letter, correct a word you always spell wrong or clean text copied from a PDF. You see how many places were changed before you copy the result.
+Q: How do I remove line breaks from text?
+A: Tick Join lines into one paragraph. This repairs text copied from a PDF.
+Q: Can I find and replace in a Word or PDF file?
+A: Here you work with plain text. For a Word file, press Ctrl + H in Word. For a PDF, convert it with PDF to Word first.
+
+## document-metadata-remover
+T: Remove Metadata from Word, Excel & PDF – Free
+D: Remove metadata from Word, Excel, PowerPoint and PDF files online for free. See and delete author, company and dates before you share. No upload.
+H: See what your document says about you
+P: Office files remember who wrote them, the company, the last editor and the dates. That can be awkward in a tender, an exam answer or a résumé made from someone else's file. Check it and clean it before you send it.
+Q: How do I remove the author name from a Word document?
+A: Add the .docx, leave Author, company, dates ticked and save the clean copy.
+Q: Does it clean photos too?
+A: Use Remove Photo Metadata for JPG and PNG pictures.
+
+## zip-creator
+T: Create ZIP File Online Free – Files & Folders
+H: Pack many files into one ZIP
+P: Send twenty photos or a whole project folder as one attachment. Add files or a folder, type a name and download the ZIP. It opens on Windows, Mac, Android and iPhone.
+Q: How do I create a ZIP file on my phone?
+A: Open this page, choose the files and press the button. The ZIP is saved in your downloads.
+Q: How do I make a ZIP file with a password?
+A: Use Password-Protected ZIP. It locks the files with AES-256.
+
+## zip-extractor
+T: Unzip Files Online Free – Open ZIP with Password
+D: Unzip files online for free. Open a ZIP on your phone or PC, see what is inside and save only the files you need. Password ZIPs work too. No upload.
+H: Open a ZIP file without an app
+P: Phones and office computers can't always open a ZIP. Drop it here, look at the list and save one file or all of them. If the ZIP has a password, type it when asked.
+Q: How do I unzip a file on my phone?
+A: Open this page, choose the .zip file and tap the files you want to save.
+Q: Can I open a password-protected ZIP without the password?
+A: No. You need the password from the person who sent it.
+
+## batch-file-renamer
+T: Bulk Rename Files Online Free – Batch Renamer
+H: Rename many files at once
+P: Turn IMG_4821.jpg and hundreds like it into Wedding-001.jpg, Wedding-002.jpg and so on. You see each new name before you save, and the files come back in one ZIP.
+Q: How do I bulk rename photos?
+A: Add the photos, type a name such as Trip-{n}, choose where to start counting and download.
+Q: Can I add the date to file names?
+A: Yes. Use {date} in the name. It takes the date the file was last changed.
+
+## file-checksum-generator
+T: Checksum Calculator – MD5 & SHA-256 Free Online
+H: Check that a download is complete and unchanged
+P: Software sites often publish a SHA-256 value next to the download. Add your file, paste that value and you see at once if both are the same.
+Q: How do I get the SHA-256 of a file?
+A: Drop the file here and tick SHA-256. The value is worked out on your device, even for big files.
+Q: Can two different files have the same checksum?
+A: With SHA-256 this doesn't happen in practice. MD5 and SHA-1 are older and can be tricked, so use SHA-256 when safety matters.
+
+## duplicate-file-finder
+T: Duplicate File Finder – Free Online, No Install
+H: Find copies that waste space
+P: The same photo or PDF often sits in three folders under different names. Add a folder and the content of each file is compared, so copies are found even when the names differ.
+Q: How do I find duplicate photos on Windows?
+A: Press Add folder, choose your photo folder and read the list. Then delete the copies yourself in File Explorer.
+Q: Is it safe?
+A: Yes. The page only reads the files and never changes or deletes them.
+
+## file-size-calculator
+T: File Size Calculator – KB to MB & GB Converter
+H: Convert KB, MB and GB, and add up files
+P: Find out if your files fit in an email, on a pen drive or under an upload limit. Type a size to see it in every unit, or add files to get the total.
+Q: How many KB are in 1 MB?
+A: 1,024 KB as Windows counts it, or 1,000 KB as drive makers count it. Both values are shown.
+Q: How long does it take to upload 1 GB?
+A: At 10 Mbps, about 14 minutes. Type your own speed to get the time for your files.
+
+## batch-file-converter
+T: Convert Files to PDF Online Free – Word, Excel, JPG
+D: Convert files to PDF online for free. Mix Word, Excel, JPG, TIFF, text and HTML, and get separate PDFs or one merged file. No sign-up, no upload.
+H: Convert and merge different files into one PDF
+P: An application often needs a letter in Word, a table in Excel and photos of certificates. Drop them all here, put them in order and get one PDF, with no need to convert each one first.
+Q: How do I convert files to PDF and merge them?
+A: Add the files, choose Everything in one PDF and press the button.
+Q: Can I add PDFs to the mix?
+A: Yes. PDFs are joined as they are, together with the converted files.
+
+## file-type-identifier
+T: File Type Checker – Identify Unknown Files Free
+H: Find out what an unknown file is
+P: A file with no ending or the wrong one won't open. The first bytes of a file show what it really is, whether PDF, photo, video, Word or ZIP. Add it here and you also get the right ending.
+Q: How do I open a file with no extension?
+A: Check its type here, then add the right ending with File Extension Changer.
+Q: Is it safe to check a suspicious file?
+A: The file isn't run, only its bytes are read. This isn't a virus scan, so don't open files you don't trust.
+
+## password-protected-zip
+T: Password Protect ZIP File Online Free – AES-256
+D: Password protect a ZIP file or folder online for free with AES-256. Your files and password never leave your device. No sign-up, no software.
+H: Lock files and folders with a password
+P: Protect photos, accounts or any mix of files, not just PDFs. AES-256 is strong and opens with 7-Zip or WinRAR. Windows can open it is weaker, but works without extra software.
+Q: How do I put a password on a folder?
+A: Add the folder, type a password twice and download the ZIP. Then delete the unlocked folder if you no longer need it.
+Q: Can people see the file names without the password?
+A: Yes. A ZIP hides the content, not the names. Give the files neutral names if that matters.
+
+## file-extension-changer
+T: Change File Extension Online Free – Many at Once
+H: Correct the ending of many files
+P: Use it when photos are saved as .jfif, a download has no ending or a text file ends in .log. All the files get the new ending in one step.
+Q: How do I change JFIF to JPG?
+A: Add the files, type jpg and download. JFIF and JPG are the same format, so the photo opens normally.
+Q: How do I change a file to PDF?
+A: A new name doesn't change the content. Use Convert Files to PDF for Word, Excel, photos and text.

@@ -868,6 +868,18 @@ table.data tr:last-child td { border-bottom: 0; }
   .pager-stage { padding: 10px; }
   .at-grid { grid-template-columns: minmax(0, 1fr); }
 }
+/* search content, category pages and live counter */
+.sizes { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 20px 0 0; font-size: .88rem; color: var(--muted); }
+.page-hero .sizes { justify-content: center; }
+.about-tool { margin-top: 34px; } .about-tool h2 { font-size: 1.3rem; margin-top: 0; } .about-tool p { color: var(--text-2); }
+.about-tool a, .at-sec h2 a:hover { color: var(--violet-neon); text-decoration: underline; text-underline-offset: 3px; } .at-sec h2 a, .mega h4 a { color: inherit; }
+.cat-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
+.cat-card { display: flex; flex-direction: column; gap: 6px; padding: 20px; border-radius: 20px; border: 1px solid var(--border); background: var(--surface); color: var(--text); transition: transform .2s, border-color .2s; }
+.cat-card:hover { transform: translateY(-3px); border-color: var(--c); } .cat-card b { font: 700 1.08rem/1.2 var(--font-display); } .cat-card span { font-size: .9rem; color: var(--text-2); } .cat-card small { margin-top: auto; color: var(--muted); }
+.need-h { text-align: center; margin: 34px 0 12px; font-size: 1.05rem; }
+.live-dot { display: inline-block; width: 8px; height: 8px; margin-right: 3px; border-radius: 50%; background: #12B76A; animation: livedot 1.8s infinite; }
+@keyframes livedot { 0% { box-shadow: 0 0 0 0 rgba(18, 183, 106, .5); } 70%, 100% { box-shadow: 0 0 0 8px rgba(18, 183, 106, 0); } }
+@media (max-width: 640px) { .cat-cards { grid-template-columns: 1fr 1fr; gap: 10px; } .cat-card { padding: 15px; } .cat-card span { display: none; } }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
   .reveal { opacity: 1; transform: none; }

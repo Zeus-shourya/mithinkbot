@@ -233,7 +233,7 @@
   const hasFiles = (e) => Array.from(e.dataTransfer?.types || []).includes("Files");
 
   Workspace.prototype.prefillParams = function () {
-    return Array.from(new URLSearchParams(location.search)).filter(([k]) => k.startsWith("o_")).map(([k, v]) => [k.slice(2).replace(/[^\w-]/g, ""), v]);
+    return Array.from(new URLSearchParams(this.root?.dataset.preset || "")).concat(Array.from(new URLSearchParams(location.search)).filter(([k]) => k.startsWith("o_")).map(([k, v]) => [k.slice(2).replace(/[^\w-]/g, ""), v]));
   };
 
   Workspace.prototype.limits = function () {
@@ -282,7 +282,7 @@
     }
     dz.onclick = () => ws.input.click();
     if (ws.prefillParams().length && !dz.querySelector(".dz-bot")) {
-      dz.querySelector("h2").insertAdjacentHTML("afterend", `<p class="dz-bot opt-note" style="margin:0">🤖 MiThinkBot has set this up for you (${ws.prefillParams().map(([k, v]) => esc(k) + ": " + esc(v)).join(", ")}) — just drop your file.</p>`);
+      dz.querySelector("h2").insertAdjacentHTML("afterend", `<p class="dz-bot opt-note" style="margin:0">${ws.root.dataset.presetName && !/[?&]o_/.test(location.search) ? `Already set for you: <b>${esc(ws.root.dataset.presetName)}</b>. Just add your file.` : `🤖 MiThinkBot has set this up for you (${ws.prefillParams().map(([k, v]) => esc(k) + ": " + esc(v)).join(", ")}) — just drop your file.`}</p>`);
     }
     dz.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); ws.input.click(); } };
     // warm up engines only when the user shows intent (hover, focus, drag, touch) or the

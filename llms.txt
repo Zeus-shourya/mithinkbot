@@ -1,0 +1,195 @@
+# MiThinkBot
+
+> 135 free online tools for PDF, Word, Excel, PowerPoint, image, text and file jobs. Everything runs in the visitor's browser: files are never uploaded, there is no watermark and no sign-up. Made in India, with exam, GST and rupee formats built in.
+
+## PDF tools
+
+- [Free PDF tools online](https://mithinkbot.com/pdf-tools/): Merge, compress, edit, sign, redact and convert PDFs. Everything runs on your own device, so private papers stay private.
+- [JPG to PDF](https://mithinkbot.com/jpg-to-pdf/): Turn photos and scans into one clean PDF. Set page size, margins and order.
+- [PDF to JPG](https://mithinkbot.com/pdf-to-jpg/): Save every PDF page as a sharp JPG image — up to 300 DPI.
+- [PNG to PDF](https://mithinkbot.com/png-to-pdf/): Convert PNG screenshots and graphics to PDF, keeping full quality.
+- [PDF to PNG](https://mithinkbot.com/pdf-to-png/): Export PDF pages as lossless PNG images for slides and design work.
+- [Merge PDF](https://mithinkbot.com/merge-pdf/): Combine multiple PDFs into one file in the exact order you want.
+- [Split PDF](https://mithinkbot.com/split-pdf/): Extract pages, split by ranges or into single pages. Visual page picker.
+- [Compress PDF](https://mithinkbot.com/compress-pdf/): Shrink PDF size by re-compressing images while keeping text sharp.
+- [Edit PDF](https://mithinkbot.com/edit-pdf/): Add text, drawings, highlights, shapes, images and signatures to a PDF.
+- [Rotate PDF](https://mithinkbot.com/rotate-pdf/): Rotate all pages or just the sideways ones, with live thumbnails.
+- [Unlock PDF](https://mithinkbot.com/unlock-pdf/): Remove the password from PDFs you own — you'll need the password.
+- [Protect PDF](https://mithinkbot.com/protect-pdf/): Encrypt a PDF with a password using strong AES-256 encryption.
+- [Add Watermark](https://mithinkbot.com/add-watermark/): Stamp text or a logo over your PDF — position, opacity and angle.
+- [Add Page Numbers](https://mithinkbot.com/add-page-numbers/): Number pages in any corner with “Page 1 of 10” style formats.
+- [Organize PDF](https://mithinkbot.com/organize-pdf/): Drag pages to reorder, delete, duplicate, rotate or add blank pages.
+- [Delete PDF Pages](https://mithinkbot.com/delete-pdf-pages/): Remove unwanted pages from a PDF — click to select, save in one go.
+- [PDF to Text](https://mithinkbot.com/pdf-to-text/): Pull all the text out of a PDF — copy it or save as .txt.
+- [PDF Metadata](https://mithinkbot.com/edit-pdf-metadata/): View, edit or wipe a PDF's title, author, subject and keywords.
+- [Text to PDF](https://mithinkbot.com/text-to-pdf/): Type or paste notes (Hindi too) and get a neat, printable PDF.
+- [Crop PDF](https://mithinkbot.com/crop-pdf/): Trim white borders or keep just one part of every page.
+- [Change PDF Page Size](https://mithinkbot.com/change-pdf-page-size/): Resize pages to A4, Letter, A5, A3, Legal or your own size.
+- [PDF Margin Adjuster](https://mithinkbot.com/pdf-margin-adjuster/): Add space around your pages for binding, or cut margins away.
+- [N-up PDF](https://mithinkbot.com/n-up-pdf/): Print 2, 4, 6, 9 or 16 pages on one sheet and save paper.
+- [PDF Booklet Maker](https://mithinkbot.com/pdf-booklet-maker/): Reorder pages so they print as a folded booklet.
+- [Add Header & Footer to PDF](https://mithinkbot.com/pdf-header-footer/): Add a title, date, file name or page number at the top and bottom.
+- [PDF Background Changer](https://mithinkbot.com/pdf-background-changer/): Put a colour, paper tint or letterhead behind your pages.
+- [Remove Blank Pages from PDF](https://mithinkbot.com/remove-blank-pages/): Find and delete empty pages in scans automatically.
+- [PDF Table of Contents Maker](https://mithinkbot.com/pdf-table-of-contents/): Build a clickable contents page from the headings in your PDF.
+- [Flatten PDF](https://mithinkbot.com/flatten-pdf/): Lock filled forms, signatures and comments into the page.
+- [Repair PDF](https://mithinkbot.com/repair-pdf/): Open damaged PDFs again by rebuilding their structure.
+- [Grayscale PDF](https://mithinkbot.com/grayscale-pdf/): Turn colour pages into grey or pure black and white.
+- [Compare PDF](https://mithinkbot.com/compare-pdf/): See what changed between two versions of a PDF.
+- [Redact PDF](https://mithinkbot.com/redact-pdf/): Black out names, numbers and details for good.
+- [Searchable PDF (OCR)](https://mithinkbot.com/searchable-pdf/): Make scanned PDFs searchable so you can find and copy text.
+- [Extract Images from PDF](https://mithinkbot.com/extract-images-from-pdf/): Save every picture inside a PDF at full size.
+- [PDF to Long Image](https://mithinkbot.com/pdf-to-long-image/): Join all pages into one tall picture for WhatsApp or Instagram.
+- [HTML to PDF](https://mithinkbot.com/html-to-pdf/): Turn HTML code or saved web pages into a PDF.
+- [Markdown to PDF](https://mithinkbot.com/markdown-to-pdf/): Turn .md notes into a styled PDF with tables and code.
+- [PDF to HTML](https://mithinkbot.com/pdf-to-html/): Make a web page from a PDF, exact or simple.
+- [PDF to SVG](https://mithinkbot.com/pdf-to-svg/): Save pages as vector drawings that stay sharp at any size.
+- [PDF to TIFF](https://mithinkbot.com/pdf-to-tiff/): Make multi-page TIFF files for fax, court and archive use.
+- [TIFF to PDF](https://mithinkbot.com/tiff-to-pdf/): Convert TIFF scans, including multi-page files, to PDF.
+
+## Word tools
+
+- [Free Word document tools](https://mithinkbot.com/word-tools/): Convert, merge, split, compare and compress .docx files without Microsoft Word.
+- [Word to PDF](https://mithinkbot.com/word-to-pdf/): Convert Word documents (.docx) to PDF with layout, fonts and images.
+- [PDF to Word](https://mithinkbot.com/pdf-to-word/): Turn PDFs into editable Word documents with paragraphs and headings.
+- [Word to JPG](https://mithinkbot.com/word-to-jpg/): Turn every Word page into a JPG picture.
+- [Word to PNG](https://mithinkbot.com/word-to-png/): Save Word pages as sharp PNG pictures.
+- [Word to Text](https://mithinkbot.com/word-to-text/): Pull plain text out of Word files, lists and tables included.
+- [Text to Word](https://mithinkbot.com/text-to-word/): Turn plain text into a formatted Word document.
+- [Merge Word Files](https://mithinkbot.com/merge-word/): Join several .docx files into one, formatting kept.
+- [Split Word File](https://mithinkbot.com/split-word/): Cut a long document into parts at headings or page breaks.
+- [Compare Word Files](https://mithinkbot.com/compare-word/): Find every changed word between two drafts.
+- [Compress Word File](https://mithinkbot.com/compress-word/): Make heavy .docx files small enough to email.
+- [Word Page Counter](https://mithinkbot.com/word-page-counter/): Count pages, words and characters in many files at once.
+- [Word to HTML](https://mithinkbot.com/word-to-html/): Get clean HTML from Word, without the messy code.
+- [HTML to Word](https://mithinkbot.com/html-to-word/): Turn web code into an editable Word document.
+- [Word to Markdown](https://mithinkbot.com/word-to-markdown/): Convert .docx to clean Markdown for GitHub, Notion or blogs.
+- [Letterhead Maker](https://mithinkbot.com/letterhead-maker/): Design a letterhead and write your letter on it.
+- [Document Metadata Remover](https://mithinkbot.com/document-metadata-remover/): Remove author, company and dates from Office and PDF files.
+
+## Excel tools
+
+- [Free Excel tools online](https://mithinkbot.com/excel-tools/): Merge, split, clean, compare and convert spreadsheets without macros or formulas.
+- [Excel to PDF](https://mithinkbot.com/excel-to-pdf/): Convert spreadsheets (XLSX, XLS, CSV) to neat, printable PDF tables.
+- [PDF to Excel](https://mithinkbot.com/pdf-to-excel/): Pull tables from PDFs into an editable Excel spreadsheet.
+- [Excel to CSV](https://mithinkbot.com/excel-to-csv/): Save every sheet as a CSV with the right separator.
+- [CSV to Excel](https://mithinkbot.com/csv-to-excel/): Open CSV data in Excel with phone numbers and dates intact.
+- [Merge Excel Files](https://mithinkbot.com/merge-excel/): Join workbooks as tabs, or stack all rows in one sheet.
+- [Split Excel File](https://mithinkbot.com/split-excel/): Make a file for each sheet, each value or every few rows.
+- [Excel to JPG](https://mithinkbot.com/excel-to-jpg/): Turn a sheet into a picture for WhatsApp.
+- [Excel to PNG](https://mithinkbot.com/excel-to-png/): Save sheets as crisp PNG pictures for slides and reports.
+- [Excel to JSON](https://mithinkbot.com/excel-to-json/): Turn rows into JSON objects using your column headings.
+- [JSON to Excel](https://mithinkbot.com/json-to-excel/): Open API data as a tidy Excel sheet.
+- [Remove Duplicate Rows](https://mithinkbot.com/remove-duplicate-rows/): Delete repeated rows and see exactly what was removed.
+- [Compare Excel Files](https://mithinkbot.com/compare-excel/): Highlight every changed cell between two workbooks.
+- [Excel Data Cleaner](https://mithinkbot.com/excel-data-cleaner/): Fix spaces, text numbers, empty rows and capital letters.
+- [Excel Formula Generator](https://mithinkbot.com/excel-formula-generator/): Pick what you need and get a ready formula to paste.
+- [Excel Sheet Extractor](https://mithinkbot.com/excel-sheet-extractor/): Take one or a few sheets out of a big workbook.
+- [Excel Column Merger](https://mithinkbot.com/excel-column-merger/): Join first name, last name or address columns into one.
+- [Excel to HTML](https://mithinkbot.com/excel-to-html/): Turn a sheet into a web table with search and tabs.
+- [Attendance Sheet Maker](https://mithinkbot.com/attendance-sheet-maker/): Print a monthly register, or use Excel that counts by itself.
+- [Expense Sheet Maker](https://mithinkbot.com/expense-sheet-maker/): List expenses, see totals by category and claim them.
+
+## PowerPoint tools
+
+- [Free PowerPoint tools online](https://mithinkbot.com/powerpoint-tools/): Merge, split, compress and rearrange .pptx presentations without PowerPoint.
+- [PDF to PowerPoint](https://mithinkbot.com/pdf-to-powerpoint/): Turn each PDF page into a slide with editable text.
+- [Compress PowerPoint](https://mithinkbot.com/compress-powerpoint/): Shrink heavy .pptx files so they can be emailed.
+- [Merge PowerPoint Files](https://mithinkbot.com/merge-powerpoint/): Join presentations and keep each one's design.
+- [Split PowerPoint](https://mithinkbot.com/split-powerpoint/): Make a separate file for each slide or group of slides.
+- [PowerPoint to Text](https://mithinkbot.com/powerpoint-to-text/): Copy all slide text and speaker notes in one go.
+- [Extract Images from PowerPoint](https://mithinkbot.com/extract-images-from-powerpoint/): Save all pictures from a presentation at full quality.
+- [PowerPoint Slide Reorder](https://mithinkbot.com/powerpoint-slide-reorder/): Drag slides into a new order, duplicate or delete them.
+
+## Image tools
+
+- [Free image tools online](https://mithinkbot.com/image-tools/): Compress, resize, crop and convert photos, and get them ready for exam forms, passports and websites.
+- [Image Compressor](https://mithinkbot.com/image-compressor/): Shrink JPG, PNG and WebP images up to 90% with a quality slider.
+- [Image Resizer](https://mithinkbot.com/image-resizer/): Resize by pixels or percentage, keep aspect ratio, batch supported.
+- [Image Cropper](https://mithinkbot.com/image-cropper/): Crop with free or fixed ratios — 1:1, 16:9, 4:5 and more. Rotate & flip.
+- [JPG to PNG](https://mithinkbot.com/jpg-to-png/): Convert JPG photos to lossless PNG in one click — batch supported.
+- [PNG to JPG](https://mithinkbot.com/png-to-jpg/): Convert PNG to smaller JPG files, choose background colour and quality.
+- [Background Remover](https://mithinkbot.com/background-remover/): AI removes image backgrounds automatically. Get a transparent PNG.
+- [Passport Photo Maker](https://mithinkbot.com/passport-photo-maker/): Make passport & visa photos in official sizes, with printable sheets.
+- [OCR Image to Text](https://mithinkbot.com/ocr-image-to-text/): Extract text from images and scanned PDFs in 15+ languages.
+- [Image Converter](https://mithinkbot.com/image-converter/): Convert between JPG, PNG, WebP, AVIF and iPhone HEIC — batch supported.
+- [HEIC to JPG](https://mithinkbot.com/heic-to-jpg/): Turn iPhone HEIC photos into JPGs that open everywhere.
+- [Rotate & Flip Image](https://mithinkbot.com/rotate-image/): Rotate by 90°, 180° or any angle, and mirror images — in batches.
+- [Watermark Image](https://mithinkbot.com/watermark-image/): Stamp text or your logo on photos to protect them — batch ready.
+- [Remove Photo Metadata](https://mithinkbot.com/remove-exif/): See and strip hidden GPS location, camera and date data from photos.
+- [Resize Photo to KB](https://mithinkbot.com/compress-image-to-kb/): Shrink any photo to an exact size — 20 KB, 50 KB, 100 KB — for online forms.
+- [Exam Photo & Signature](https://mithinkbot.com/exam-photo-resizer/): SSC, UPSC, IBPS, SBI, NEET, JEE & RRB photo/signature in the exact size and KB.
+
+## Office work tools
+
+- [Free office document maker](https://mithinkbot.com/business-document-maker/): Make invoices, quotations, salary slips, receipts, certificates and more. Fill in a form, see it live and download the PDF.
+- [QR Code Generator](https://mithinkbot.com/qr-code-generator/): Make QR codes for links, Wi-Fi, UPI payments, contacts and text.
+- [Invoice Generator](https://mithinkbot.com/invoice-generator/): Create GST-ready PDF invoices in minutes — no sign-up, no watermark.
+- [Document Scanner](https://mithinkbot.com/document-scanner/): Scan notes and forms with your phone camera into a clean, shadow-free PDF.
+- [Signature Maker](https://mithinkbot.com/signature-maker/): Draw, type or photograph your signature — get a transparent PNG.
+- [Resume Builder](https://mithinkbot.com/resume-builder/): Build a clean, ATS-friendly résumé PDF — fresher and experienced templates.
+- [Bates Numbering](https://mithinkbot.com/bates-numbering/): Stamp legal files with running numbers such as DOC-000001.
+- [Quotation Maker](https://mithinkbot.com/quotation-maker/): Make a professional quotation with GST in a minute.
+- [Purchase Order Maker](https://mithinkbot.com/purchase-order-maker/): Send suppliers a clear PO with items, rates and delivery date.
+- [Delivery Challan Maker](https://mithinkbot.com/delivery-challan-maker/): Make a challan for goods, with or without prices.
+- [Payment Receipt Maker](https://mithinkbot.com/payment-receipt-maker/): Give a proper receipt for cash, UPI, cheque or bank payments.
+- [Proforma Invoice Maker](https://mithinkbot.com/proforma-invoice-maker/): Send an advance bill before the final tax invoice.
+- [Salary Slip Maker](https://mithinkbot.com/salary-slip-maker/): Make a payslip with earnings, deductions and net pay.
+- [Rent Receipt Maker](https://mithinkbot.com/rent-receipt-maker/): Make rent receipts for a whole year for your HRA claim.
+- [Certificate Maker](https://mithinkbot.com/certificate-maker/): Make certificates for a whole class or team at once.
+- [ID Card Maker](https://mithinkbot.com/id-card-maker/): Make staff or school ID cards with photos, ready to print.
+- [Work Order Maker](https://mithinkbot.com/work-order-maker/): Give contractors a clear job, price and finish date.
+- [Debit Note Maker](https://mithinkbot.com/debit-note-maker/): Make a debit note for returns or price differences.
+- [Credit Note Maker](https://mithinkbot.com/credit-note-maker/): Make a credit note for returns, refunds or billing mistakes.
+- [Amount to Words](https://mithinkbot.com/amount-to-words/): Write rupee amounts in words for cheques and bills.
+- [Self-Attested Document Maker](https://mithinkbot.com/self-attested-document/): Put “Self Attested” and your signature on every page.
+- [Barcode Generator](https://mithinkbot.com/barcode-generator/): Make Code 128, EAN, UPC and other barcodes, one or hundreds.
+- [QR Code Scanner](https://mithinkbot.com/qr-code-scanner/): Read QR codes with your camera, a photo or a screenshot.
+- [Document Checklist Maker](https://mithinkbot.com/document-checklist-maker/): Make a checklist of papers for loans, jobs or admissions.
+
+## Text tools
+
+- [Free text tools online](https://mithinkbot.com/text-tools/): Count, clean and change text in English, Hindi and other languages while you type.
+- [Word Counter](https://mithinkbot.com/word-counter/): Count words, characters, sentences and reading time as you type.
+- [Duplicate Text Remover](https://mithinkbot.com/remove-duplicate-lines/): Remove repeated lines, words or list items from text.
+- [Text Case Converter](https://mithinkbot.com/text-case-converter/): Change text to UPPER, lower, Title or Sentence case.
+- [Find and Replace Text](https://mithinkbot.com/find-and-replace/): Replace words everywhere and tidy spaces and line breaks.
+
+## File tools
+
+- [Free file tools online](https://mithinkbot.com/file-tools/): Zip, unzip, rename, check and convert files on your phone or computer, without installing anything.
+- [ZIP File Creator](https://mithinkbot.com/zip-creator/): Pack files and folders into one ZIP.
+- [ZIP Extractor](https://mithinkbot.com/zip-extractor/): Open a ZIP and take out only the files you need.
+- [Batch File Renamer](https://mithinkbot.com/batch-file-renamer/): Rename hundreds of files with numbers, dates or new words.
+- [File Checksum Generator](https://mithinkbot.com/file-checksum-generator/): Make MD5, SHA-256 and other checksums, or check a download.
+- [Duplicate File Finder](https://mithinkbot.com/duplicate-file-finder/): Find copies of the same file, even with different names.
+- [File Size Calculator](https://mithinkbot.com/file-size-calculator/): Add up file sizes and convert KB, MB and GB.
+- [Batch File Converter](https://mithinkbot.com/batch-file-converter/): Turn a mix of Word, Excel, photos and text into PDF at once.
+- [File Type Identifier](https://mithinkbot.com/file-type-identifier/): Find out what a file really is, whatever its name says.
+- [Password-Protected ZIP](https://mithinkbot.com/password-protected-zip/): Lock files in a ZIP with strong AES-256 protection.
+- [File Extension Changer](https://mithinkbot.com/file-extension-changer/): Change the ending of many file names at once.
+
+## Ready-made settings
+
+- [Compress PDF to 100 KB](https://mithinkbot.com/compress-pdf-to-100kb/): The limit is set to 100 KB. Add your PDF and get the clearest version that fits.
+- [Compress PDF to 200 KB](https://mithinkbot.com/compress-pdf-to-200kb/): The limit is set to 200 KB, as many job and government forms ask. Add your PDF and download.
+- [Compress PDF to 300 KB](https://mithinkbot.com/compress-pdf-to-300kb/): The limit is set to 300 KB. That's enough for a few clear pages.
+- [Compress PDF to 500 KB](https://mithinkbot.com/compress-pdf-to-500kb/): The limit is set to 500 KB. Add your PDF and get a clear file that fits.
+- [Compress PDF to 1 MB](https://mithinkbot.com/compress-pdf-to-1mb/): The limit is set to 1 MB (1,024 KB). Good for longer scans, reports and portfolios.
+- [Resize image to 20 KB](https://mithinkbot.com/resize-image-to-20kb/): The limit is set to 20 KB. Add a photo or signature and download a JPG that fits.
+- [Resize image to 50 KB](https://mithinkbot.com/resize-image-to-50kb/): The limit is set to 50 KB, the most common limit for a form photo.
+- [Resize image to 100 KB](https://mithinkbot.com/resize-image-to-100kb/): The limit is set to 100 KB. Photos stay clear at this size.
+- [Resize image to 200 KB](https://mithinkbot.com/resize-image-to-200kb/): The limit is set to 200 KB. Good for photos with details, documents and listings.
+- [SSC photo and signature resizer](https://mithinkbot.com/ssc-photo-resizer/): SSC is already chosen. Add your photo or signature, place the frame and download a JPG that fits.
+- [UPSC photo and signature resizer](https://mithinkbot.com/upsc-photo-resizer/): UPSC is already chosen. Add your photo or signature and download a square JPG in the right KB range.
+- [NEET photo, signature and thumb resizer](https://mithinkbot.com/neet-photo-resizer/): NEET is already chosen. Prepare your photo, signature and thumb impression one after another.
+- [IBPS photo and signature resizer](https://mithinkbot.com/ibps-photo-resizer/): IBPS is already chosen. Add your photo, signature or thumb impression and download the right size.
+- [WebP to JPG converter](https://mithinkbot.com/webp-to-jpg/): Turn WebP pictures from websites into JPG files that open everywhere.
+- [WebP to PNG converter](https://mithinkbot.com/webp-to-png/): Change WebP into PNG without losing the transparent background.
+- [JPG to WebP converter](https://mithinkbot.com/jpg-to-webp/): Make website pictures smaller with the same look.
+
+## About
+
+- [About MiThinkBot](https://mithinkbot.com/about/)
+- [Privacy policy](https://mithinkbot.com/privacy/)
+- [Contact](https://mithinkbot.com/contact/)
