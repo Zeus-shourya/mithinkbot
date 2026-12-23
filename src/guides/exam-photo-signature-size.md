@@ -5,6 +5,7 @@ h1: Photo and Signature Size for Government Exams 2026
 lead: UPSC, SSC, NEET, JEE Main, CUET, IBPS and SBI in one table, with the KB, the pixels and what to do.
 short: Exam photo & signature sizes 2026
 category: image
+author: Sandeep Dahiya
 published: 2026-12-23
 checked: 2026-12-23
 tools: exam-photo-resizer, compress-image-to-kb, signature-maker, passport-photo-maker

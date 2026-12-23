@@ -442,11 +442,11 @@ def build_guides():
         cites = [{"@type": "DigitalDocument", "name": n, "url": u} for n, u in re.findall(r"\[([^\]]+)\]\((https://[^)]+)\)", g["body"])]
         img = re.search(r"!\[.*?\]\((\S+)", g["body"])
         art = {"@type": "Article", "@id": url + "#article", "headline": g["h1"], "description": g["desc"], "url": url, "mainEntityOfPage": url, "inLanguage": "en-IN", "datePublished": g["published"], "dateModified": g["checked"],
-               "author": {"@id": SITE_URL + "/#organization"}, "publisher": ORG, "isPartOf": {"@id": SITE_URL + "/#website"}, "image": [f"{SITE_URL}/assets/img/og/{c}.png"] + ([f"{SITE_URL}/{img.group(1)}"] if img else []), "citation": cites}
+               "author": {"@type": "Person", "name": g["author"]} if g.get("author") else {"@id": SITE_URL + "/#organization"}, "publisher": ORG, "isPartOf": {"@id": SITE_URL + "/#website"}, "image": [f"{SITE_URL}/assets/img/og/{c}.png"] + ([f"{SITE_URL}/{img.group(1)}"] if img else []), "citation": cites}
         jsonld = {"@context": "https://schema.org", "@graph": [art] + ([faq_ld(faq)] if faq else []) + [crumbs_ld([("Home", SITE_URL + "/"), (cat_label(c), f"{SITE_URL}/{CAT_PATH[c]}/"), (g["short"], url)])]}
         ctx = base_ctx(root, "guide", g["title"], g["desc"], slug + "/", jsonld=jsonld, og=c)
         d = datetime.date.fromisoformat(g["checked"])
-        ctx.update({"cat": c, "cat_label": esc(cat_label(c)), "cat_url": f"{root}{CAT_PATH[c]}/", "short": esc(g["short"]), "h1": esc(g["h1"]), "lead": esc(g["lead"]), "checked": g["checked"], "checked_text": f"{d.day} {d:%B %Y}",
+        ctx.update({"cat": c, "cat_label": esc(cat_label(c)), "cat_url": f"{root}{CAT_PATH[c]}/", "short": esc(g["short"]), "h1": esc(g["h1"]), "lead": esc(g["lead"]), "author": esc(g.get("author") or "MiThinkBot"), "checked": g["checked"], "checked_text": f"{d.day} {d:%B %Y}",
                     "body": md_html(g["body"], root), "tools": "".join(tool_card(BY_SLUG[x.strip()], root) for x in g["tools"].split(","))})
         out = render(tpl, ctx)
         write(os.path.join(ROOT, slug, "index.html"), out)
