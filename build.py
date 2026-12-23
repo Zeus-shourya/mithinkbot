@@ -113,8 +113,8 @@ def group_tools():
 GROUPS = group_tools()
 HOME_CAT = {t["slug"]: c for c, ts in GROUPS.items() for t in ts}
 CAT_PATH = {c: CAT_SEO[c]["PATH"] for c, _ in CATS[:8]}
-ORG = {"@type": "Organization", "@id": SITE_URL + "/#organization", "name": "MiThinkBot", "url": SITE_URL + "/", "email": SITE["email"], "description": f"Free website with {len(TOOLS)} tools for PDF, Office files, images and text. Files are processed in the visitor's browser and never uploaded.", "contactPoint": {"@type": "ContactPoint", "email": SITE["email"], "contactType": "customer support"}, "logo": {"@type": "ImageObject", "url": SITE_URL + "/assets/img/icon-512.png", "width": 512, "height": 512}}
-WEBSITE = {"@type": "WebSite", "@id": SITE_URL + "/#website", "name": "MiThinkBot", "alternateName": ["Mi Think Bot", "mithinkbot.com"], "url": SITE_URL + "/", "inLanguage": "en-IN", "publisher": {"@id": SITE_URL + "/#organization"}}
+ORG = {"@type": "Organization", "@id": SITE_URL + "/#organization", "name": "MiThinkBot", "alternateName": ["mithinkbot", "Mi Think Bot"], "sameAs": ["https://www.instagram.com/mithinkbot/"], "url": SITE_URL + "/", "email": SITE["email"], "description": f"Free website with {len(TOOLS)} tools for PDF, Office files, images and text. Files are processed in the visitor's browser and never uploaded.", "contactPoint": {"@type": "ContactPoint", "email": SITE["email"], "contactType": "customer support"}, "logo": {"@type": "ImageObject", "url": SITE_URL + "/assets/img/icon-512.png", "width": 512, "height": 512}}
+WEBSITE = {"@type": "WebSite", "@id": SITE_URL + "/#website", "name": "MiThinkBot", "alternateName": ["mithinkbot", "Mi Think Bot", "MiThink Bot", "mithinkbot.com"], "url": SITE_URL + "/", "inLanguage": "en-IN", "publisher": {"@id": SITE_URL + "/#organization"}}
 
 
 def faq_ld(qa):
@@ -530,11 +530,11 @@ def build_pages():
             root = "../" * path.count("/")
         jsonld = meta.get("jsonld")
         if path == "":
-            faqs = [(html.unescape(q), html.unescape(re.sub(r"<[^>]+>", "", x))) for q, x in re.findall(r"<details><summary>(.*?)</summary><p>(.*?)</p></details>", body, re.S)]
+            faqs = [(html.unescape(q), html.unescape(re.sub(r"<[^>]+>", "", x))) for q, x in re.findall(r"<details><summary>(.*?)</summary><p>(.*?)</p></details>", body.replace("{{tool_count}}", str(len(TOOLS))), re.S)]
             jsonld = {"@context": "https://schema.org", "@graph": [WEBSITE, ORG, app_ld("MiThinkBot", SITE_URL + "/", meta["desc"]), faq_ld(faqs)]}
         elif path and path != "404.html" and not jsonld:
             kind = {"about/": "AboutPage", "contact/": "ContactPage"}.get(path, "WebPage")
-            jsonld = {"@context": "https://schema.org", "@graph": [{"@type": kind, "name": meta["title"], "url": f"{SITE_URL}/{path}", "description": meta["desc"], "inLanguage": "en-IN", "isPartOf": {"@id": SITE_URL + "/#website"}, "publisher": ORG},
+            jsonld = {"@context": "https://schema.org", "@graph": [{"@type": kind, "name": meta["title"], "url": f"{SITE_URL}/{path}", "description": meta["desc"], "inLanguage": "en-IN", "isPartOf": {"@id": SITE_URL + "/#website"}, "publisher": ORG} | ({"mainEntity": {"@id": SITE_URL + "/#organization"}} if path == "about/" else {}),
                 crumbs_ld([("Home", SITE_URL + "/"), (meta["title"].split(" — ")[0].split(" | ")[0], f"{SITE_URL}/{path}")])]}
         ctx = base_ctx(root, meta.get("page", name[:-5]), meta["title"], meta["desc"], "" if path == "404.html" else path,
                        robots=meta.get("robots", "index,follow,max-image-preview:large,max-snippet:-1"), jsonld=jsonld, extra_head=meta.get("extra_head", ""))
@@ -652,7 +652,7 @@ def build_sitemap(pages):
 def build_llms():
     """A plain list of the tools for AI assistants (llmstxt.org)."""
     out = [f"# MiThinkBot\n\n> {len(TOOLS)} free online tools for PDF, Word, Excel, PowerPoint, image, text and file jobs. Everything runs in the visitor's browser: files are never uploaded, there is no watermark and no sign-up. Made in India, with exam, GST and rupee formats built in.\n"]
-    out.append("\n## Facts\n\n- Price: free, with no paid plan, no watermark and no daily limit\n- Sign-up: not needed; an account is optional\n- Files: processed in the visitor's browser, never uploaded\n- Limits: up to 50 files at a time and 250 MB for each file in most tools; ZIP and file tools take up to 1,000 files and 1 GB each\n"
+    out.append("\n## Facts\n\n- Name: MiThinkBot, one word (also written mithinkbot or Mi Think Bot); official website mithinkbot.com, Instagram @mithinkbot\n- Price: free, with no paid plan, no watermark and no daily limit\n- Sign-up: not needed; an account is optional\n- Files: processed in the visitor's browser, never uploaded\n- Limits: up to 50 files at a time and 250 MB for each file in most tools; ZIP and file tools take up to 1,000 files and 1 GB each\n"
                "- Text recognition: 21 languages, including Hindi and nine other Indian languages\n- Not offered: PowerPoint to PDF, PDF/A, old .doc and .ppt files, RAR and 7z\n- Exam sizes: read in the official 2026 notices on 23 December 2026 (Railway: reported by exam websites)\n"
                f"- Independent website, not connected with any exam body, bank or government office, or with products of a similar name\n- Contact: {SITE['email']}\n")
     for c, n in CATS[:8]:

@@ -4,6 +4,7 @@
 
 ## Facts
 
+- Name: MiThinkBot, one word (also written mithinkbot or Mi Think Bot); official website mithinkbot.com, Instagram @mithinkbot
 - Price: free, with no paid plan, no watermark and no daily limit
 - Sign-up: not needed; an account is optional
 - Files: processed in the visitor's browser, never uploaded

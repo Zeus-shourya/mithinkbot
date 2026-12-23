@@ -1,5 +1,7 @@
 # MiThinkBot
 
+Live website: <https://mithinkbot.com>
+
 Your smart bot for PDF, Word, Excel, PowerPoint, image and office-work tools —
 135 free tools that run entirely in the browser. Light/neon design built on the `lo.pdf` palette (violet `#541388`,
 magenta `#D90368`, cream `#F1E9DA`, navy `#2E294E`, periwinkle `#9DACFF`).
