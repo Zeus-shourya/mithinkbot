@@ -169,7 +169,7 @@
   /* ======================================================== Excel → PDF */
   YP.registerTool("excel-to-pdf", {
     actionLabel: "Convert to PDF",
-    preload: () => load("xlsx.full.min.js", "jspdf.umd.min.js").then(() => load("jspdf.autotable.min.js")),
+    preload: () => load("xlsx-0.20.3.full.min.js", "jspdf.umd.min.js").then(() => load("jspdf.autotable.min.js")),
     options: () =>
       ui.seg("orient", "Orientation", [["auto", "Auto"], ["p", "Portrait"], ["l", "Landscape"]], "auto") +
       ui.seg("size", "Paper", [["a4", "A4"], ["letter", "Letter"], ["a3", "A3"]], "a4") +
@@ -177,7 +177,7 @@
       ui.check("head", "Treat first row as a header (repeats on every page)", true) +
       ui.check("grid", "Show grid lines", true),
     async process(files, o, ctx) {
-      await load("xlsx.full.min.js", "jspdf.umd.min.js"); await load("jspdf.autotable.min.js");
+      await load("xlsx-0.20.3.full.min.js", "jspdf.umd.min.js"); await load("jspdf.autotable.min.js");
       const { jsPDF } = window.jspdf;
       const outs = [];
       for (let fi = 0; fi < files.length; fi++) {
@@ -270,10 +270,10 @@
     });
   }
   YP.registerTool("pdf-to-excel", {
-    actionLabel: "Convert to Excel", preload: () => Promise.all([lib.pdfjs(), load("xlsx.full.min.js")]),
+    actionLabel: "Convert to Excel", preload: () => Promise.all([lib.pdfjs(), load("xlsx-0.20.3.full.min.js")]),
     options: () => ui.seg("layout", "Layout", [["page", "One sheet per page"], ["one", "All in one sheet"]], "page") + ui.input("pages", "Pages", "", 'placeholder="All pages — or e.g. 1-3"'),
     async process(files, o, ctx) {
-      await load("xlsx.full.min.js");
+      await load("xlsx-0.20.3.full.min.js");
       const XLSX = window.XLSX;
       const outs = [];
       for (let fi = 0; fi < files.length; fi++) {

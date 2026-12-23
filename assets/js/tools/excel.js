@@ -4,7 +4,7 @@
 (function () {
   "use strict";
   const YP = window.YP, lib = YP.lib, ui = YP.ui, K = YP.kit, { h, $, $$, icon, esc } = YP;
-  const warm = () => K.load("exceljs.min.js", "xlsx.full.min.js");
+  const warm = () => K.load("exceljs.min.js", "xlsx-0.20.3.full.min.js");
   const safe = (s) => String(s).replace(/[\\/:*?"<>|\n\r\t]/g, " ").replace(/\s+/g, " ").trim().slice(0, 60) || "Sheet";
   const colName = (n) => { let s = ""; while (n > 0) { s = String.fromCharCode(65 + ((n - 1) % 26)) + s; n = Math.floor((n - 1) / 26); } return s; };
   const used = (ws) => { let R = 0, C = 0; ws.eachRow((r, i) => r.eachCell((c, j) => { if (K.val(c) !== "") { R = Math.max(R, i); C = Math.max(C, j); } })); return [R, C]; };

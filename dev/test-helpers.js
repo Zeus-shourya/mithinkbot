@@ -52,7 +52,7 @@ window.T = {
     return new File([await z.generateAsync({ type: "blob" })], "application.docx", { type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" });
   },
   async xlsx() {
-    await YP.loadScript(YP.root + "assets/vendor/xlsx.full.min.js");
+    await YP.loadScript(YP.root + "assets/vendor/xlsx-0.20.3.full.min.js");
     const X = window.XLSX, wb = X.utils.book_new();
     X.utils.book_append_sheet(wb, X.utils.aoa_to_sheet([["Name", "Course", "Marks", "Grade"], ...Array.from({ length: 60 }, (_, i) => [`Student ${i + 1}`, "B.Tech", 50 + (i % 50), i % 3 ? "A" : "B"])]), "Results");
     X.utils.book_append_sheet(wb, X.utils.aoa_to_sheet([["Item", "Cost"], ["Rent", 12000], ["Food", 6000]]), "Budget");

@@ -191,7 +191,7 @@
       show(names[0]);
     }
     $("[data-xlsx]").addEventListener("click", async () => {
-      await YP.loadScript(YP.root + "assets/vendor/xlsx.full.min.js");
+      await YP.loadScript(YP.root + "assets/vendor/xlsx-0.20.3.full.min.js");
       const XLSX = window.XLSX, wb = XLSX.utils.book_new();
       Object.entries(sheets).forEach(([n, rows]) => {
         const ws = XLSX.utils.aoa_to_sheet(rows);
