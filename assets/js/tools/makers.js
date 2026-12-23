@@ -53,7 +53,7 @@
       async process(files, o, ctx) {
         const d = ctx.ws.d, [pw, ph, m] = dims(S, o), name = (S.file(d, o) || slug).replace(/[\\/:*?"<>|]/g, "-"); ctx.progress(0.05, "Laying out your document…"); let outs = [];
         if (S.outputs) outs = await S.outputs(d, o, ctx, name); if (!S.skipPdf || !S.skipPdf(o)) { const r = await K.htmlToPdf(colour(o) + (await S.page(d, o)) + "</div>", { paper: [pw, ph], margin: m, scale: 2.5, css: CSS + (S.css || ""), title: name, ctx, sub: (a, t) => ctx.progress(a, t) }); outs.unshift({ name: name + ".pdf", blob: r.blob }); }
-        if (S.no) { const n = /(\d+)\D*$/.exec(d.no || ""); if (n) YP.store.set(DK, +n[1] + 1); } return { outputs: outs, title: (S.done || "Your document") + " is ready!" };
+        if (S.no) { const n = /(\d+)\D*$/.exec(d.no || ""); if (n) YP.store.set(DK, +n[1] + 1); } return { outputs: outs, title: (S.done || "Your document") + (/[^s]s$/.test(S.done || "") ? " are ready!" : " is ready!") };
       }
     });
   }

@@ -483,6 +483,16 @@ t("Invoice generator: GST totals + PDF + UPI QR", async () => {
   ok(/14,160\.00/.test(info.text) && /CGST/.test(info.text) && /Fourteen Thousand One Hundred Sixty Rupees/.test(info.text), info.text.slice(0, 300));
   return "Total Rs. 14,160.00, words + GST ok";
 });
+t("Invoice generator: No tax adds nothing to the total", async () => {
+  const w = await open("/invoice-generator/");
+  await sleep(400);
+  Object.assign(w.YP.ws.inv, { from: "Navera Demo", to: "Client Co", items: [{ desc: "Logo design", hsn: "", qty: 1, rate: 5000, tax: 18 }], discount: 0 });
+  await w.YP.ws.run({ ...w.YP.ws.readOpts(), taxmode: "none" });
+  ok(w.YP.ws.state === "done", errToast(w));
+  const d = await w.YP.lib.openPdfjs(w.YP.ws.outputs[0].blob), text = (await (await d.getPage(1)).getTextContent()).items.map((i) => i.str).join(" ");
+  ok(/5,000\.00/.test(text) && !/5,900/.test(text) && /Five Thousand Rupees/.test(text), text.slice(0, 300));
+  return "Rs. 5,000 stays Rs. 5,000";
+});
 t("Invoice generator: missing client blocked", async () => {
   const w = await open("/invoice-generator/");
   await sleep(300);

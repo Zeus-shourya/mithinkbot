@@ -2,9 +2,9 @@
    • app shell precached          • engines (assets/vendor) cache-first, kept across deploys
    • pages / css / js: stale-while-revalidate (instant repeat visits, refresh in background)
    Files the user processes never touch this cache — only the site's own code. */
-const VER = "1798010125";
+const VER = "1798035362";
 const SHELL = "yp-shell-" + VER, PAGES = "yp-pages-" + VER, VENDOR = "yp-vendor-v1", FONTS = "yp-fonts-v1";
-const PRECACHE = ["./", "assets/css/app.css?v=1798010125", "assets/js/config.js?v=1798010125", "assets/js/registry.js?v=1798010125", "assets/js/core.js?v=1798010125", "assets/js/auth.js?v=1798010125", "assets/js/workspace.js?v=1798010125", "assets/img/favicon.svg", "manifest.webmanifest"];
+const PRECACHE = ["./", "assets/css/app.css?v=1798035362", "assets/js/config.js?v=1798035362", "assets/js/registry.js?v=1798035362", "assets/js/core.js?v=1798035362", "assets/js/auth.js?v=1798035362", "assets/js/workspace.js?v=1798035362", "assets/img/favicon.svg", "manifest.webmanifest"];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(SHELL).then((c) => c.addAll(PRECACHE)).then(() => self.skipWaiting()));
 });

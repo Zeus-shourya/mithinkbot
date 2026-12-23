@@ -161,12 +161,12 @@
     const r = Math.floor(n), p = Math.round((n - r) * 100);
     return conv(r) + " Rupees" + (p ? " and " + two(p) + " Paise" : "") + " Only";
   }
-  function calc(inv) {
+  function calc(inv, mode) {
     const rows = inv.items.filter((it) => it.desc.trim() || +it.rate);
     let sub = 0, tax = 0;
     rows.forEach((it) => { const amt = (+it.qty || 0) * (+it.rate || 0); it._amt = amt; sub += amt; });
     const disc = inv.discType === "pct" ? (sub * (+inv.discount || 0)) / 100 : Math.min(sub, +inv.discount || 0);
-    rows.forEach((it) => { const share = sub ? it._amt / sub : 0; it._tax = ((it._amt - disc * share) * (+it.tax || 0)) / 100; tax += it._tax; });
+    rows.forEach((it) => { const share = sub ? it._amt / sub : 0; it._tax = ((it._amt - disc * share) * (mode === "none" ? 0 : +it.tax || 0)) / 100; tax += it._tax; });
     const ship = +inv.shipping || 0;
     return { rows, sub, disc, tax, ship, total: Math.round((sub - disc + tax + ship) * 100) / 100 };
   }
@@ -206,7 +206,7 @@
       };
       const totals = () => {
         const o = ws.form ? ui.read(ws.form) : { cur: "INR", taxmode: "gst-intra" };
-        const c = calc(inv);
+        const c = calc(inv, o.taxmode);
         $$("tr[data-i]", tbody).forEach((tr) => { const it = inv.items[+tr.dataset.i]; tr.querySelector("[data-amt]").textContent = money((+it.qty || 0) * (+it.rate || 0), o.cur); });
         const taxRows = o.taxmode === "gst-intra" ? [["CGST", c.tax / 2], ["SGST", c.tax / 2]] : o.taxmode === "gst-inter" ? [["IGST", c.tax]] : o.taxmode === "none" ? [] : [["Tax", c.tax]];
         $("[data-totals]", main).innerHTML = `<div><span>Subtotal</span><b>${money(c.sub, o.cur)}</b></div>
@@ -250,7 +250,7 @@
     },
     async process(files, o, ctx) {
       await YP.loadScript(V + "jspdf.umd.min.js"); await YP.loadScript(V + "jspdf.autotable.min.js");
-      const inv = ctx.ws.inv, c = calc(inv), cur = o.cur;
+      const inv = ctx.ws.inv, c = calc(inv, o.taxmode), cur = o.cur;
       const { jsPDF } = window.jspdf;
       const pdf = new jsPDF({ unit: "pt", format: "a4", compress: true });
       const W = pdf.internal.pageSize.getWidth(), M = 40;
