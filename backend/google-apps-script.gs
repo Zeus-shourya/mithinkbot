@@ -8,7 +8,7 @@
  * Setup: see backend/SETUP.md (5 minutes, free).
  *
  * Sheets created automatically:
- *   Users, Logins, ToolUsage, Contact, Newsletter   (visible)
+ *   Users, Logins, ToolUsage, Contact, Newsletter, Suggestions   (visible)
  *   _Auth, _Sessions, _Resets                                 (hidden; password hashes + tokens)
  */
 
@@ -20,6 +20,7 @@ var HEADERS = {
   ToolUsage:  ['Time', 'Email', 'Visitor ID', 'Tool', 'Files', 'Input KB', 'Output KB', 'Seconds', 'Device', 'Result'],
   Contact:    ['Time', 'Name', 'Email', 'Subject', 'Message', 'Account email'],
   Newsletter: ['Time', 'Email', 'Page'],
+  Suggestions: ['Time', 'About', 'Suggestion', 'Tool', 'Name', 'Email', 'Device', 'Account email'],
   _Auth:      ['Email', 'Salt', 'Hash'],
   _Sessions:  ['Token', 'Email', 'Expires'],
   _Resets:    ['Email', 'Code', 'Expires']
@@ -57,6 +58,33 @@ function sha256_(s) {
   return b.map(function (x) { return ('0' + (x & 255).toString(16)).slice(-2); }).join('');
 }
 function token_() { return (Utilities.getUuid() + Utilities.getUuid()).replace(/-/g, ''); }
+/** True when `key` was already used `max` times in the last `secs` seconds (stops spam and guessing). */
+function limited_(key, max, secs) {
+  var c = CacheService.getScriptCache(), k = 'lim:' + sha256_(key).slice(0, 40), v = JSON.parse(c.get(k) || 'null'), t = Date.now();
+  if (!v || v.end < t) v = { n: 0, end: t + secs * 1000 };
+  if (v.n >= max) return true;
+  v.n++; c.put(k, JSON.stringify(v), Math.max(1, Math.ceil((v.end - t) / 1000)));
+  return false;
+}
+/** Six random digits from a secure source (Math.random can be guessed). */
+function code_() { return ('00000' + (parseInt(sha256_(token_() + token_()).slice(0, 12), 16) % 1000000)).slice(-6); }
+/** Mail to the owner. Keeps the last 30 mails of the day for password resets. */
+function tellOwner_(subject, body, replyTo) {
+  var to = PropertiesService.getScriptProperties().getProperty('NOTIFY_EMAIL');
+  if (!to) return;
+  try {
+    if (MailApp.getRemainingDailyQuota() <= 30) return;
+    var m = { to: to, subject: subject, body: body, name: 'MiThinkBot website' };
+    if (replyTo && validEmail_(replyTo)) m.replyTo = replyTo;
+    MailApp.sendEmail(m);
+  } catch (x) {}
+}
+function endSessions_(email) {
+  var sh = sheet_('_Sessions'), last = sh.getLastRow();
+  if (last < 2) return;
+  var v = sh.getRange(2, 2, last - 1, 1).getValues();
+  for (var i = v.length - 1; i >= 0; i--) if (v[i][0] === email) sh.deleteRow(i + 2);
+}
 function validEmail_(e) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e); }
 
 function sheet_(name) {
@@ -138,6 +166,7 @@ function handle_(p) {
       if (!validEmail_(email)) fail_('Please enter a valid email address.');
       if (name.length < 2) fail_('Please enter your name.');
       if (clean_(p.passHash, 80).length !== 64) fail_('Invalid password.');
+      if (limited_('signup:' + vid, 5, 3600) || limited_('signup', 300, 3600)) fail_('Too many new accounts right now. Please try again in an hour.');
       if (userByEmail_(email)) fail_('An account with this email already exists. Try logging in.');
       var id = 'U' + Utilities.getUuid().slice(0, 8).toUpperCase();
       append_('Users', [id, name, email, clean_(p.role, 30), clean_(p.org, 120), clean_(p.phone, 30), t, t, 1, p.consent ? 'yes' : 'no']);
@@ -190,6 +219,7 @@ function handle_(p) {
 
     case 'event': {
       var kb = function (v) { return Math.round((Number(v) || 0) / 102.4) / 10; };
+      if (limited_('ev:' + (vid || '-'), 400, 3600)) return { ok: true, docs: docs_() };
       append_('ToolUsage', [t, me ? me.email : '', vid, clean_(p.tool, 40), Number(p.files) || 0, kb(p.inBytes), kb(p.outBytes), Math.round((Number(p.ms) || 0) / 10) / 100, dev, p.ok ? 'ok' : 'error: ' + clean_(p.error, 160)]);
       return { ok: true, docs: docs_(p.ok ? Math.min(50, Math.max(1, Number(p.files) || 0)) : 0) };
     }
@@ -197,9 +227,22 @@ function handle_(p) {
     case 'contact': {
       var ce = clean_(p.email, 120);
       if (!validEmail_(ce) || !clean_(p.message)) fail_('Please add your email and a message.');
+      if (limited_('contact:' + (vid || '-'), 5, 3600) || limited_('contact', 60, 3600)) fail_('Too many messages right now. Please try again in an hour.');
       append_('Contact', [t, clean_(p.name, 80), ce, clean_(p.subject, 120), clean_(p.message, 4000), me ? me.email : '']);
-      var notify = PropertiesService.getScriptProperties().getProperty('NOTIFY_EMAIL');
-      if (notify) { try { MailApp.sendEmail(notify, 'MiThinkBot contact: ' + clean_(p.subject, 80), clean_(p.message, 4000) + '\n\nFrom: ' + clean_(p.name, 80) + ' <' + ce + '>'); } catch (x) {} }
+      tellOwner_('MiThinkBot contact: ' + clean_(p.subject, 80), clean_(p.message, 4000) + '\n\nFrom: ' + clean_(p.name, 80) + ' <' + ce + '>', ce);
+      return { ok: true };
+    }
+
+    case 'suggest': {
+      var sm = String(p.message == null ? '' : p.message).trim().slice(0, 3000), se = clean_(p.email, 120), sn = clean_(p.name, 80);
+      if (sm.length < 5) fail_('Please write your suggestion first.');
+      if (se && !validEmail_(se)) fail_('Please check your email address, or leave it empty.');
+      if (p.website) return { ok: true }; // only robots fill in the hidden box
+      if (limited_('sg:' + (vid || '-'), 5, 3600) || limited_('sg', 60, 3600)) fail_('Thank you, we got many suggestions just now. Please try again in an hour.');
+      var kind = clean_(p.kind, 30) || 'Other', tool = clean_(p.tool, 60);
+      append_('Suggestions', [t, kind, clean_(sm, 3000), tool, sn, se, dev, me ? me.email : '']);
+      tellOwner_('MiThinkBot suggestion: ' + kind + (tool ? ' (' + tool + ')' : ''), sm + '\n\n---\nAbout: ' + kind + (tool ? '\nTool: ' + tool : '') +
+        '\nName: ' + (sn || 'not given') + '\nEmail: ' + (se || 'not given, so no reply is possible') + '\nSent from: ' + (dev || 'unknown') + ', ' + t, se);
       return { ok: true };
     }
 
@@ -212,12 +255,14 @@ function handle_(p) {
 
     case 'reset_request': {
       var re = clean_(p.email, 120).toLowerCase();
-      var ru = userByEmail_(re);
+      if (!validEmail_(re)) fail_('Please enter a valid email.');
+      var rc = CacheService.getScriptCache();
+      if (rc.get('reset:' + re)) fail_('A code was just sent - please wait a minute before asking again.');
+      rc.put('reset:' + re, '1', 60);
+      if (limited_('resetday:' + re, 6, 21600) || limited_('reset', 60, 3600)) fail_('Too many reset requests. Please try again later.');
+      var ru = userByEmail_(re); // the answer is the same for unknown emails, so nobody can test who has an account
       if (ru) {
-        var rc = CacheService.getScriptCache();
-        if (rc.get('reset:' + re)) fail_('A code was just sent - please wait a minute before asking again.');
-        rc.put('reset:' + re, '1', 60);
-        var code = ('00000' + Math.floor(Math.random() * 1e6)).slice(-6);
+        var code = code_();
         var exp = Date.now() + 15 * 60000;
         var rr = findRow_('_Resets', 1, re);
         if (rr) sheet_('_Resets').getRange(rr, 2, 1, 2).setValues([["'" + code, exp]]); else append_('_Resets', [re, "'" + code, exp]);
@@ -240,6 +285,7 @@ function handle_(p) {
       }
       if (clean_(p.passHash, 80).length !== 64) fail_('Invalid password.');
       setPassword_(ce2, clean_(p.passHash, 80));
+      endSessions_(ce2); // anyone still logged in with the old password is logged out
       sheet_('_Resets').deleteRow(r2);
       append_('Logins', [t, ce2, 'password reset', dev, vid]);
       return { ok: true, token: newSession_(ce2), user: pub_(userByEmail_(ce2)) };
@@ -247,9 +293,9 @@ function handle_(p) {
 
     case 'admin_export': {
       var key = PropertiesService.getScriptProperties().getProperty('ADMIN_KEY');
-      if (!key || clean_(p.adminKey, 100) !== key) fail_('Wrong admin key.');
+      if (!key || clean_(p.adminKey, 100) !== key) { if (limited_('admin', 30, 3600)) Utilities.sleep(3000); fail_('Wrong admin key.'); }
       var out = {};
-      ['Users', 'Logins', 'ToolUsage', 'Contact', 'Newsletter'].forEach(function (n) {
+      ['Users', 'Logins', 'ToolUsage', 'Contact', 'Newsletter', 'Suggestions'].forEach(function (n) {
         var s = sheet_(n);
         out[n] = s.getRange(1, 1, Math.max(1, s.getLastRow()), HEADERS[n].length).getValues().map(function (row) {
           return row.map(function (c) { return c instanceof Date ? Utilities.formatDate(c, Session.getScriptTimeZone(), 'yyyy-MM-dd HH:mm:ss') : c; });
