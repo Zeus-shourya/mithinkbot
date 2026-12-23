@@ -21,11 +21,11 @@ window.YP_CONFIG = {
   LOG_TOOL_USAGE: true,
 
   /* ---------------------------------------------------------------------
-     ANALYTICS — leave blank to disable. YP.track() always pushes to
-     window.dataLayer so Google Tag Manager can pick events up too.
+     ANALYTICS — leave blank to disable. Counts on the real domain only and
+     follows the visitor's cookie choice (YP.cookies in core.js).
      --------------------------------------------------------------------- */
   ANALYTICS: {
-    GA4_ID: "",            // "G-XXXXXXXXXX"
+    GA4_ID: "G-N8FXZHSNH4",  // property "mithinkbot.com" in mithinkbot@gmail.com; "" switches it off
     GTM_ID: ""             // "GTM-XXXXXXX"
   },
 

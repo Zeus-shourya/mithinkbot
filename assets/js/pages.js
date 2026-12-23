@@ -140,6 +140,27 @@
     });
   }
 
+  /* ============================================================ suggest */
+  if (page === "suggest") {
+    const form = $('[data-form="suggest"]'), about = $("[data-about]", form);
+    const tool = (window.YP_TOOLS || []).find((t) => t.slug === new URLSearchParams(location.search).get("tool"));
+    if (tool) { about.hidden = false; about.textContent = "About: " + tool.name; form.querySelector('[value="Improve a tool"]').checked = true; }
+    if (YP.auth.user) { form.elements.name.value = YP.auth.user.name; form.email.value = YP.auth.user.email; }
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const text = form.message.value.trim(), email = form.email.value.trim();
+      if (text.length < 5) { form.message.focus(); return msg(form, "Please write your suggestion first."); }
+      if (email && !validEmail(email)) { form.email.focus(); return msg(form, "Please check your email address, or leave it empty."); }
+      const btn = $("button[type=submit]", form); busy(btn, true);
+      try {
+        await YP.api("suggest", { kind: form.kind.value, message: text, name: form.elements.name.value.trim(), email, tool: tool ? tool.name : "", website: form.website.value });
+        form.message.value = ""; msg(form, email ? "Thank you! Your suggestion has reached us. We'll reply by email if we need to know more." : "Thank you! Your suggestion has reached us.", "ok");
+        form.scrollIntoView({ block: "center", behavior: "smooth" }); YP.track("suggest_submit", { kind: form.kind.value });
+      } catch (err) { msg(form, err.message + " You can also write to " + CFG.CONTACT_EMAIL + "."); }
+      busy(btn, false);
+    });
+  }
+
   /* ============================================================ admin */
   if (page === "admin") {
     const form = $('[data-form="admin"]');

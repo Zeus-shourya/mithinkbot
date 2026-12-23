@@ -241,7 +241,7 @@
       items = items.slice(0, 8);
       idx = 0;
       const rows = (intent ? intentItem(intent) : "") + items.map((t, i) => resultItem(t, intent ? i + 1 : i)).join("");
-      list.innerHTML = rows || `<div class="sr-empty">Hmm, I don't have a tool for “${YP.esc(input.value)}” yet. Try “compress pdf”, “jpg to pdf” or “passport photo”.</div>`;
+      list.innerHTML = rows || `<div class="sr-empty">Hmm, I don't have a tool for “${YP.esc(input.value)}” yet. <a href="${ROOT}suggest/">Suggest it</a>, or try “compress pdf”, “jpg to pdf” or “passport photo”.</div>`;
       list.hidden = false; input.setAttribute("aria-expanded", "true");
     };
     const total = () => items.length + (intent ? 1 : 0);
@@ -352,17 +352,86 @@
     window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
     YP.loadScript("https://www.googletagmanager.com/gtm.js?id=" + encodeURIComponent(A.GTM_ID)).catch(() => {});
   }
-  if (A.GA4_ID) {
+  /* Visits are counted on the real site only (never on localhost, in tests or on /admin/ and /dev/).
+     Addresses go to Google without their "?..." part, except utm_* labels: it can hold text people typed. */
+  const GA_OK = !!A.GA4_ID && location.hostname === (A.HOST || "mithinkbot.com") && !/^\/(admin|dev)\//.test(location.pathname);
+  YP.cleanUrl = function (url) {
+    try {
+      const u = new URL(url), keep = new URLSearchParams();
+      u.searchParams.forEach((v, k) => { if (/^utm_(source|medium|campaign|content)$/.test(k)) keep.set(k, v); });
+      const q = keep.toString();
+      return u.origin + u.pathname + (q ? "?" + q : "");
+    } catch (e) { return ""; }
+  };
+  let gaOn = false;
+  function startAnalytics() {
+    if (gaOn || !GA_OK) return;
+    gaOn = true;
     window.gtag = function () { window.dataLayer.push(arguments); };
-    window.gtag("js", new Date()); window.gtag("config", A.GA4_ID, { anonymize_ip: true });
+    window.gtag("consent", "default", { analytics_storage: "granted", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" });
+    window.gtag("js", new Date());
+    window.gtag("config", A.GA4_ID, {
+      page_location: YP.cleanUrl(location.href), page_referrer: document.referrer ? YP.cleanUrl(document.referrer) : "",
+      allow_google_signals: false, allow_ad_personalization_signals: false
+    });
     YP.loadScript("https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(A.GA4_ID)).catch(() => {});
   }
   YP.track = function (event, props = {}) {
     try {
-      window.dataLayer.push(Object.assign({ event: "yp_" + event }, props));
-      if (window.gtag && A.GA4_ID) window.gtag("event", event, props);
+      const safe = Object.assign({}, props); delete safe.q; // what people type stays here
+      window.dataLayer.push(Object.assign({ event: "yp_" + event }, safe));
+      if (gaOn && YP.cookies.allowed()) window.gtag("event", event, safe);
     } catch (e) {}
   };
+
+  /* ---------- cookie choice ----------
+     "yes" / "no" is what the visitor chose. Before a choice: off in Europe and for browsers that send
+     "do not sell or share" (GPC), on elsewhere. "Turn off" also deletes the cookies that were set. */
+  const zone = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) { return ""; } })();
+  const ASK_FIRST = /^(Europe\/|Arctic\/|Atlantic\/(Reykjavik|Canary|Madeira|Azores|Faroe)|Asia\/(Nicosia|Famagusta))/.test(zone);
+  YP.cookies = {
+    choice: () => YP.store.get("cookies", null),
+    allowed() { const c = this.choice(); return c === "yes" || (c !== "no" && !ASK_FIRST && !navigator.globalPrivacyControl); },
+    set(v) {
+      YP.store.set("cookies", v);
+      if (A.GA4_ID) window["ga-disable-" + A.GA4_ID] = v !== "yes";
+      if (v === "yes") { startAnalytics(); if (gaOn) window.gtag("consent", "update", { analytics_storage: "granted" }); }
+      else {
+        if (gaOn) window.gtag("consent", "update", { analytics_storage: "denied" });
+        document.cookie.split(";").map((c) => c.split("=")[0].trim()).filter((n) => /^_ga/.test(n)).forEach((n) =>
+          ["", "; domain=" + location.hostname, "; domain=." + location.hostname].forEach((d) => { document.cookie = n + "=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/" + d; }));
+      }
+    },
+    open() {
+      YP.$(".cookie-bar")?.remove();
+      const on = this.allowed(), first = !this.choice() && ASK_FIRST;
+      const bar = YP.h("section", { class: "cookie-bar", role: "region", "aria-label": "Cookie choice" });
+      bar.innerHTML = `<h2>Cookies</h2><p>${first ? "May we use Google Analytics cookies to count visits?" : "We use Google Analytics cookies to count visits and see which tools help."} Your files never leave your device. <a href="${ROOT}privacy/#cookies">Read more</a></p>
+        ${this.choice() ? `<p class="cookie-now">Right now visit counting is <b>${on ? "on" : "off"}</b>.</p>` : ""}
+        <div class="row"><button class="btn btn-sm${first ? "" : " btn-primary"}" type="button" data-c="yes">${first ? "Accept" : "OK"}</button><button class="btn btn-sm" type="button" data-c="no">${first ? "Reject" : "Turn off"}</button></div>`;
+      bar.addEventListener("click", (e) => {
+        const c = e.target.closest("[data-c]"); if (!c) return;
+        this.set(c.dataset.c); bar.remove(); YP.toast(c.dataset.c === "yes" ? "Thanks! Visit counting is on." : "Done. Visit counting is off.", "ok");
+      });
+      document.body.appendChild(bar);
+      return bar;
+    }
+  };
+  if (GA_OK) {
+    if (YP.cookies.allowed()) startAnalytics();
+    if (!YP.cookies.choice() && !navigator.globalPrivacyControl) YP.cookies.open();
+  }
+  document.addEventListener("click", (e) => { if (e.target.closest("[data-cookie-settings]")) { const b = YP.cookies.open(); b.querySelector("button").focus(); } });
+
+  /* ---------- small safety helpers ---------- */
+  // the login and admin pages never show inside another website's page (stops fake "click here" overlays)
+  if (/^(account|admin)$/.test(document.body.dataset.page) && window.top !== window.self) {
+    let same = false; try { same = window.top.location.host === location.host; } catch (e) {}
+    if (!same) document.body.dataset.page = "", document.body.innerHTML = '<p style="padding:24px"><a href="https://mithinkbot.com/account/" target="_blank" rel="noopener">Open MiThinkBot to log in</a></p>';
+  }
+  document.addEventListener("submit", (e) => { if (e.target.matches("[data-nosubmit]")) e.preventDefault(); });
+  document.addEventListener("input", (e) => { if (e.target.matches("input[data-unit]") && e.target.nextElementSibling) e.target.nextElementSibling.value = e.target.value + e.target.dataset.unit; }, true);
+  const fonts = document.getElementById("yp-fonts"); if (fonts) fonts.rel = "stylesheet";
 
   /* ---------- ads ---------- */
   YP.renderAds = function () {

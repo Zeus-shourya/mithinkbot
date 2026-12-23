@@ -87,6 +87,7 @@
         case "event": db.events.push(Object.assign({ time: now, email: me ? me.email : "" }, p, { token: undefined })); if (db.events.length > 2000) db.events.splice(0, db.events.length - 2000); L.save(db); return { ok: true };
         case "stats": return { ok: true, docs: db.events.filter((e) => e.ok).reduce((a, e) => a + Math.max(1, e.files || 0), 0) };
         case "contact": db.contact.push(Object.assign({ time: now }, p)); L.save(db); return { ok: true };
+        case "suggest": (db.suggestions = db.suggestions || []).push(Object.assign({ time: now }, p)); L.save(db); return { ok: true };
         case "newsletter": db.newsletter.push({ time: now, email: p.email }); L.save(db); return { ok: true };
         case "reset_request": throw Object.assign(new Error("Password reset needs the online backend. Please contact us from your registered email."), { noBackend: true });
         case "admin_export": {

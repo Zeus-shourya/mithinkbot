@@ -893,3 +893,22 @@ table.data tr:last-child td { border-bottom: 0; }
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* ---------- cookie choice, suggestions ---------- */
+.cookie-bar { position: fixed; left: 16px; bottom: 16px; z-index: 150; width: min(380px, calc(100vw - 32px)); padding: 16px 18px; border-radius: 16px; background: var(--surface); border: 1px solid var(--border-2); box-shadow: var(--shadow-lg, 0 18px 50px rgba(31, 26, 61, .22)); }
+.cookie-bar h2 { font-size: 1rem; margin: 0 0 4px; }
+.cookie-bar p { font-size: .88rem; line-height: 1.5; margin: 0 0 10px; color: var(--text-2); }
+.cookie-bar .cookie-now { color: var(--text); }
+.cookie-bar .row { gap: 8px; }
+.cookie-bar .btn { flex: 1 1 0; justify-content: center; }
+@media (max-width: 560px) { /* small, so the "Ask me" box above it stays free */
+  .cookie-bar { left: 8px; bottom: 8px; width: calc(100vw - 16px); padding: 10px 12px; }
+  .cookie-bar h2 { display: none; }
+  .cookie-bar p { font-size: .78rem; line-height: 1.4; margin-bottom: 8px; }
+}
+.foot-btn { padding: 0; border: 0; background: none; font: inherit; font-size: .92rem; color: var(--text-2); cursor: pointer; text-align: left; }
+.foot-btn:hover { color: var(--pink-neon); }
+.suggest-band { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; padding: clamp(20px, 3vw, 32px); }
+.suggest-band h2 { margin: 0 0 6px; font-size: clamp(1.3rem, 2.4vw, 1.7rem); }
+.suggest-band p { margin: 0; color: var(--text-2); }
+.sg-trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }

@@ -13,6 +13,7 @@ writes the finished static site into this folder:
 
 No dependencies beyond the Python standard library.
 """
+import base64
 import datetime
 import hashlib
 import html
@@ -291,11 +292,33 @@ def render(template, ctx):
     return re.sub(r"\{\{(\w+)\}\}", sub, template)
 
 
+# the only inline scripts a page may run: the theme line and the preload rules in partials/head.html
+INLINE = re.findall(r'<script(?: type="speculationrules")?>(.*?)</script>', read(os.path.join(SRC, "partials", "head.html")), re.S)
+
+
+def csp(ai=False, evals=False):
+    """Content Security Policy: which addresses a page may load code from and talk to. If ads are ever switched on
+    (config.js), Google's ad addresses must be added here. AI tools fetch their free models from jsDelivr / img.ly;
+    'unsafe-eval' is only for
+    the iPhone photo (HEIC) reader and the background remover, whose libraries are built that way."""
+    cdn = " https://cdn.jsdelivr.net" if ai else ""
+    return "; ".join([
+        "default-src 'self'",
+        "script-src 'self' blob: 'wasm-unsafe-eval'" + (" 'unsafe-eval'" if evals else "") + "".join(" 'sha256-" + base64.b64encode(hashlib.sha256(s.encode()).digest()).decode() + "'" for s in INLINE) + " https://www.googletagmanager.com" + cdn,
+        "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+        "font-src 'self' data: blob: https://fonts.gstatic.com",
+        "img-src 'self' data: blob: https:",
+        "media-src 'self' data: blob:",
+        "connect-src 'self' data: blob: https://script.google.com https://script.googleusercontent.com https://fonts.googleapis.com https://fonts.gstatic.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com" + (cdn + " https://staticimgly.com" if ai else ""),
+        "worker-src 'self' blob:", "frame-src 'self' blob: data:", "object-src 'none'", "base-uri 'self'", "form-action 'self'"])
+
+
 def base_ctx(root, page, title, desc, path, robots="index,follow,max-image-preview:large,max-snippet:-1", jsonld=None, extra_head="", og="home"):
     ctx = {
         "og_image": f"{SITE_URL}/assets/img/og/{og}.png",
         "foot_guides": "".join(f'<li><a href="{root}{k}/">{esc(g["short"])}</a></li>' for k, g in GUIDES.items()),
         "foot_cats": "".join(f'<li><a href="{root}{CAT_PATH[c]}/">{esc(cat_label(c))}</a></li>' for c, n in CATS[:8]),
+        "csp": csp(),
         "root": root,
         "home": root if root else "./",
         "page": page,
@@ -331,6 +354,10 @@ def tool_ctx(t, root, url, title, desc, path, jsonld):
             exts.append(e)
     c = HOME_CAT[t["slug"]]
     ctx = base_ctx(root, "tool", title, desc, path, jsonld=jsonld, og=c)
+    if t["group"] == "ai" or t["slug"] == "searchable-pdf":
+        ctx["csp"] = csp(ai=True, evals=t["slug"] in ("background-remover", "passport-photo-maker"))
+    elif t["group"] == "image-more":
+        ctx["csp"] = csp(evals=True)
     ctx.update({
         "slug": t["slug"], "name": esc(t["name"]), "h1": esc(t["h1"]), "sub": esc(t["sub"]), "primary": t["primary"], "icon_svg": icon(t["icon"]), "accept": esc(t["accept"]),
         "multiple": "true" if t.get("multiple") else "false", "min_files": str(t.get("minFiles", 1)), "formats": esc(",".join(exts)),

@@ -28,6 +28,9 @@ async function open(path, width = 1200) {
   w.__errors = [];
   w.addEventListener("error", (e) => w.__errors.push(e.message));
   w.addEventListener("unhandledrejection", (e) => w.__errors.push(String(e.reason && e.reason.message || e.reason)));
+  // anything the page's Content Security Policy blocked counts as an error, also from before this line (buffered)
+  w.__csp = new w.ReportingObserver((rs) => rs.forEach((r) => w.__errors.push("blocked by CSP: " + r.body.effectiveDirective + " " + r.body.blockedURL + " " + (r.body.sourceFile || "").split("/").pop() + ":" + r.body.lineNumber)), { types: ["csp-violation"], buffered: true });
+  w.__csp.observe();
   await sleep(150);
   if (w.YP && w.YP.loadScript) await w.YP.loadScript("/dev/test-helpers.js");
   w.__toasts = [];
@@ -43,7 +46,7 @@ const S = [];
 const t = (name, fn, opts = {}) => S.push({ name, fn, ...opts });
 
 // page quality: every page loads, has SEO basics, no JS errors, no horizontal scroll on phones
-const PAGES = ["", "about/", "contact/", "privacy/", "terms/", "account/", "admin/"];
+const PAGES = ["", "about/", "contact/", "suggest/", "privacy/", "terms/", "account/", "admin/"];
 for (const part of [0, 1, 2, 3]) t(`All pages ${part + 1} of 4: SEO basics, no JS errors, no mobile overflow`, async () => {
   const tools = (await fetch("/assets/js/registry.js").then((r) => r.text())).match(/"slug": ?"[^"]+"/g).map((s) => s.match(/"([^"]+)"$/)[1] + "/");
   const bad = [], all = [...new Set(PAGES.concat(tools, (await fetch("/sitemap.xml").then((r) => r.text())).match(/<loc>[^<]+/g).map((u) => u.replace(/<loc>https?:\/\/[^/]+\//, ""))))].filter((_, i) => i % 4 === part);
@@ -64,6 +67,34 @@ for (const part of [0, 1, 2, 3]) t(`All pages ${part + 1} of 4: SEO basics, no J
   }
   ok(!bad.length, bad.join("\n"));
   return all.length + " pages clean";
+});
+
+t("Suggest us: works without name or email, checks what is typed, knows the tool", async () => {
+  const w = await open("/suggest/?tool=merge-pdf", 375), d = w.document, f = d.querySelector('[data-form="suggest"]'), m = f.querySelector("[data-msg]"), sent = [];
+  const api = w.YP.api; w.YP.api = async (a, p) => { sent.push([a, p]); return api.call(w.YP, a, p); };
+  const send = async () => { m.textContent = ""; f.querySelector("[type=submit]").click(); for (let i = 0; i < 100 && (!m.textContent || f.querySelector("[type=submit]").disabled); i++) await sleep(100); return m.textContent; };
+  ok(!d.querySelector("[data-about]").hidden && /Merge PDF/.test(d.querySelector("[data-about]").textContent) && f.kind.value === "Improve a tool", "tool not shown");
+  ok(/write your suggestion/.test(await send()) && !sent.length, "empty was sent");
+  f.message.value = "Please add <b>page numbers</b> while merging"; f.email.value = "wrong"; ok(/check your email/.test(await send()) && !sent.length, "bad email was sent");
+  f.email.value = ""; const t2 = await send(); ok(/Thank you/.test(t2), t2); ok(sent.length === 1 && sent[0][0] === "suggest" && sent[0][1].tool === "Merge PDF" && f.message.value === "", JSON.stringify(sent));
+  ok(!m.querySelector("b"), "typed HTML was run"); const trap = d.querySelector("#sg-web").getBoundingClientRect(); ok(trap.right < 0, "trap box is visible");
+  const w2 = await open("/suggest/?tool=<img src=x onerror=alert(1)>"); ok(w2.document.querySelector("[data-about]").hidden, "unknown tool shown");
+  return "sent once, message cleared";
+});
+
+t("Sliders: the number next to a slider follows it", async () => {
+  const w = await open("/watermark-image/"); w.T.run([await w.T.jpg(600, 400, "s.jpg")], {}, async () => { await sleep(100); w.__stop = true; throw new Error("only looking"); }).catch(() => {});
+  let r; for (let i = 0; i < 40 && !(r = w.document.querySelector(".ws-opts input[type=range]")); i++) await sleep(100);
+  const o = r.nextElementSibling, before = o.value; r.value = r.max; r.dispatchEvent(new w.Event("input", { bubbles: true })); ok(o.value.startsWith(r.max) && o.value !== before, before + " → " + o.value); return before + " → " + o.value;
+});
+
+t("Cookie settings: opens from the footer, remembers the choice, no box on localhost by itself", async () => {
+  const w = await open("/", 375), d = w.document; w.YP.store.del("cookies"); ok(!d.querySelector(".cookie-bar"), "box shown by itself");
+  const click = (s) => d.querySelector(s).click(), btn = d.querySelector(".site-footer [data-cookie-settings]"); btn.click();
+  let bar = d.querySelector(".cookie-bar"); ok(bar && bar.getBoundingClientRect().right <= 375, "no box, or too wide"); d.cookie = "_ga=GA1.1.1.1; path=/"; d.cookie = "_ga_TEST=x; path=/"; click('.cookie-bar [data-c="no"]');
+  ok(w.YP.cookies.choice() === "no" && !w.YP.cookies.allowed() && !/_ga/.test(d.cookie) && !d.querySelector(".cookie-bar"), "not off: " + d.cookie);
+  btn.click(); ok(/visit counting is off/.test(d.querySelector(".cookie-bar").textContent), "state not shown"); click('.cookie-bar [data-c="yes"]'); ok(w.YP.cookies.choice() === "yes" && w.YP.cookies.allowed(), "not on");
+  ok(!w.gtag && !d.querySelector('script[src*="googletagmanager"]'), "Analytics loaded on localhost"); w.YP.store.del("cookies"); return "off deletes the cookies, on is remembered";
 });
 
 const pdfInfo = async (w, blob, pw) => w.T.pdfInfo(blob, pw);

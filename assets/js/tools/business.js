@@ -82,7 +82,7 @@
       ws.qr = ws.qr || { type: "url", data: {} };
       const st = ws.qr;
       main.innerHTML = `<div class="seg" data-qtypes style="margin-bottom:14px">${QTYPES.map(([id, l]) => `<button type="button" data-qt="${id}" aria-pressed="${id === st.type}">${l}</button>`).join("")}</div>
-        <div class="qr-layout"><form class="qr-fields" onsubmit="return false"></form>
+        <div class="qr-layout"><form class="qr-fields" data-nosubmit></form>
         <div class="qr-preview"><div class="qr-box checker"><canvas aria-label="QR code preview"></canvas><p class="muted" data-empty style="margin:0;font-size:.85rem">Fill in the details to see your QR code</p></div><p class="hint" data-qrinfo style="text-align:center;margin-top:8px"></p></div></div>`;
       const fields = $(".qr-fields", main);
       const drawFields = () => {

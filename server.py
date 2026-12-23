@@ -102,6 +102,7 @@ SHEETS = {
     "ToolUsage": ["Time", "Email", "Visitor ID", "Tool", "Files", "Input KB", "Output KB", "Seconds", "Device", "Result"],
     "Contact": ["Time", "Name", "Email", "Subject", "Message", "Account email"],
     "Newsletter": ["Time", "Email", "Page"],
+    "Suggestions": ["Time", "About", "Suggestion", "Tool", "Name", "Email", "Device", "Account email"],
 }
 
 
@@ -352,6 +353,17 @@ def handle(p):
                 raise ApiError("Please add your email and a message.")
             db["rows"]["Contact"].append([t, clean(p.get("name"), 80), email, clean(p.get("subject"), 120), clean(p.get("message"), 4000), me["email"] if me else ""])
             save(db)
+            return {"ok": True}
+
+        if action == "suggest":
+            text, email = clean(p.get("message"), 3000), clean(p.get("email"), 120)
+            if len(text) < 5:
+                raise ApiError("Please write your suggestion first.")
+            if email and "@" not in email:
+                raise ApiError("Please check your email address, or leave it empty.")
+            if not p.get("website"):
+                db["rows"]["Suggestions"].append([t, clean(p.get("kind"), 30), text, clean(p.get("tool"), 60), clean(p.get("name"), 80), email, dev, me["email"] if me else ""])
+                save(db)
             return {"ok": True}
 
         if action == "newsletter":

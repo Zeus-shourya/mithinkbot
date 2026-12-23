@@ -167,7 +167,7 @@
   ui.seg = (name, label, opts, val, hint) => ui.group(label, `<div class="seg" role="radiogroup" aria-label="${esc(label || name)}">${opts.map(([v, l]) => `<label><input type="radio" name="${name}" value="${esc(v)}"${String(v) === String(val) ? " checked" : ""}><span>${l}</span></label>`).join("")}</div>`, hint);
   ui.select = (name, label, opts, val, hint) => { const id = ui.id(); return `<div class="field"><label for="${id}">${label}</label><select class="input" id="${id}" name="${name}">${opts.map(([v, l]) => `<option value="${esc(v)}"${String(v) === String(val) ? " selected" : ""}>${l}</option>`).join("")}</select>${hint ? `<span class="hint" style="margin:0">${hint}</span>` : ""}</div>`; };
   ui.input = (name, label, val = "", attrs = "", hint) => { const id = ui.id(); return `<div class="field"><label for="${id}">${label}</label><input class="input" id="${id}" name="${name}" value="${esc(val)}" ${attrs}>${hint ? `<span class="hint" style="margin:0">${hint}</span>` : ""}</div>`; };
-  ui.range = (name, label, min, max, step, val, suffix = "") => { const id = ui.id(); return `<div class="field"><label for="${id}">${label}</label><div class="range-row"><input type="range" id="${id}" name="${name}" min="${min}" max="${max}" step="${step}" value="${val}" oninput="this.nextElementSibling.value=this.value+'${suffix}'"><output>${val}${suffix}</output></div></div>`; };
+  ui.range = (name, label, min, max, step, val, suffix = "") => { const id = ui.id(); return `<div class="field"><label for="${id}">${label}</label><div class="range-row"><input type="range" id="${id}" name="${name}" min="${min}" max="${max}" step="${step}" value="${val}" data-unit="${suffix}"><output>${val}${suffix}</output></div></div>`; };
   ui.check = (name, label, checked) => `<label class="check"><input type="checkbox" name="${name}"${checked ? " checked" : ""}><span>${label}</span></label>`;
   ui.color = (name, label, val) => { const id = ui.id(); return `<div class="field"><label for="${id}">${label}</label><input class="input" type="color" id="${id}" name="${name}" value="${val}"></div>`; };
   ui.note = (html, warn) => `<div class="opt-note${warn ? " warn" : ""}">${html}</div>`;
@@ -316,7 +316,7 @@
     else ws.renderFileList(main);
 
     const optsHtml = def.options ? def.options(ws) : "";
-    side.innerHTML = `<h3>${icon("sparkles")} ${def.optionsTitle || "Options"}</h3><form class="ws-opts" onsubmit="return false">${optsHtml || `<p class="muted" style="font-size:.9rem">No settings needed — just hit the button.</p>`}</form>
+    side.innerHTML = `<h3>${icon("sparkles")} ${def.optionsTitle || "Options"}</h3><form class="ws-opts" data-nosubmit>${optsHtml || `<p class="muted" style="font-size:.9rem">No settings needed — just hit the button.</p>`}</form>
       <div class="ws-summary muted" style="font-size:.82rem;margin:6px 0 2px"></div>
       <button class="btn btn-primary btn-lg btn-block" type="button" data-run>${esc(def.actionLabel || "Convert")} ${icon("arrow")}</button>`;
     ws.form = $(".ws-opts", side);
@@ -544,6 +544,7 @@
       nt.appendChild(row);
       wrap.appendChild(nt);
     }
+    wrap.appendChild(h("p", { class: "muted", style: { textAlign: "center", fontSize: ".9rem", marginTop: "22px", marginBottom: 0 }, html: `Something missing or not right? <a href="${ROOT}suggest/?tool=${ws.slug}">Suggest us</a>` }));
     if (!YP.auth?.user) wrap.appendChild(h("p", { class: "muted", style: { textAlign: "center", fontSize: ".86rem", marginTop: "22px" }, html: `<a href="${ROOT}account/?mode=signup">Create a free account</a> to keep a history of your conversions.` }));
 
     ws.root.replaceChildren(ws.input, wrap);

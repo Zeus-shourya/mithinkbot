@@ -1,0 +1,41 @@
+<!--meta {"path":"suggest/","page":"suggest","priority":"0.5",
+"title":"Suggest a Tool or an Idea — MiThinkBot",
+"desc":"Tell MiThinkBot which tool to make next, what to improve or what is not working. It takes a minute, and no account, name or email is needed.",
+"scripts":["assets/js/pages.js"]} -->
+<main id="main">
+  <section class="page-hero">
+    <div class="container">
+      <span class="kicker">Suggest us</span>
+      <h1>What should the bot <span class="grad-text">do next?</span></h1>
+      <p class="lead">Need a tool we don't have? Is something slow or confusing? Tell us in your own words. English, Hindi or Hinglish, all are fine.</p>
+    </div>
+  </section>
+  <section class="container" style="padding-bottom:40px">
+    <div class="seo-grid wide-left" style="margin-top:20px">
+      <form class="card" data-form="suggest" novalidate>
+        <div class="form-msg" hidden data-msg></div>
+        <div class="field"><span class="label" id="sg-kind">What is it about?</span>
+          <div class="seg" role="radiogroup" aria-labelledby="sg-kind">
+            <label><input type="radio" name="kind" value="New tool" checked><span>New tool</span></label>
+            <label><input type="radio" name="kind" value="Improve a tool"><span>Improve a tool</span></label>
+            <label><input type="radio" name="kind" value="Not working"><span>Not working</span></label>
+            <label><input type="radio" name="kind" value="Other"><span>Other</span></label>
+          </div></div>
+        <p class="opt-note" data-about hidden style="margin:0 0 14px"></p>
+        <div class="field"><label for="sg-msg">Your suggestion</label><textarea class="input" id="sg-msg" name="message" required maxlength="3000" rows="6" placeholder="Example: I need a tool that makes a fee receipt in Hindi."></textarea></div>
+        <div class="row">
+          <div class="field"><label for="sg-name">Name (optional)</label><input class="input" id="sg-name" name="name" maxlength="80" autocomplete="name"></div>
+          <div class="field"><label for="sg-email">Email for a reply (optional)</label><input class="input" id="sg-email" name="email" type="email" maxlength="120" autocomplete="email"></div>
+        </div>
+        <div class="sg-trap" aria-hidden="true"><label for="sg-web">Leave this empty</label><input id="sg-web" name="website" tabindex="-1" autocomplete="off"></div>
+        <button class="btn btn-primary btn-lg" type="submit">Send suggestion {{i_arrow}}</button>
+        <p class="muted" style="margin:12px 0 0;font-size:.86rem">Please don't write passwords, card numbers or other people's details here.</p>
+      </form>
+      <div style="display:grid;gap:16px;align-content:start">
+        <div class="card"><h2 style="font-size:1.15rem">What happens next</h2><p style="margin:0">Your suggestion goes straight to the MiThinkBot inbox. Ideas that can help many people come first. We can't promise to make every tool, but your idea helps us choose what to build next.</p></div>
+        <div class="card"><h2 style="font-size:1.15rem">Good suggestions say</h2><ul style="margin:0;padding-left:18px"><li>what file you have and what you want from it</li><li>who asks for it, such as a school, a bank or an exam form</li><li>any size, page or format rule you must follow</li></ul></div>
+        <div class="card"><h2 style="font-size:1.15rem">Need help instead?</h2><p style="margin:0">For account help, a privacy request or business work, use the <a href="{{root}}contact/">contact page</a>. To see what is ready today, open <a href="{{root}}all-tools/">all tools</a>.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
