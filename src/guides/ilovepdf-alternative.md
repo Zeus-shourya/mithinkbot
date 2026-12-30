@@ -30,7 +30,7 @@ If you need PowerPoint to PDF, PDF/A files or signatures with an audit trail, st
 
 ## What we measured
 
-A promise is easy to write, so we recorded everything our own pages sent while they worked. On 30 December 2026 we ran seven jobs on the live website with sample files. Google Analytics was switched off for the test.
+A promise is easy to write, so we recorded everything our own pages sent while they worked. On 30 December 2026 we ran seven jobs on the live website with sample files. Google Analytics was switched off for this table; its part is described below it.
 
 | Job | Size of the files | Sent out by the page |
 |---|---|---|
@@ -42,7 +42,9 @@ A promise is easy to write, so we recorded everything our own pages sent while t
 | PDF to JPG | 2.4 KB | 163 bytes |
 | Word to PDF | 1.1 KB | 165 bytes |
 
-Those few bytes are a usage note: a random visitor number, phone or computer, the name of the tool, how many files, their size, the time it took and whether it worked. It has no file name and nothing from inside the file. We use it to count finished documents. The website also uses Google Analytics to count page visits, and you can turn that off under Cookie settings at the bottom of the page.
+Those few bytes are a usage note: a random visitor number, phone or computer, the name of the tool, how many files, their size, the time it took and whether it worked. It has no file name and nothing from inside the file. We use it to count finished documents.
+
+Google Analytics adds one more short message of about 750 characters when a tool finishes: the page, the tool, the number of files and the time it took. You can turn that off under Cookie settings at the bottom of the page.
 
 ## Check it yourself in one minute
 
@@ -55,7 +57,13 @@ You can do the same test on any website that says it doesn't upload.
 
 ## Is iLovePDF safe?
 
-Its own pages describe careful handling: files travel encrypted, they are deleted within 2 hours (signed documents are the exception), and the company holds an ISO/IEC 27001 certificate. For most papers that is a reasonable choice. The difference is simpler than safe or unsafe. With an upload, you trust someone else's server for a while. Without one, there is nothing to trust or delete.
+Its own pages describe careful handling: files travel encrypted, they are deleted within 2 hours (signed documents are the exception), and the company holds an ISO/IEC 27001 certificate. For most papers that is a reasonable choice.
+
+It did have a break-in in December 2026. iLovePDF confirmed that on 3 December someone got into part of its systems and may have copied the names and email addresses of a limited number of users. The company says that no documents, passwords or payment details were reached, and that it reported the case to Spain's data protection agency. [Xataka published the company's answers](https://www.xataka.com/seguridad/compania-espanola-ilovepdf-sufre-brecha-seguridad-que-ha-podido-comprometer-datos-personales-usuarios) on 14 December, in Spanish.
+
+If you have an iLovePDF account, be careful with emails that use its name and ask you to sign in or pay. One tip fits every website, ours too: if you can do the job without an account, don't make one.
+
+The difference between the two websites is simpler than safe or unsafe. With an upload, you trust someone else's server for a while. Without one, there is no copy of your file to trust or delete.
 
 That matters most for bank statements, medical reports, contracts, identity papers and anything your employer doesn't allow on outside websites.
 
@@ -83,6 +91,9 @@ Yes. There is no paid plan, no watermark and no sign-up. An account is optional 
 **Does iLovePDF upload my files?**
 Its website does. The security page says the file goes to its servers and is deleted within 2 hours. The desktop app works on your own computer, and the phone app may do either, depending on the tool.
 
+**Was iLovePDF hacked?**
+Part of its systems was broken into on 3 December 2026, and the company confirmed it on 14 December. It says that names and email addresses of a limited number of users may have been copied, but no documents, passwords or payment details. It hasn't said how many people that is.
+
 **Does it work on a phone?**
 Yes, in the phone's browser. For very large files a computer is faster.
 
@@ -96,3 +107,4 @@ Yes. [Word to PDF](/word-to-pdf/) lays the document out in your browser. It read
 - [iLovePDF pricing and plans](https://www.ilovepdf.com/pricing)
 - [iLovePDF security: what happens to your file](https://www.ilovepdf.com/help/security)
 - [iLovePDF questions and answers](https://www.ilovepdf.com/help/faq)
+- [Xataka: iLovePDF confirms the December 2026 break-in](https://www.xataka.com/seguridad/compania-espanola-ilovepdf-sufre-brecha-seguridad-que-ha-podido-comprometer-datos-personales-usuarios) (in Spanish)

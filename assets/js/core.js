@@ -190,7 +190,7 @@
       const kb = Math.round(parseFloat(size[1]) * (size[2] === "mb" ? 1024 : 1));
       if (has(/\bwords?\b|docx?\b/)) return out("compress-word", {}, "Compress Word file");
       if (has(/power ?point|pptx?\b|presentation/)) return out("compress-powerpoint", {}, "Compress PowerPoint");
-      if (has(/pdf/)) return out("compress-pdf", { target: kb }, "Compress PDF to under " + (kb >= 1024 ? (kb / 1024).toFixed(kb % 1024 ? 1 : 0) + " MB" : kb + " KB"));
+      if (has(/pdf/)) return out("compress-pdf", { level: "target", target: kb }, "Compress PDF to under " + (kb >= 1024 ? (kb / 1024).toFixed(kb % 1024 ? 1 : 0) + " MB" : kb + " KB"));
       return out("compress-image-to-kb", { kb }, `Resize photo to ${kb} KB`);
     }
     if (has(/passport|visa photo|id photo/)) {

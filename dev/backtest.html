@@ -553,7 +553,7 @@ t("Ask MiThinkBot: plain-language intents", async () => {
   const w = await open("/");
   const I = (q) => { const r = w.YP.intent(q); return r ? r.slug + (Object.keys(r.params).length ? "?" + JSON.stringify(r.params) : "") : "none"; };
   const cases = {
-    "compress my pdf to 500 kb": 'compress-pdf?{"target":500}', "photo under 50kb": 'compress-image-to-kb?{"kb":50}', "pdf to 2 mb": 'compress-pdf?{"target":2048}',
+    "compress my pdf to 500 kb": 'compress-pdf?{"level":"target","target":500}', "photo under 50kb": 'compress-image-to-kb?{"kb":50}', "pdf to 2 mb": 'compress-pdf?{"level":"target","target":2048}',
     "ssc signature": 'exam-photo-resizer?{"preset":"ssc","kind":"sign"}', "ibps photo": 'exam-photo-resizer?{"preset":"ibps","kind":"photo"}',
     "passport photo for canada": 'passport-photo-maker?{"size":"ca"}', "word to pdf": "word-to-pdf", "pdf to word": "pdf-to-word", "jpg to pdf": "jpg-to-pdf",
     "make my resume": "resume-builder", "scan notes": "document-scanner", "upi qr": "qr-code-generator", "remove password from pdf": "unlock-pdf", "iphone photos": "heic-to-jpg"
@@ -569,6 +569,24 @@ t("Bot prefill: ?o_target=300 sets Compress PDF target mode", async () => {
   const o = w.YP.ws.readOpts();
   ok(o.level === "target" && o.target === 300, JSON.stringify(o));
   return "level=target, 300 KB";
+});
+t("Ask MiThinkBot: the settings it names are really switched on", async () => {
+  const say = { "compress my pdf to 500 kb": "pdf", "make pdf smaller than 2 mb": "pdf", "resize photo to 50 kb": "jpg", "ssc signature": "jpg", "ibps thumb": "jpg", "passport photo for usa": "jpg", "png to webp": "png" };
+  const w0 = await open("/"), plan = Object.entries(say).map(([q, kind]) => { const it = w0.YP.intent(q); return [q, kind, "/" + w0.YP.intentUrl(it).replace(/^\.?\//, ""), Object.entries(it.params)]; }), notes = [];
+  for (const [q, kind, url, params] of plan) {
+    ok(params.length, q + ": no settings handed over");
+    const w = await open(url), note = w.document.querySelector(".dz-bot"); if (note) notes.push(note.textContent.match(/\((.*)\)/)[1]);
+    w.YP.ws.add([kind === "pdf" ? await w.T.pdf(1, "a.pdf") : kind === "png" ? await w.T.png(600, 400, "a.png") : await w.T.jpg(900, 900, "a.jpg")]); await w.T.waitFiles(); await sleep(400);
+    for (const [k, v] of params) {
+      const els = [...w.document.querySelectorAll(`#workspace [name="${k}"]`)], got = els.length ? (els[0].type === "radio" ? (els.find((e) => e.checked) || {}).value : els[0].value) : "missing";
+      ok(String(got) === String(v), `${q}: ${k} is ${got}, the bot said ${v} (${url})`);
+      ok((els[0].closest("label, .field") || els[0]).offsetParent, `${q}: ${k} is filled in but its setting isn't switched on (${url})`);
+    }
+  }
+  const w1 = await open("/"), url = "/" + w1.YP.intentUrl(w1.YP.intent("compress my pdf to 120 kb")).replace(/^\.?\//, ""), w2 = await open(url);
+  w2.YP.ws.add([await w2.T.pdf(3, "big.pdf", { image: true })]); await w2.T.waitFiles(); await w2.YP.ws.run();
+  const made = w2.YP.ws.outputs[0].blob.size; ok(made <= 120 * 1024, `asked for 120 KB, got ${Math.round(made / 1024)} KB`); notes.push("120 KB asked, " + Math.round(made / 1024) + " KB made");
+  return plan.length + " requests; notes: " + notes.join(" | ");
 });
 t("Compress PDF: target size reaches 120 KB", async () => {
   const w = await open("/compress-pdf/");
