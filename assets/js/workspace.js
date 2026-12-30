@@ -235,7 +235,8 @@
   /* the bot's settings in plain words, for the note on the drop zone */
   const presetText = (list) => {
     const size = (v) => "under " + (+v >= 1024 ? +(v / 1024).toFixed(1) + " MB" : v + " KB");
-    return list.filter(([k, v]) => !(k === "level" && v === "target")).map(([k, v]) => ((k === "target" || k === "kb") && +v > 0 ? size(v) : k + ": " + v)).join(", ");
+    const said = list.filter(([k, v]) => !(k === "level" && v === "target")).map(([k, v]) => ((k === "target" || k === "kb") && +v > 0 ? size(v) : k + ": " + v)).join(", ");
+    return said && " (" + said + ")";
   };
 
   Workspace.prototype.prefillParams = function () {
@@ -288,7 +289,7 @@
     }
     dz.onclick = () => ws.input.click();
     if (ws.prefillParams().length && !dz.querySelector(".dz-bot")) {
-      dz.querySelector("h2").insertAdjacentHTML("afterend", `<p class="dz-bot opt-note" style="margin:0">${ws.root.dataset.presetName && !/[?&]o_/.test(location.search) ? `Already set for you: <b>${esc(ws.root.dataset.presetName)}</b>. Just add your file.` : `🤖 MiThinkBot has set this up for you (${esc(presetText(ws.prefillParams()))}) — just drop your file.`}</p>`);
+      dz.querySelector("h2").insertAdjacentHTML("afterend", `<p class="dz-bot opt-note" style="margin:0">${ws.root.dataset.presetName && !/[?&]o_/.test(location.search) ? `Already set for you: <b>${esc(ws.root.dataset.presetName)}</b>. Just add your file.` : `🤖 MiThinkBot has set this up for you${esc(presetText(ws.prefillParams()))} — just drop your file.`}</p>`);
     }
     dz.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); ws.input.click(); } };
     // warm up engines only when the user shows intent (hover, focus, drag, touch) or the
