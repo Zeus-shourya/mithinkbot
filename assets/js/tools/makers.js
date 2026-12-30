@@ -28,7 +28,7 @@
   function maker(slug, S) {
     const DK = "doc-" + slug, all = () => S.groups.flatMap((g) => g[1]);
     YP.registerTool(slug, {
-      noFiles: true, keepOpts: true, actionLabel: S.action || "Download PDF", optionsTitle: "Style", preload: () => K.load("html2canvas.min.js", "purify.min.js"),
+      noFiles: true, actionLabel: S.action || "Download PDF", optionsTitle: "Style", preload: () => K.load("html2canvas.min.js", "purify.min.js"),
       // papers with a number: the next one gets its own number and keeps the business, payment terms and bank details
       fresh: S.no && ((ws) => { const old = ws.d; ws.d = null; ws.carry = Object.fromEntries([...SHARED, "terms", "bank"].filter((k) => k in old).map((k) => [k, old[k]])); return { no: old.no, now: () => ws.d.no, undo: () => (ws.d = old) }; }),
       mainView(ws, main) {

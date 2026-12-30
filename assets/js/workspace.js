@@ -270,14 +270,23 @@
     if (empty) YP.toast(`${empty} empty file${empty > 1 ? "s were" : " was"} skipped (0 bytes).`, "err");
     if (big) YP.toast(`${big} file${big > 1 ? "s are" : " is"} larger than ${lim.maxFileMB} MB.`, "err");
     if (!ws.files.length) return;
-    ws.def.onFiles ? Promise.resolve(ws.def.onFiles(ws)).then(() => ws.renderFiles()).catch((e) => { YP.toast(e.message, "err"); ws.files = []; ws.renderEmpty(); }) : ws.renderFiles();
+    ws.def.onFiles ? Promise.resolve(ws.def.onFiles(ws)).then(() => ws.redraw()).catch((e) => { YP.toast(e.message, "err"); ws.files = []; ws.renderEmpty(); }) : ws.redraw();
+  };
+
+  /* draw the screen again because the files changed. More or fewer files for the same job, or another photo in a photo tool (keepOnChange):
+     what the visitor chose stays. The next job (after "Start over", or another file in a tool that takes one, where the settings
+     belong to that file) begins with the page's ready setting, as the first one did */
+  Workspace.prototype.redraw = function () {
+    const ws = this, same = ws.state === "files" && ws.form && (ws.multiple || ws.def.keepOnChange);
+    if (!same) ws._prefilled = false;
+    ws.renderFiles(same ? ws.readOpts() : null);
   };
 
   Workspace.prototype.renderEmpty = function () {
     const ws = this;
     // tools that start without a file (QR codes, invoices, typing text) open their editor straight away
     if (ws.def.noFiles) return ws.renderFiles();
-    ws.state = "empty";
+    ws.state = "empty"; ws.left = null;
     let dz = ws.root.querySelector(".dropzone");
     if (!dz || ws.root.children.length > 2) {
       ws.root.innerHTML = "";
@@ -309,7 +318,7 @@
   /* `opts`: settings to put back into the options, as readOpts() gave them */
   Workspace.prototype.renderFiles = function (opts) {
     const ws = this, def = ws.def;
-    ws.state = "files";
+    ws.state = "files"; ws.left = null;
     if (def.mount) { ws.root.innerHTML = ""; ws.root.appendChild(ws.input); def.mount(ws); return; }
     ws.root.innerHTML = ""; ws.root.appendChild(ws.input);
 
@@ -345,11 +354,12 @@
     let any = false;
     pairs.forEach(([name, v]) => {
       $$(`[name="${name}"]`, form).forEach((el) => {
-        if (el.type === "file") return;
-        if (el.type === "radio") el.checked = el.value === v;
+        if (el.type === "file") { if (!(v instanceof FileList) || !v.length) return; el.files = v; }
+        else if (el.type === "radio") el.checked = el.value === v;
         else if (el.type === "checkbox") el.checked = v === true || v === "1" || v === "true";
+        else if (el.tagName === "SELECT" && !Array.from(el.options).some((x) => x.value === String(v))) return; // not offered any more
         else el.value = v;
-        if (el.type === "range" && el.nextElementSibling) el.nextElementSibling.value = v;
+        if (el.type === "range" && el.nextElementSibling) el.nextElementSibling.value = v + (el.dataset.unit || "");
         any = true;
       });
     });
@@ -416,7 +426,7 @@
       acts.appendChild(h("button", { class: "icon-btn sm", type: "button", "aria-label": "Move earlier", html: icon("up"), onclick: () => ws.move(i, -1) }));
       acts.appendChild(h("button", { class: "icon-btn sm", type: "button", "aria-label": "Move later", html: icon("down"), onclick: () => ws.move(i, 1) }));
     }
-    acts.appendChild(h("button", { class: "icon-btn sm", type: "button", "aria-label": "Remove " + f.name, html: icon("x"), onclick: () => { ws.files.splice(i, 1); ws.files.length ? (ws.def.mainView ? ws.renderFiles() : ws.renderFileList(ws.main)) : ws.renderEmpty(); } }));
+    acts.appendChild(h("button", { class: "icon-btn sm", type: "button", "aria-label": "Remove " + f.name, html: icon("x"), onclick: () => { ws.files.splice(i, 1); ws.files.length ? (ws.def.mainView ? ws.redraw() : ws.renderFileList(ws.main)) : ws.renderEmpty(); } }));
     card.appendChild(acts);
     ws.thumb(f, thumb, meta);
 
@@ -482,7 +492,9 @@
     ws.opts = opts;
     if (def.validate) { const msg = def.validate(ws.files, opts, ws); if (msg) return YP.toast(msg, "err", 5500); }
 
-    const prevView = Array.from(ws.root.childNodes);
+    // the screen the visitor leaves now; ws.back() puts it back as it was
+    if (ws.state === "files") ws.left = Array.from(ws.root.childNodes);
+    if (ws.cropper) ws.cropper.disable(); // off the page it would take every resize of the window for a size of 0
     ws.state = "processing";
     const box = h("div", { class: "progress-wrap", role: "status", "aria-live": "polite" });
     box.innerHTML = `<div class="progress-ring"><svg viewBox="0 0 120 120"><defs><linearGradient id="pgrad" x1="0" x2="1"><stop stop-color="#8A3FFC"/><stop offset="1" stop-color="#FF2E97"/></linearGradient></defs><circle class="track" cx="60" cy="60" r="50"/><circle class="val" cx="60" cy="60" r="50" stroke-dasharray="314.16" stroke-dashoffset="314.16"/></svg><b>0%</b></div>
@@ -523,12 +535,20 @@
       await YP.sleep(250);
       ws.renderResults(res, { inBytes, outBytes, ms });
     } catch (err) {
-      if (err.cancelled) { ws.root.replaceChildren(...prevView); ws.state = "files"; YP.toast("Cancelled."); return; }
+      if (err.cancelled) { ws.back(); YP.toast("Cancelled."); return; }
       console.error(err);
       YP.logUsage({ tool: ws.slug, files: ws.files.length, inBytes, ms: Math.round(performance.now() - t0), ok: false, error: String(err.message || err).slice(0, 160) });
-      ws.root.replaceChildren(...prevView); ws.state = "files";
+      ws.back();
       YP.toast(err.message || "Something went wrong.", "err", 7000);
     }
+  };
+
+  /* "Back to options", Cancel and errors: the screen the visitor left, with everything on it:
+     settings, typed text, chosen pages, crop area, uploaded logo */
+  Workspace.prototype.back = function () {
+    const ws = this;
+    ws.root.replaceChildren(...ws.left); ws.state = "files";
+    if (ws.cropper) { ws.cropper.enable(); window.dispatchEvent(new Event("resize")); }
   };
 
   /* -------------------- results -------------------- */
@@ -551,7 +571,7 @@
       } }));
     }
     acts.appendChild(h("button", { class: "btn btn-lg", type: "button", html: icon("refresh") + " Start over", onclick: () => { ws.startOver(); window.scrollTo({ top: ws.root.offsetTop - 120, behavior: "smooth" }); } }));
-    if (!def.mount && def.backToEdit !== false) acts.appendChild(h("button", { class: "btn btn-lg btn-ghost", type: "button", html: "← Back to options", onclick: () => ws.renderFiles(def.keepOpts && ws.opts) }));
+    if (!def.mount && def.backToEdit !== false) acts.appendChild(h("button", { class: "btn btn-lg btn-ghost", type: "button", html: "← Back to options", onclick: () => ws.back() }));
     wrap.appendChild(acts);
 
     if (res.html) wrap.appendChild(typeof res.html === "string" ? h("div", { html: res.html }) : res.html);

@@ -115,9 +115,10 @@
   ];
   const PBG = [["#ffffff", "White"], ["#EAF2FF", "Light blue"], ["#DCE6F5", "Blue-grey"], ["#F0F0F0", "Light grey"]];
   const mmPx = (mm) => Math.round((mm / 25.4) * 300);
+  const shape = (o) => { const s = SIZES.find((x) => x[0] === o.size) || SIZES[0]; return o.size === "custom" ? (+o.cw || 35) / (+o.ch || 45) : s[2] / s[3]; };
 
   YP.registerTool("passport-photo-maker", {
-    actionLabel: "Create passport photos", optionsTitle: "Photo settings",
+    actionLabel: "Create passport photos", optionsTitle: "Photo settings", keepOnChange: true,
     preload: () => YP.loadScript(V + "cropper.min.js"),
     mainView(ws, main) {
       YP.loadCSS("assets/vendor/cropper.min.css");
@@ -131,9 +132,8 @@
       img.src = URL.createObjectURL(ws.files[0].file);
       YP.loadScript(V + "cropper.min.js").then(() => {
         if (ws.cropper) ws.cropper.destroy();
-        const s = SIZES[0];
         ws.cropper = new window.Cropper(img, {
-          viewMode: 1, aspectRatio: s[2] / s[3], autoCropArea: 0.6, background: false, dragMode: "move", cropBoxResizable: true,
+          viewMode: 1, aspectRatio: shape(ws.readOpts()), autoCropArea: 0.6, background: false, dragMode: "move", cropBoxResizable: true,
           ready() {
             const box = main.querySelector(".cropper-crop-box");
             if (box && !box.querySelector(".pp-guide")) box.insertAdjacentHTML("beforeend", `<svg class="pp-guide" viewBox="0 0 100 100" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"><ellipse cx="50" cy="46" rx="25" ry="31" fill="none" stroke="#FF2E97" stroke-width=".7" stroke-dasharray="2 1.5" vector-effect="non-scaling-stroke"/><line x1="10" x2="90" y1="12" y2="12" stroke="#9DACFF" stroke-width="1" vector-effect="non-scaling-stroke"/><line x1="10" x2="90" y1="80" y2="80" stroke="#9DACFF" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>`);
@@ -155,14 +155,13 @@
       ui.seg("sheet", "Print sheet", [["4x6", "4 × 6 in"], ["a4", "A4"], ["none", "None"]], "4x6") +
       ui.check("lines", "Draw cut lines on the sheet", true),
     bind(ws, form) {
-      const sync = () => {
-        const v = form.size.value, custom = v === "custom";
-        $("[data-custom]", form).hidden = !custom;
-        const s = SIZES.find((x) => x[0] === v);
-        const w = custom ? +form.cw.value || 35 : s[2], hh = custom ? +form.ch.value || 45 : s[3];
-        ws.cropper && ws.cropper.setAspectRatio(w / hh);
+      const sync = () => { // also when the size comes from the ask box or stays after "Change photo"
+        const o = ui.read(form), r = shape(o);
+        $("[data-custom]", form).hidden = o.size !== "custom";
+        $$("[data-pbg]", form).forEach((x) => x.setAttribute("aria-pressed", x.dataset.pbg === o.bg));
+        if (ws.cropper && ws.cropper.options.aspectRatio !== r) ws.cropper.setAspectRatio(r); // only when needed, it moves the frame
       };
-      form.size.addEventListener("change", sync); form.cw.addEventListener("input", sync); form.ch.addEventListener("input", sync);
+      form.addEventListener("change", sync); form.addEventListener("input", sync);
       $$("[data-pbg]", form).forEach((b) => (b.onclick = () => { $$("[data-pbg]", form).forEach((x) => x.setAttribute("aria-pressed", x === b)); form.bg.value = b.dataset.pbg; }));
     },
     async process(files, o, ctx) {

@@ -236,7 +236,7 @@
   const niceDate = (iso, at) => { const [y, m, d] = String(iso).split("-").map(Number), mon = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ")[m - 1]; return !d || !mon ? iso : at.mdy ? `${mon} ${d}, ${y}` : `${d} ${mon} ${y}`; };
 
   YP.registerTool("invoice-generator", {
-    actionLabel: "Download invoice PDF", noFiles: true, optionsTitle: "Invoice settings", keepOpts: true,
+    actionLabel: "Download invoice PDF", noFiles: true, optionsTitle: "Invoice settings",
     fresh(ws) { const old = ws.inv; ws.inv = null; return { no: old.no, now: () => ws.inv.no, undo: () => (ws.inv = old) }; },
     preload: () => YP.loadScript(V + "jspdf.umd.min.js").then(() => YP.loadScript(V + "jspdf.autotable.min.js")),
     mainView(ws, main) {

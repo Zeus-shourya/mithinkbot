@@ -855,9 +855,9 @@ table.data tr:last-child td { border-bottom: 0; }
   .foot-grid { grid-template-columns: 1fr 1fr; }
   .tool-hero-head { flex-direction: column; align-items: flex-start; gap: 14px; }
   .tool-icon.lg { width: 58px; height: 58px; border-radius: 18px; }
-  .file-list { grid-template-columns: repeat(2, 1fr); }
+  .file-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } /* not wider than the screen, however long the file names are */
   .file-actions { top: auto; bottom: 64px; right: 50%; transform: translateX(50%); }
-  .result-list { grid-template-columns: repeat(2, 1fr); }
+  .result-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .page-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
   .role-pick { grid-template-columns: 1fr 1fr 1fr; }
   .hero-stats { gap: 14px 24px; }

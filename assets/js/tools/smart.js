@@ -127,7 +127,7 @@
     return c;
   }
   YP.registerTool("exam-photo-resizer", {
-    actionLabel: "Make it form-ready", optionsTitle: "Exam & type",
+    actionLabel: "Make it form-ready", optionsTitle: "Exam & type", keepOnChange: true,
     preload: () => YP.loadScript(V + "cropper.min.js"),
     mainView(ws, main) {
       YP.loadCSS("assets/vendor/cropper.min.css");
@@ -166,10 +166,10 @@
         const s = examSpec(ui.read(form));
         $("[data-spec]", form).innerHTML = `<b>${s[0]} × ${s[1]} px</b> · ${s[2] ? s[2] + "–" : "up to "}${s[3]} KB · JPG` + (s[5] ? `<br>${esc(s[5])}` : "") + (e.live ? "<br>This form takes your photo live, so there is no photo file to prepare." : "") +
           (o.preset === "custom" ? "" : `<br><small>${e.src ? "Checked on 23 December 2026 against " + esc(e.src) + "." : "Reported by several exam sites for CEN 06/2026. We couldn't open the official notice, so compare before you upload."}</small>`);
-        if (ui.read(form).kind !== "photo" && !form.dataset.touched) form.clean.checked = true;
-        if (ws.cropper) ws.cropper.setAspectRatio(s[0] / s[1]);
+        if (ui.read(form).kind !== "photo" && !ws.cleanChosen) form.clean.checked = true;
+        if (ws.cropper && ws.cropper.options.aspectRatio !== s[0] / s[1]) ws.cropper.setAspectRatio(s[0] / s[1]); // only when needed, it moves the frame
       };
-      form.clean.addEventListener("change", () => (form.dataset.touched = "1"));
+      form.clean.addEventListener("change", () => (ws.cleanChosen = true));
       form.addEventListener("change", upd); form.addEventListener("input", upd); upd();
     },
     async process(files, o, ctx) {

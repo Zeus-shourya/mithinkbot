@@ -35,7 +35,14 @@ async function open(path, width = 1200) {
   if (w.YP && w.YP.loadScript) await w.YP.loadScript("/dev/test-helpers.js");
   w.__toasts = [];
   if (w.YP) { const t = w.YP.toast; w.YP.toast = (m, k) => { w.__toasts.push((k || "info") + ": " + m); t(m, k); }; }
+  if (w.YP && w.YP.ws) { const ws = w.YP.ws, run = ws.run; ws.run = function (...a) { if (ws.state === "files") ws.__seen = seen(ws); return run.apply(ws, a); }; }
   return w;
+}
+const seen = (ws) => JSON.stringify([...ws.root.querySelectorAll("input:not([type=file]),select,textarea")].map((e) => (/checkbox|radio/.test(e.type) ? e.checked : e.value)));
+/* after every test: the way back from the result must show the screen as it was */
+async function backOk() {
+  const w = frame && frame.contentWindow, ws = w && w.YP && w.YP.ws, b = ws && ws.state === "done" && ws.__seen && [...ws.root.querySelectorAll(".result-actions button")].find((x) => x.textContent.includes("Back to options"));
+  if (b) { b.click(); await sleep(30); ok(ws.state === "files" && seen(ws) === ws.__seen, "Back to options doesn't show the screen as it was"); }
 }
 const ok = (cond, msg) => { if (!cond) throw new Error(msg); };
 const errToast = (w) => w.__toasts.filter((t) => t.startsWith("err")).join(" | ");
@@ -580,6 +587,48 @@ t("Invoice generator: Back to options keeps the tax type, Start over begins the 
   await press("Bring back INV-001"); ok(now() === first && !D.querySelector(".ws-new"), "bring back: " + now());
   w.Storage.prototype.setItem = () => { throw new Error("full"); }; ws.inv.no = "26-27/041"; await ws.run(); await press("Start over"); ok(now().startsWith("26-27/042 |  | Sharma Traders"), "browser can't remember: " + now()); return "INV-001, then INV-002, INV-001 can be brought back; also when the browser can't store";
 });
+/* ---- what the visitor chose must stay ---- */
+const press = async (w, x) => { [...w.document.querySelectorAll("#workspace button")].find((b) => b.textContent.includes(x)).click(); await sleep(150); };
+const choose = (w, o) => { const f = w.YP.ws.form; Object.entries(o).forEach(([k, v]) => f.querySelectorAll(`[name="${k}"]`).forEach((e) => { if (e.type === "radio") e.checked = e.value === v; else if (e.type === "checkbox") e.checked = v; else if (e.type === "file") e.files = v; else e.value = v; })); f.dispatchEvent(new w.Event("change", { bubbles: true })); };
+const chosen = (w) => JSON.stringify(Object.entries(w.YP.ws.readOpts()).map(([k, v]) => [k, v instanceof w.FileList ? [...v].map((f) => f.name) : v]));
+const logoFile = async (w) => { const d = new w.DataTransfer(); d.items.add(await w.T.png(200, 100, "logo.png")); return d.files; };
+t("Back to options: settings, chosen pages, logo and crop area stay, the same file comes out again", async () => {
+  const done = [], twice = async (slug, files, opts, act) => {
+    const w = await open("/" + slug + "/"), ws = w.YP.ws; ws.add(w.Array.from(await files(w))); await w.T.waitFiles(); await sleep(500); choose(w, await opts(w)); if (act) await act(w);
+    const set = chosen(w), go = async () => { ws.root.querySelector("[data-run]").click(); await sleep(60); await waitDone(w); ok(ws.state === "done", `${slug}: ${errToast(w)}`); return ws.outputs.map((o) => [o.name, o.blob.size]); };
+    const one = await go(); w.dispatchEvent(new w.Event("resize")); await press(w, "Back to options"); ok(ws.state === "files" && chosen(w) === set, `${slug}: ${set} → ${chosen(w)}`);
+    const two = await go(); ok(one.length === two.length && one.every(([n, s], i) => n === two[i][0] && Math.abs(s - two[i][1]) <= Math.max(300, s * 0.02)), `${slug}: ${one} → ${two}`); done.push(`${slug} ${one.length}`);
+  };
+  await twice("compress-pdf", async (w) => [await w.T.pdf(3, "a.pdf")], () => ({ level: "target", target: "60" }));
+  await twice("split-pdf", async (w) => [await w.T.pdf(4, "a.pdf")], () => ({ mode: "select", selout: "each" }), (w) => [0, 2].forEach((i) => w.document.querySelector(`.page-tile[data-i="${i}"]`).click()));
+  await twice("add-watermark", async (w) => [await w.T.pdf(2, "a.pdf")], async (w) => ({ type: "image", img: await logoFile(w), scale: 60 }));
+  await twice("image-cropper", async (w) => [await w.T.jpg(900, 600, "a.jpg")], () => ({ q: 60 }), async (w) => { for (let i = 0; i < 60 && !(w.YP.ws.cropper && w.YP.ws.cropper.ready); i++) await sleep(80); w.document.querySelector('[data-r="1"]').click(); w.YP.ws.cropper.setData({ x: 100, y: 50, width: 300 }); });
+  return done.join(", ");
+});
+t("Adding or removing a file keeps the settings, also those of an exact-need page", async () => {
+  let w = await open("/compress-pdf-to-200kb/"); const add = async (n) => { w.YP.ws.add(w.Array.of(await w.T.pdf(2, n))); await w.T.waitFiles(); await sleep(400); };
+  const at200 = (when) => { const o = w.YP.ws.readOpts(); ok(o.level === "target" && +o.target === 200, `200 KB page, ${when}: ${JSON.stringify(o)}`); };
+  await add("a.pdf"); await add("b.pdf"); at200("second file"); ok(w.YP.ws.files.length === 2, "files " + w.YP.ws.files.length); await w.YP.ws.run(); await press(w, "Start over"); await add("c.pdf"); at200("next file after Start over"); await press(w, "Clear"); await add("d.pdf"); at200("next file after Clear");
+  w = await open("/add-watermark/"); await add("a.pdf"); choose(w, { type: "image", img: await logoFile(w), scale: 60, pos: "tile" }); let set = chosen(w); await add("b.pdf"); ok(chosen(w) === set && /logo\.png/.test(set), `watermark: ${set} → ${chosen(w)}`);
+  w = await open("/batch-file-renamer/"); await add("a.pdf"); await add("b.pdf"); choose(w, { pat: "Trip-{n}", start: "7" }); set = chosen(w); w.document.querySelector("[data-x]").click(); await sleep(150); ok(w.YP.ws.files.length === 1 && chosen(w) === set, `renamer: ${set} → ${chosen(w)}`);
+  return "200 KB, logo and name pattern stay";
+});
+t("One-photo tools: the exam or country stays after Change photo, the crop frame has its shape", async () => {
+  const photo = async (w) => { const ws = w.YP.ws, old = ws.cropper; ws.add(w.Array.of(await w.T.jpg(900, 1200, "me.jpg"))); for (let i = 0; i < 100 && !(ws.cropper && ws.cropper !== old && ws.cropper.ready); i++) await sleep(80); await sleep(150); const b = ws.cropper.getCropBoxData(); return b.width / b.height; };
+  const near = (a, b) => Math.abs(a - b) < 0.02, out = [];
+  for (const [preset, kind] of [["neet", "photo"], ["upsc", "sign"]]) {
+    const w = await open(`/${preset}-photo-resizer/`), is = (when) => { const o = w.YP.ws.readOpts(); ok(o.preset === preset && o.kind === kind, `${preset} page, ${when}: ${o.preset} ${o.kind}`); };
+    const one = await photo(w); is("first photo"); const two = await photo(w); is("after Change"); ok(near(one, two), `${preset} frame ${one} → ${two}`); await w.YP.ws.run(); await press(w, "Start over"); await photo(w); is("after Start over"); out.push(preset);
+  }
+  let w = await open("/passport-photo-maker/?o_size=us"), r = await photo(w); ok(near(r, 1), "US photo from the ask box, frame " + r);
+  w = await open("/passport-photo-maker/"); await photo(w); choose(w, { size: "ca", bg: "#EAF2FF", ai: false }); const set = chosen(w); r = await photo(w); ok(near(r, 50 / 70) && chosen(w) === set, `Canada after Change: frame ${r}, ${set} → ${chosen(w)}`);
+  return out.join(", ") + ", US from the ask box, Canada after Change";
+});
+t("Phone: long file names don't make the page wider than the screen", async () => {
+  const names = ["WhatsApp Image 2026-12-30 at 21.45.33.jpeg", "Screenshot_2026-12-30-21-45-33-123_com.android.chrome.jpg"], out = [];
+  for (const n of [1, 2]) { const w = await open("/compress-image-to-kb/", 375), wide = () => w.document.documentElement.scrollWidth; w.YP.ws.add(w.Array.from(await Promise.all(names.slice(0, n).map((x) => w.T.jpg(600, 400, x))))); await w.T.waitFiles(); await sleep(400); const form = wide(); await w.YP.ws.run(); await sleep(300); ok(w.YP.ws.state === "done" && form <= 380 && wide() <= 380, `${n} files: form ${form} px, result ${wide()} px`); out.push(`${form} and ${wide()} px`); }
+  return out.join(", ");
+});
 t("Homepage: drop-anything suggests tools; favourites saved", async () => {
   const w = await open("/");
   const f = new w.File(["%PDF-1.4"], "x.pdf", { type: "application/pdf" });
@@ -752,7 +801,7 @@ async function runAll() {
     const t0 = performance.now();
     let res, status;
     try {
-      res = await Promise.race([s.fn(), sleep(s.ai ? 240000 : 90000).then(() => { throw new Error("timeout"); })]);
+      res = await Promise.race([s.fn(), sleep(s.ai ? 240000 : 90000).then(() => { throw new Error("timeout"); })]); await backOk();
       if (frame && frame.contentWindow.__errors && frame.contentWindow.__errors.length) throw new Error("JS errors: " + frame.contentWindow.__errors.join("; "));
       status = "pass"; pass++;
     } catch (e) { status = "fail"; res = e.message; }
