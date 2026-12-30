@@ -473,7 +473,7 @@ def build_guides():
         jsonld = {"@context": "https://schema.org", "@graph": [art] + ([faq_ld(faq)] if faq else []) + [crumbs_ld([("Home", SITE_URL + "/"), (cat_label(c), f"{SITE_URL}/{CAT_PATH[c]}/"), (g["short"], url)])]}
         ctx = base_ctx(root, "guide", g["title"], g["desc"], slug + "/", jsonld=jsonld, og=c)
         d = datetime.date.fromisoformat(g["checked"])
-        ctx.update({"cat": c, "cat_label": esc(cat_label(c)), "cat_url": f"{root}{CAT_PATH[c]}/", "short": esc(g["short"]), "h1": esc(g["h1"]), "lead": esc(g["lead"]), "author": esc(g.get("author") or "MiThinkBot"), "checked": g["checked"], "checked_text": f"{d.day} {d:%B %Y}",
+        ctx.update({"cat": c, "cat_label": esc(cat_label(c)), "cat_url": f"{root}{CAT_PATH[c]}/", "short": esc(g["short"]), "h1": esc(g["h1"]), "lead": esc(g["lead"]), "author": esc(g.get("author") or "MiThinkBot"), "checked": g["checked"], "checked_text": f"{d.day} {d:%B %Y}", "basis": esc(g.get("basis", "the official notices")),
                     "body": md_html(g["body"], root), "tools": "".join(tool_card(BY_SLUG[x.strip()], root) for x in g["tools"].split(","))})
         out = render(tpl, ctx)
         write(os.path.join(ROOT, slug, "index.html"), out)
@@ -658,7 +658,7 @@ def build_llms():
     for c, n in CATS[:8]:
         out.append(f"\n## {cat_label(c)}\n\n- [{CAT_SEO[c]['N']}]({SITE_URL}/{CAT_PATH[c]}/): {CAT_SEO[c]['L']}\n" + "".join(f'- [{t["name"]}]({SITE_URL}/{t["slug"]}/): {t["short"]}\n' for t in GROUPS[c]))
     out.append("\n## Ready-made settings\n\n" + "".join(f'- [{v["N"]}]({SITE_URL}/{k}/): {v["L"]}\n' for k, v in VARIANTS.items()))
-    out.append("\n## Guides\n\n" + "".join(f'- [{g["h1"]}]({SITE_URL}/{k}/): {g["lead"]} Checked against the official notices on {g["checked"]}.\n' for k, g in GUIDES.items()))
+    out.append("\n## Guides\n\n" + "".join(f'- [{g["h1"]}]({SITE_URL}/{k}/): {g["lead"]} Checked against {g.get("basis", "the official notices")} on {g["checked"]}.\n' for k, g in GUIDES.items()))
     out.append(f"\n## About\n\n- [About MiThinkBot]({SITE_URL}/about/)\n- [Privacy policy]({SITE_URL}/privacy/)\n- [Contact]({SITE_URL}/contact/)\n")
     write(os.path.join(ROOT, "llms.txt"), "".join(out))
 

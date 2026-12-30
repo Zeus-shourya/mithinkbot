@@ -204,6 +204,7 @@
 ## Guides
 
 - [Photo and Signature Size for Government Exams 2026](https://mithinkbot.com/exam-photo-signature-size/): UPSC, SSC, NEET, JEE Main, CUET, IBPS and SBI in one table, with the KB, the pixels and what to do. Checked against the official notices on 2026-12-23.
+- [A Free iLovePDF Alternative That Doesn't Upload Your Files](https://mithinkbot.com/ilovepdf-alternative/): MiThinkBot does the common PDF jobs inside your browser. The iLovePDF website does them on its own servers. Here is what that changes, and when iLovePDF is still the better choice. Checked against iLovePDF's own pages on 2026-12-30.
 
 ## About
 
