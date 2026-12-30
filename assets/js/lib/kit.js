@@ -582,7 +582,7 @@
   };
   K.SHEETCSS = "table.sheet{border-collapse:collapse;table-layout:fixed;font:11pt Calibri,'Segoe UI',Arial,sans-serif;background:#fff;color:#000}table.sheet td{border:1px solid #d4d4d4;padding:2px 5px;height:19px;overflow:hidden;vertical-align:bottom;white-space:pre-wrap;overflow-wrap:break-word}";
   /* display text like Excel shows it, using SheetJS' number formatter */
-  K.fmt = async () => { await K.load("xlsx-0.20.3.full.min.js"); const S = window.XLSX.SSF; return (c) => { const v = K.val(c); if (v === "") return ""; if (v instanceof Date) { const n = (v.getTime() - Date.UTC(1899, 11, 30)) / 864e5; return S.format(c.numFmt && c.numFmt !== "General" ? c.numFmt : "dd-mmm-yyyy", n); } if (typeof v === "number") return S.format(c.numFmt || "General", v); return String(v); }; };
+  K.fmt = async () => { await K.load("xlsx-0.20.3.full.min.js"); const S = { format: (f, v) => YP.numText(f, v) }; return (c) => { const v = K.val(c); if (v === "") return ""; if (v instanceof Date) { const n = (v.getTime() - Date.UTC(1899, 11, 30)) / 864e5; return S.format(c.numFmt && c.numFmt !== "General" ? c.numFmt : "dd-mmm-yyyy", n); } if (typeof v === "number") return S.format(c.numFmt || "General", v); return String(v); }; };
   K.styleHead = (row) => row.eachCell((c) => { c.font = { bold: true, color: { argb: "FFFFFFFF" } }; c.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FF541388" } }; });
   K.fitCols = (ws) => ws.columns.forEach((c) => { let m = 8; c.eachCell({ includeEmpty: false }, (x) => { m = Math.max(m, Math.min(60, String(x.value && x.value.formula ? x.value.result ?? "" : K.val(x)).length + 2)); }); c.width = m; });
 

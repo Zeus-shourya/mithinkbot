@@ -184,13 +184,14 @@
         const f = files[fi];
         ctx.progress(fi / files.length, `Reading ${f.name}…`);
         let wb;
-        try { wb = window.XLSX.read(await lib.buffer(f), { type: "array", cellDates: true }); }
+        try { wb = window.XLSX.read(await lib.buffer(f), { type: "array", cellDates: true, cellNF: true }); }
         catch (e) { throw new Error(`Couldn't read “${f.name}” as a spreadsheet.`); }
         const names = o.sheets === "first" ? wb.SheetNames.slice(0, 1) : wb.SheetNames;
         let pdf = null, drawn = 0;
         for (let si = 0; si < names.length; si++) {
           ctx.check();
           ctx.progress((fi + si / names.length) / files.length, `Laying out sheet “${names[si]}”…`);
+          Object.values(wb.Sheets[names[si]]).forEach((c) => { if (c && c.t === "n" && YP.isIndianFormat(c.z)) c.w = YP.numText(c.z, c.v); }); // ₹1,25,000 keeps its commas
           const rows = window.XLSX.utils.sheet_to_json(wb.Sheets[names[si]], { header: 1, raw: false, defval: "", blankrows: false });
           // drop empty trailing columns
           let ncol = 0;

@@ -36,6 +36,13 @@
   };
   YP.sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   YP.nextFrame = () => new Promise((r) => requestAnimationFrame(() => setTimeout(r, 0)));
+  /* number → text as Excel shows it (needs SheetJS). SheetJS can't read Indian grouping (#,##,##0): format with #,##0, then move the commas. An unknown format shows the plain value */
+  const INDIAN = /#+(,##)+,##0/, lakh = (d) => d.replace(/,/g, "").replace(/(\d)(?=(\d\d)+\d$)/g, "$1,");
+  YP.isIndianFormat = (f) => INDIAN.test(f || "");
+  YP.numText = (f, v) => {
+    const S = window.XLSX.SSF;
+    try { return YP.isIndianFormat(f) ? S.format(f.replace(new RegExp(INDIAN, "g"), "#,##0"), v).replace(/\d[\d,]*/, lakh) : S.format(f, v); } catch (e) { return S.format("General", v); }
+  };
   YP.baseName = (name) => name.replace(/\.[^.]+$/, "");
   YP.ext = (name) => (name.match(/\.([^.]+)$/) || [, ""])[1].toLowerCase();
 
