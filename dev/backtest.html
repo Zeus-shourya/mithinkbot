@@ -501,9 +501,14 @@ t("QR generator: empty form blocked", async () => {
   ok(w.YP.ws.state === "files" && /Fill in/.test(errToast(w)), errToast(w));
   return errToast(w);
 });
+/* the invoice maker as a visitor in this time zone sees it, with nothing remembered from earlier tests */
+const invoiceIn = async (zone, langs = ["en-US"]) => {
+  const w = await open("/invoice-generator/"); await sleep(400);
+  w.localStorage.removeItem("yp-invoice-profile"); Object.assign(w.YP.ws, { at: w.YP.place(zone, langs), inv: null }); w.YP.ws.renderFiles(); return w;
+};
+const invoicePdf = async (w) => { const d = await w.YP.lib.openPdfjs(w.YP.ws.outputs[0].blob), pages = []; for (let i = 1; i <= d.numPages; i++) { const g = await d.getPage(i), t = (await g.getTextContent()).items.filter((x) => x.str.trim()); pages.push({ size: g.view.slice(2).map(Math.round).join("x"), text: t.map((x) => x.str).join(" "), lowest: Math.min(...t.map((x) => x.transform[5])) }); } return pages; };
 t("Invoice generator: GST totals + PDF + UPI QR", async () => {
-  const w = await open("/invoice-generator/");
-  await sleep(400);
+  const w = await invoiceIn("Asia/Kolkata");
   const inv = w.YP.ws.inv;
   Object.assign(inv, { from: "Navera Demo", fromAddr: "Sonipat, Haryana", to: "Client Co", upi: "demo@okhdfc", items: [{ desc: "Website design", hsn: "998314", qty: 1, rate: 10000, tax: 18 }, { desc: "Hosting", hsn: "998315", qty: 12, rate: 250, tax: 18 }], discount: 1000 });
   await w.YP.ws.run(w.YP.ws.readOpts());
@@ -515,8 +520,7 @@ t("Invoice generator: GST totals + PDF + UPI QR", async () => {
   return "Total Rs. 14,160.00, words + GST ok";
 });
 t("Invoice generator: No tax adds nothing to the total", async () => {
-  const w = await open("/invoice-generator/");
-  await sleep(400);
+  const w = await invoiceIn("Asia/Kolkata");
   Object.assign(w.YP.ws.inv, { from: "Navera Demo", to: "Client Co", items: [{ desc: "Logo design", hsn: "", qty: 1, rate: 5000, tax: 18 }], discount: 0 });
   await w.YP.ws.run({ ...w.YP.ws.readOpts(), taxmode: "none" });
   ok(w.YP.ws.state === "done", errToast(w));
@@ -531,6 +535,41 @@ t("Invoice generator: missing client blocked", async () => {
   await w.YP.ws.run(w.YP.ws.readOpts());
   ok(w.YP.ws.state === "files" && /client/.test(errToast(w)), errToast(w));
   return errToast(w);
+});
+t("Invoice generator: the time zone gives the country", async () => {
+  const w = await open("/invoice-generator/"), at = (z, ...l) => { const p = w.YP.place(z, l.length ? l : ["en-US"]); return [p.code, p.cur, p.no, p.letter ? "letter" : "a4"].join(" "); };
+  const want = { "Asia/Calcutta": "IN INR GSTIN a4", "Asia/Kolkata": "IN INR GSTIN a4", "America/Indiana/Knox": "US USD Tax ID letter", "America/Toronto": "CA CAD GST/HST number letter", "Europe/London": "GB GBP VAT number a4", "Europe/Paris": "EU EUR VAT number a4", "Atlantic/Canary": "EU EUR VAT number a4", "Europe/Zurich": "CH CHF VAT number a4", "Australia/Perth": "AU AUD ABN a4", "Asia/Dubai": "AE AED TRN a4", "Africa/Lagos": "NG NGN TIN a4", "America/Jamaica": " USD Tax number a4" };
+  const bad = Object.entries(want).filter(([z, x]) => at(z) !== x).map(([z, x]) => `${z}: ${at(z)} (want ${x})`);
+  [["UTC", "en-GB", "GB GBP"], ["Atlantic/Reykjavik", "en-IN", "IN INR"], ["Atlantic/Reykjavik", "is", "IS ISK"], ["", "de-DE", "EU EUR"], ["Etc/UTC", "fr", " USD"]].forEach(([z, l, x]) => { if (!at(z, l).startsWith(x)) bad.push(`${z || "no zone"} + ${l}: ${at(z, l)} (want ${x})`); });
+  ok(!bad.length, bad.join("\n")); return Object.keys(want).length + 5 + " places right";
+});
+t("Invoice generator: abroad it starts in the own currency without Indian fields", async () => {
+  const seen = (w, x) => [...w.document.querySelectorAll("#workspace label, #workspace th")].some((e) => e.offsetParent && e.innerText.includes(x)), notes = [];
+  for (const [zone, cur, no, paper, total] of [["America/New_York", "USD", "Tax ID", "612x792", "Total (USD) $125,000.00"], ["Europe/Berlin", "EUR", "VAT number", "595x842", "Total (EUR) €125,000.00"], ["Asia/Tokyo", "JPY", "Tax number", "595x842", "Total (JPY) ¥125,000 "], ["Asia/Dubai", "AED", "TRN", "595x842", "Total AED 125,000.00"]]) {
+    const w = await invoiceIn(zone), o = w.YP.ws.readOpts();
+    ok(o.cur === cur && o.taxmode === "none" && o.title === "INVOICE" && seen(w, no) && seen(w, "How to pay") && !["GSTIN", "HSN", "UPI", "Tax %", "INR"].some((x) => seen(w, x)), zone + " " + JSON.stringify(o));
+    Object.assign(w.YP.ws.inv, { from: "Harbor Studio", fromGst: "123", to: "Client Co", pay: "Bank 000", date: "2026-12-30", items: [{ desc: "Work", hsn: "", qty: 1, rate: 125000, tax: 0 }] }); await w.YP.ws.run(w.YP.ws.readOpts());
+    const [p] = await invoicePdf(w); ok(p.size === paper && (p.text + " ").includes(total) && p.text.includes(no + ": 123") && p.text.includes("HOW TO PAY Bank 000") && p.text.includes(zone.startsWith("America") ? "Dec 30, 2026" : "30 Dec 2026") && !/GSTIN|HSN|computer-generated/.test(p.text), zone + " " + p.size + " " + p.text);
+    if (zone !== "Asia/Dubai") continue;
+    w.YP.ws.renderFiles(); const f = w.YP.ws.form; f.elements.cur.value = "INR"; f.dispatchEvent(new w.Event("change", { bubbles: true })); ok(["GSTIN", "HSN", "UPI"].every((x) => seen(w, x)) && !seen(w, "How to pay"), "rupees chosen abroad: Indian fields missing");
+    f.elements.cur.value = "EUR"; f.dispatchEvent(new w.Event("change", { bubbles: true })); ok(!seen(w, "GSTIN") && !seen(w, "UPI"), "Indian fields stay after leaving rupees"); notes.push("rupees bring the Indian fields");
+  }
+  return "4 countries; " + notes.join();
+});
+t("Invoice generator: long invoices keep the payment QR and the terms", async () => {
+  const out = [];
+  for (const [zone, n] of [["Asia/Kolkata", 15], ["Asia/Kolkata", 17], ["Asia/Kolkata", 19], ["America/New_York", 17]]) {
+    const w = await invoiceIn(zone), ind = zone === "Asia/Kolkata"; Object.assign(w.YP.ws.inv, { from: "Sharma Traders", to: "Gupta Stores", upi: ind ? "sharma@upi" : "", pay: ind ? "" : "Bank 000", items: Array.from({ length: n }, (_, i) => ({ desc: "Item " + (i + 1), hsn: "7318", qty: 2, rate: 100, tax: ind ? 18 : 0 })) }); await w.YP.ws.run(w.YP.ws.readOpts());
+    const p = await invoicePdf(w), all = p.map((x) => x.text).join(" "); ok(p.every((x) => x.lowest > 8) && /Payment due within 15 days/.test(all) && (ind ? /sharma@upi/.test(all) : /Bank 000/.test(all)), `${n} items: lowest line ${p.map((x) => Math.round(x.lowest))}`); out.push(`${n} items on ${p.length} page${p.length > 1 ? "s" : ""}`);
+  }
+  return out.join(", ");
+});
+t("Invoice generator: Polish and Turkish names readable, other scripts stopped", async () => {
+  const w = await invoiceIn("Europe/Warsaw"), items = [{ desc: "Usługa 😊", hsn: "", qty: 1, rate: 10, tax: 0 }];
+  Object.assign(w.YP.ws.inv, { from: "Żółty Słoń, Łódź", to: "İğde Şirketi, Café Zoë", items }); await w.YP.ws.run(w.YP.ws.readOpts());
+  const [p] = await invoicePdf(w); ok(["Zólty Slon, Lódz", "Igde Sirketi, Café Zoë", "Usluga"].every((x) => p.text.includes(x)), p.text);
+  const w2 = await invoiceIn("Asia/Kolkata"); Object.assign(w2.YP.ws.inv, { from: "Sharma Traders", to: "राम स्टोर", items }); await w2.YP.ws.run(w2.YP.ws.readOpts());
+  ok(w2.YP.ws.state === "files" && /can't show these letters/.test(errToast(w2)), errToast(w2)); return errToast(w2);
 });
 t("Homepage: drop-anything suggests tools; favourites saved", async () => {
   const w = await open("/");
