@@ -102,6 +102,16 @@ const doc = (slug, f, rows, opts, want, pages = 1, none) => N(slug, async () => 
   const x = frame.contentWindow, a = await pdfText(x, outs[0].blob), all = a.map((p) => p.t).join(" "), miss = want.filter((s) => !all.includes(s)); ok(!miss.length, "missing: " + miss.join(" | ") + " in: " + all.slice(0, 900)); ok(!none || !none.test(all), "should not show " + none); ok(a.length === pages, "pages " + a.length); return `${a.length} page, ${outs.map((o) => o.name).join(", ")}`;
 });
 const IT = [{ desc: "Cotton bedsheet", hsn: "6304", qty: 10, unit: "Pcs", rate: 450, tax: 5 }, { desc: "Steel rack", qty: 2, unit: "Nos", rate: 3200.5, tax: 18 }];
+for (const [slug, no, f] of [["quotation-maker", "QT-", { ...US, ...TO, terms: "Pay in 7 days" }], ["payment-receipt-maker", "RC-", { ...US, to: "Ravi Kumar", amt: "500" }]]) N(slug + ": Back to options keeps the settings, Start over gives the next number", async () => {
+  (await open("/" + slug + "/")).localStorage.removeItem("yp-doc-" + slug); const w = await open("/" + slug + "/"); await w.T.waitFiles(); const D = w.document, ws = w.YP.ws, press = async (x) => { [...D.querySelectorAll("#workspace button")].find((b) => b.textContent.includes(x)).click(); await sleep(60); };
+  const now = () => ["no", "to", "from", "terms"].map((k) => (D.querySelector(`#workspace [data-k="${k}"]`) || {}).value ?? "").join(" | ") + " | " + ws.form.elements.paper.value, paper = ws.form.elements.paper.value, first = `${no}001 | ${f.to} | ${f.from} | ${f.terms || ""} | letter`;
+  fill(w, f); if (f.terms) row(w, 0, IT[0]); ws.form.elements.paper.value = "letter";
+  await ws.run(); ok(ws.state === "done", errToast(w)); await press("Back to options"); ok(now() === first, "back to options: " + now());
+  await ws.run(); await press("Start over"); ok(now() === `${no}002 |  | ${f.from} | ${f.terms || ""} | ${paper}`, "start over: " + now());
+  await press("Bring back " + no + "001"); ok(now() === first, "bring back: " + now());
+  fill(w, { no: "A/26/9" }); await ws.run(); await press("Start over"); ok(now().startsWith("A/26/10 |  | " + f.from), "own numbering: " + now()); const w2 = await open("/" + slug + "/"); await w2.T.waitFiles(); const kept = w2.YP.ws.d.no; w2.localStorage.setItem("yp-doc-" + slug, "7"); w2.YP.ws.d = null; w2.YP.ws.renderFiles(); const old = w2.YP.ws.d.no; w2.localStorage.removeItem("yp-doc-" + slug);
+  ok(kept === "A/26/10" && old === no + "007", `after reloading ${kept}, from an old count ${old}`); return `${no}001, then ${no}002; A/26/9, then A/26/10`;
+});
 // 4500 + 6401 = 10901; GST 225 + 1152.18 = 1377.18; total 12278.18 → 12278
 doc("quotation-maker", { ...US, ...TO }, IT, {}, ["QUOTATION", "QT-001", "Cotton bedsheet", "Rs 10,901.00", "Rs 112.50", "Rs 576.09", "Rs 12,278.00", "Twelve Thousand Two Hundred Seventy Eight Rupees Only"]);
 doc("purchase-order-maker", { ...US, ...TO, shipTo: "Godown 4", disc: "10%" }, IT, { gst: "inter" }, ["PURCHASE ORDER", "PO-001", "IGST 18%", "Rs 1,090.10", "Godown 4"]);

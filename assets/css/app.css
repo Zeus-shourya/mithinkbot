@@ -515,6 +515,7 @@ input[type="range"] { width: 100%; accent-color: var(--pink-neon); }
 .opt-group > .label { display: block; margin-bottom: 8px; }
 .opt-note { font-size: .82rem; color: var(--text-2); padding: 10px 12px; border-radius: 12px; background: color-mix(in srgb, var(--peri-neon) 10%, transparent); border: 1px solid color-mix(in srgb, var(--peri-neon) 25%, transparent); margin: 10px 0; }
 .opt-note.warn { background: color-mix(in srgb, var(--amber) 12%, transparent); border-color: color-mix(in srgb, var(--amber) 35%, transparent); }
+.ws-new { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; margin: 0 0 14px; font-size: .9rem; }
 
 /* progress */
 .progress-wrap { text-align: center; padding: clamp(30px, 6vw, 70px) 10px; }

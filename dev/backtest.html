@@ -571,6 +571,15 @@ t("Invoice generator: Polish and Turkish names readable, other scripts stopped",
   const w2 = await invoiceIn("Asia/Kolkata"); Object.assign(w2.YP.ws.inv, { from: "Sharma Traders", to: "राम स्टोर", items }); await w2.YP.ws.run(w2.YP.ws.readOpts());
   ok(w2.YP.ws.state === "files" && /can't show these letters/.test(errToast(w2)), errToast(w2)); return errToast(w2);
 });
+t("Invoice generator: Back to options keeps the tax type, Start over begins the next invoice", async () => {
+  const w = await invoiceIn("Asia/Kolkata"), D = w.document, ws = w.YP.ws, press = async (x) => { [...D.querySelectorAll("#workspace button")].find((b) => b.textContent.includes(x)).click(); await sleep(60); };
+  const now = () => [...["no", "to", "from"].map((k) => D.querySelector(`#workspace [data-k="${k}"]`).value), ws.form.elements.taxmode.value, ws.form.elements.title.value].join(" | "), first = "INV-001 | Gupta Stores | Sharma Traders | gst-inter | BILL";
+  Object.assign(ws.inv, { from: "Sharma Traders", to: "Gupta Stores", items: [{ desc: "Bolt", hsn: "", qty: 1, rate: 100, tax: 18 }] }); ws.renderFiles(); ws.form.elements.taxmode.value = "gst-inter"; ws.form.elements.title.value = "BILL";
+  await ws.run(); await press("Back to options"); ok(now() === first, "back to options: " + now());
+  await ws.run(); ok(/IGST Rs\. 18\.00/.test((await invoicePdf(w))[0].text), "the corrected invoice has another tax type"); await press("Start over"); ok(now() === "INV-002 |  | Sharma Traders | gst-intra | TAX INVOICE", "start over: " + now());
+  await press("Bring back INV-001"); ok(now() === first && !D.querySelector(".ws-new"), "bring back: " + now());
+  w.Storage.prototype.setItem = () => { throw new Error("full"); }; ws.inv.no = "26-27/041"; await ws.run(); await press("Start over"); ok(now().startsWith("26-27/042 |  | Sharma Traders"), "browser can't remember: " + now()); return "INV-001, then INV-002, INV-001 can be brought back; also when the browser can't store";
+});
 t("Homepage: drop-anything suggests tools; favourites saved", async () => {
   const w = await open("/");
   const f = new w.File(["%PDF-1.4"], "x.pdf", { type: "application/pdf" });

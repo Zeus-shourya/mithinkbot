@@ -306,7 +306,8 @@
   };
 
   /* -------------------- files + options view -------------------- */
-  Workspace.prototype.renderFiles = function () {
+  /* `opts`: settings to put back into the options, as readOpts() gave them */
+  Workspace.prototype.renderFiles = function (opts) {
     const ws = this, def = ws.def;
     ws.state = "files";
     if (def.mount) { ws.root.innerHTML = ""; ws.root.appendChild(ws.input); def.mount(ws); return; }
@@ -331,20 +332,43 @@
     // settings handed over by "Ask MiThinkBot" (?o_name=value) are applied once
     if (!ws._prefilled) {
       ws._prefilled = true;
-      let any = false;
-      ws.prefillParams().forEach(([name, v]) => {
-        $$(`[name="${name}"]`, ws.form).forEach((el) => {
-          if (el.type === "radio") el.checked = el.value === v;
-          else if (el.type === "checkbox") el.checked = v === "1" || v === "true";
-          else el.value = v;
-          if (el.type === "range" && el.nextElementSibling) el.nextElementSibling.value = v;
-          any = true;
-        });
-      });
-      if (any) { ws.form.dispatchEvent(new Event("change", { bubbles: true })); ws.form.dispatchEvent(new Event("input", { bubbles: true })); }
+      ws.setOpts(ws.prefillParams());
     }
+    if (opts) ws.setOpts(Object.entries(opts));
     $("[data-run]", side).addEventListener("click", () => ws.run());
     ws.updateSummary();
+  };
+
+  /* fills the options form from [name, value] pairs and lets the tool react to it */
+  Workspace.prototype.setOpts = function (pairs) {
+    const form = this.form;
+    let any = false;
+    pairs.forEach(([name, v]) => {
+      $$(`[name="${name}"]`, form).forEach((el) => {
+        if (el.type === "file") return;
+        if (el.type === "radio") el.checked = el.value === v;
+        else if (el.type === "checkbox") el.checked = v === true || v === "1" || v === "true";
+        else el.value = v;
+        if (el.type === "range" && el.nextElementSibling) el.nextElementSibling.value = v;
+        any = true;
+      });
+    });
+    if (any) { form.dispatchEvent(new Event("change", { bubbles: true })); form.dispatchEvent(new Event("input", { bubbles: true })); }
+  };
+
+  /* INV-009 → INV-010, 26-27/041 → 26-27/042: the last digits count on, the rest stays */
+  YP.nextNo = (no) => String(no || "").replace(/(\d+)(?!.*\d)/, (d) => String(+d + 1).padStart(d.length, "0"));
+
+  /* "Start over". Papers with a number (def.fresh) begin a new one with the next number;
+     the finished one stays one click away, for whoever only wanted to correct it */
+  Workspace.prototype.startOver = function () {
+    const ws = this, old = ws.def.fresh && ws.def.fresh(ws), opts = ws.opts;
+    ws.files = []; ws.renderEmpty();
+    if (!old) return;
+    const now = old.now(), other = now && now !== old.no;
+    ws.main.prepend(h("div", { class: "opt-note ws-new" },
+      h("span", { role: "status", text: `${other ? `You are now on ${now}.` : "This is a new one."} Your business details are kept.` }),
+      h("button", { class: "btn btn-sm", type: "button", text: `Bring back ${(other && old.no) || "the last one"}`, onclick: () => { old.undo(); ws.renderFiles(opts); } })));
   };
 
   Workspace.prototype.updateSummary = function () {
@@ -526,8 +550,8 @@
         b.disabled = false;
       } }));
     }
-    acts.appendChild(h("button", { class: "btn btn-lg", type: "button", html: icon("refresh") + " Start over", onclick: () => { ws.files = []; ws.renderEmpty(); window.scrollTo({ top: ws.root.offsetTop - 120, behavior: "smooth" }); } }));
-    if (!def.mount && def.backToEdit !== false) acts.appendChild(h("button", { class: "btn btn-lg btn-ghost", type: "button", html: "← Back to options", onclick: () => ws.renderFiles() }));
+    acts.appendChild(h("button", { class: "btn btn-lg", type: "button", html: icon("refresh") + " Start over", onclick: () => { ws.startOver(); window.scrollTo({ top: ws.root.offsetTop - 120, behavior: "smooth" }); } }));
+    if (!def.mount && def.backToEdit !== false) acts.appendChild(h("button", { class: "btn btn-lg btn-ghost", type: "button", html: "← Back to options", onclick: () => ws.renderFiles(def.keepOpts && ws.opts) }));
     wrap.appendChild(acts);
 
     if (res.html) wrap.appendChild(typeof res.html === "string" ? h("div", { html: res.html }) : res.html);

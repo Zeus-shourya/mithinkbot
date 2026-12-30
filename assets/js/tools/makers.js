@@ -28,9 +28,11 @@
   function maker(slug, S) {
     const DK = "doc-" + slug, all = () => S.groups.flatMap((g) => g[1]);
     YP.registerTool(slug, {
-      noFiles: true, actionLabel: S.action || "Download PDF", optionsTitle: "Style", preload: () => K.load("html2canvas.min.js", "purify.min.js"),
+      noFiles: true, keepOpts: true, actionLabel: S.action || "Download PDF", optionsTitle: "Style", preload: () => K.load("html2canvas.min.js", "purify.min.js"),
+      // papers with a number: the next one gets its own number and keeps the business, payment terms and bank details
+      fresh: S.no && ((ws) => { const old = ws.d; ws.d = null; ws.carry = Object.fromEntries([...SHARED, "terms", "bank"].filter((k) => k in old).map((k) => [k, old[k]])); return { no: old.no, now: () => ws.d.no, undo: () => (ws.d = old) }; }),
       mainView(ws, main) {
-        if (!ws.d) { const p = YP.store.get(PROFILE, {}); ws.d = {}; all().forEach(([k, , , def]) => (ws.d[k] = SHARED.includes(k) && p[k] ? p[k] : typeof def === "function" ? def() : def ?? "")); if (S.no) { const n = YP.store.get(DK, 1); ws.d.no = S.no + String(n).padStart(3, "0"); } if (S.items) ws.d[S.items.key] = (S.items.start || [{}]).map((r) => Object.fromEntries(S.items.cols.map(([k, , , def]) => [k, r[k] ?? def ?? ""]))); }
+        if (!ws.d) { const p = YP.store.get(PROFILE, {}); ws.d = {}; all().forEach(([k, , , def]) => (ws.d[k] = SHARED.includes(k) && p[k] ? p[k] : typeof def === "function" ? def() : def ?? "")); if (S.no) { const n = ws.next || YP.store.get(DK, 1); ws.d.no = typeof n === "string" ? n : S.no + String(n).padStart(3, "0"); Object.assign(ws.d, ws.carry); ws.carry = null; } if (S.items) ws.d[S.items.key] = (S.items.start || [{}]).map((r) => Object.fromEntries(S.items.cols.map(([k, , , def]) => [k, r[k] ?? def ?? ""]))); }
         const d = ws.d, I = S.items;
         main.innerHTML = `<div class="mk">${S.groups.map(([t, fs]) => `<div class="card mk-card"><h3>${t}</h3><div class="opt-2">${fs.map((f) => field(f, d[f[0]])).join("")}</div></div>`).join("")}${I ? `<div class="card mk-card mk-wide"><h3>${I.title}</h3>${I.hint ? `<p class="hint">${I.hint}</p>` : ""}<div class="table-wrap"><table class="data mk-items"><thead><tr>${I.cols.map((c) => `<th style="min-width:${c[4] || 90}px">${c[1]}</th>`).join("")}<th></th></tr></thead><tbody></tbody></table></div><button class="btn btn-sm btn-soft" type="button" data-add style="margin-top:10px">${icon("plus")} Add row</button></div>` : ""}</div><div class="mk-prev"><div class="ws-files-head"><h3>Live preview</h3></div><div class="mk-frame"><iframe title="Preview" sandbox="allow-same-origin" tabindex="-1"></iframe></div></div>`;
         const body = $("tbody", main), fr = $("iframe", main), wrap = $(".mk-frame", main); let timer;
@@ -53,7 +55,8 @@
       async process(files, o, ctx) {
         const d = ctx.ws.d, [pw, ph, m] = dims(S, o), name = (S.file(d, o) || slug).replace(/[\\/:*?"<>|]/g, "-"); ctx.progress(0.05, "Laying out your document…"); let outs = [];
         if (S.outputs) outs = await S.outputs(d, o, ctx, name); if (!S.skipPdf || !S.skipPdf(o)) { const r = await K.htmlToPdf(colour(o) + (await S.page(d, o)) + "</div>", { paper: [pw, ph], margin: m, scale: 2.5, css: CSS + (S.css || ""), title: name, ctx, sub: (a, t) => ctx.progress(a, t) }); outs.unshift({ name: name + ".pdf", blob: r.blob }); }
-        if (S.no) { const n = /(\d+)\D*$/.exec(d.no || ""); if (n) YP.store.set(DK, +n[1] + 1); } return { outputs: outs, title: (S.done || "Your document") + (/[^s]s$/.test(S.done || "") ? " are ready!" : " is ready!") };
+        // the next number as text, so "QT/26/9" goes on as "QT/26/10"; before 2026-12-31 only the count was stored
+        if (S.no) { const n = YP.nextNo(d.no); if (/\d/.test(n)) { YP.store.set(DK, n); ctx.ws.next = YP.store.get(DK, 0) === n ? null : n; } } return { outputs: outs, title: (S.done || "Your document") + (/[^s]s$/.test(S.done || "") ? " are ready!" : " is ready!") };
       }
     });
   }

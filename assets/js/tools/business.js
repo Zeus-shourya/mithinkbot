@@ -236,10 +236,11 @@
   const niceDate = (iso, at) => { const [y, m, d] = String(iso).split("-").map(Number), mon = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ")[m - 1]; return !d || !mon ? iso : at.mdy ? `${mon} ${d}, ${y}` : `${d} ${mon} ${y}`; };
 
   YP.registerTool("invoice-generator", {
-    actionLabel: "Download invoice PDF", noFiles: true, optionsTitle: "Invoice settings",
+    actionLabel: "Download invoice PDF", noFiles: true, optionsTitle: "Invoice settings", keepOpts: true,
+    fresh(ws) { const old = ws.inv; ws.inv = null; return { no: old.no, now: () => ws.inv.no, undo: () => (ws.inv = old) }; },
     preload: () => YP.loadScript(V + "jspdf.umd.min.js").then(() => YP.loadScript(V + "jspdf.autotable.min.js")),
     mainView(ws, main) {
-      const prof = YP.store.get(PROFILE_KEY, {});
+      const prof = ws.prof || YP.store.get(PROFILE_KEY, {});
       // an Indian business keeps its Indian form when it travels
       const at = (ws.at = ws.at || (!prof.cur && (prof.upi || GSTIN.test(prof.fromGst || "")) ? YP.place("Asia/Kolkata", []) : YP.place()));
       const first = (ws.first = at.in ? { cur: "INR", taxmode: "gst-intra", paper: "a4" } : { cur: prof.cur || at.cur, taxmode: prof.taxmode || "none", paper: prof.paper || (at.letter ? "letter" : "a4") });
@@ -404,8 +405,9 @@
       if (ind) pdf.text("This is a computer-generated invoice.", W / 2, H - 24, { align: "center" });
       pdf.setProperties({ title: `Invoice ${inv.no}`, creator: "MiThinkBot" });
       // remember the business profile + next invoice number (this device only)
-      const nextNo = String(inv.no).replace(/(\d+)(?!.*\d)/, (d) => String(+d + 1).padStart(d.length, "0"));
-      YP.store.set(PROFILE_KEY, { from: inv.from, fromAddr: inv.fromAddr, fromGst: inv.fromGst, fromContact: inv.fromContact, upi: inv.upi, pay: inv.pay, logo: inv.logo, notes: inv.notes, terms: inv.terms, nextNo, ...(at.in ? {} : { cur, taxmode: o.taxmode, paper: o.paper }) });
+      const nextNo = YP.nextNo(inv.no), prof = { from: inv.from, fromAddr: inv.fromAddr, fromGst: inv.fromGst, fromContact: inv.fromContact, upi: inv.upi, pay: inv.pay, logo: inv.logo, notes: inv.notes, terms: inv.terms, nextNo, ...(at.in ? {} : { cur, taxmode: o.taxmode, paper: o.paper }) };
+      YP.store.set(PROFILE_KEY, prof);
+      ctx.ws.prof = JSON.stringify(YP.store.get(PROFILE_KEY, 0)) === JSON.stringify(prof) ? null : prof; // storage blocked or full: remember it while the page is open
       return { outputs: [{ name: `invoice-${String(inv.no).replace(/[^\w-]+/g, "_")}.pdf`, blob: pdf.output("blob") }], title: "Invoice ready!", summary: `Total ${money(c.total, cur)} · next invoice will be numbered ${nextNo}` };
     }
   });
