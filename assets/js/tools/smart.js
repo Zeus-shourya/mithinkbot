@@ -158,6 +158,8 @@
       ui.check("clean", "Clean up paper background (great for signatures & thumbs)", false) +
       ui.note("Rules change. Compare the size with your own notification before you upload.", true),
     bind(ws, form) {
+      if (!ws._prefilled) ws.cleanBy = {}; // a new job begins with the usual settings
+      let last;
       const upd = () => {
         const o = ui.read(form), e = EXAMS[o.preset];
         $("[data-custom]", form).hidden = o.preset !== "custom";
@@ -166,10 +168,10 @@
         const s = examSpec(ui.read(form));
         $("[data-spec]", form).innerHTML = `<b>${s[0]} × ${s[1]} px</b> · ${s[2] ? s[2] + "–" : "up to "}${s[3]} KB · JPG` + (s[5] ? `<br>${esc(s[5])}` : "") + (e.live ? "<br>This form takes your photo live, so there is no photo file to prepare." : "") +
           (o.preset === "custom" ? "" : `<br><small>${e.src ? "Checked on 23 December 2026 against " + esc(e.src) + "." : "Reported by several exam sites for CEN 06/2026. We couldn't open the official notice, so compare before you upload."}</small>`);
-        if (ui.read(form).kind !== "photo" && !ws.cleanChosen) form.clean.checked = true;
+        const k = ui.read(form).kind; if (k !== last) { last = k; form.clean.checked = ws.cleanBy[k] ?? k !== "photo"; } // cleaning suits signatures and thumbs, it would turn a photo black and white
         if (ws.cropper && ws.cropper.options.aspectRatio !== s[0] / s[1]) ws.cropper.setAspectRatio(s[0] / s[1]); // only when needed, it moves the frame
       };
-      form.clean.addEventListener("change", () => (ws.cleanChosen = true));
+      form.clean.addEventListener("change", () => (ws.cleanBy[ui.read(form).kind] = form.clean.checked)); // remembered for photo and signature separately
       form.addEventListener("change", upd); form.addEventListener("input", upd); upd();
     },
     async process(files, o, ctx) {

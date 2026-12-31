@@ -624,6 +624,7 @@ input[type="range"] { width: 100%; accent-color: var(--pink-neon); }
 .ed-tool .ico { width: 18px; height: 18px; }
 .ed-props { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: .82rem; color: var(--text-2); }
 .ed-props .input { min-height: 36px; padding: 4px 8px; width: auto; }
+.ed-props select.input { padding-right: 28px; background-position: right 9px center; }
 .ed-pages { display: grid; gap: 26px; justify-items: center; padding: 20px 6px; background: var(--surface-3); border-radius: 18px; max-height: 78vh; overflow: auto; }
 .ed-page { position: relative; box-shadow: var(--shadow-lg); background: #fff; }
 .ed-page > canvas.bg { display: block; }
@@ -817,6 +818,7 @@ table.data tr:last-child td { border-bottom: 0; }
 .qr-hit .badge { font: 700 .7rem/1 var(--font); padding: 5px 9px; border-radius: 999px; background: color-mix(in srgb, var(--violet-neon) 14%, transparent); color: var(--violet); display: inline-block; }
 :root[data-theme="dark"] .qr-hit .badge { color: #fff; }
 .qr-raw { font: 500 .86rem/1.5 ui-monospace, Consolas, monospace; overflow-wrap: anywhere; margin: 10px 0; }
+.qr-hit .row + .hint { margin-top: 10px; }
 .kvt { margin-top: 10px; font-size: .9rem; } .kvt td { padding: 3px 12px 3px 0; overflow-wrap: anywhere; }
 .hash { padding: 10px 0; border-bottom: 1px solid var(--border); } .hash:last-child { border: 0; }
 .hash-row { display: grid; grid-template-columns: 70px minmax(0, 1fr) auto; gap: 10px; align-items: center; font-size: .84rem; } .hash-row code { overflow-wrap: anywhere; }
@@ -861,7 +863,7 @@ table.data tr:last-child td { border-bottom: 0; }
   .page-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
   .role-pick { grid-template-columns: 1fr 1fr 1fr; }
   .hero-stats { gap: 14px 24px; }
-  .ed-tool span { display: none; }
+  .ed-tool span, .ed-toolbar .sep { display: none; }
   .cat-tabs { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; margin-inline: -16px; padding: 2px 16px 8px; scrollbar-width: none; } .cat-tab { flex: none; }
   .mk .opt-2 { grid-template-columns: minmax(0, 1fr); }
   .toc-row { grid-template-columns: minmax(0, 1fr) 62px auto; } .toc-row select { display: none; }

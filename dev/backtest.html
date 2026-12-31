@@ -712,6 +712,19 @@ t("Exam photo: IBPS signature 140×60 within 10–20 KB", async () => {
   ok(img.naturalWidth === 140 && img.naturalHeight === 60 && b.size <= 20 * 1024 && b.size >= 10 * 1024, `${img.naturalWidth}x${img.naturalHeight} ${b.size}B`);
   return `${img.naturalWidth}×${img.naturalHeight}, ${(b.size / 1024).toFixed(1)} KB — ${w.document.querySelector(".result-head p").textContent.slice(0, 80)}`;
 });
+t("Exam photo: photos stay in colour, only signatures and thumbs get their paper cleaned", async () => {
+  const add = async (w) => { const ws = w.YP.ws, old = ws.cropper; ws.add(w.Array.of(await w.T.jpg(900, 1200, "me.jpg"))); for (let i = 0; i < 100 && !(ws.cropper && ws.cropper !== old && ws.cropper.ready); i++) await sleep(80); await sleep(150); };
+  const tick = (w) => w.document.querySelector("#workspace [name=clean]").checked, hand = (w, q) => { w.document.querySelector("#workspace " + q).click(); return sleep(60); };
+  // how strong the colours of the finished picture are, 0 = black and white
+  const colour = async (w) => { await w.YP.ws.run(); ok(w.YP.ws.state === "done", errToast(w)); const m = await w.YP.lib.loadImage(w.YP.ws.outputs[0].blob), c = w.document.createElement("canvas"), x = c.getContext("2d"); c.width = c.height = 60; x.drawImage(m, 0, 0, 60, 60); const d = x.getImageData(0, 0, 60, 60).data; let n = 0; for (let i = 0; i < d.length; i += 4) n += Math.max(d[i], d[i + 1], d[i + 2]) - Math.min(d[i], d[i + 1], d[i + 2]); return Math.round(n / 3600); };
+  const out = [];
+  for (const [page, photo] of [["neet-photo-resizer", 1], ["ibps-photo-resizer", 1], ["ssc-photo-resizer", 0], ["upsc-photo-resizer", 0]]) { const w = await open(`/${page}/`); await add(w); ok(tick(w) === !photo, `${page}: cleaning is ${tick(w)}`); const n = await colour(w); ok(photo ? n > 15 : n < 4, `${page}: colour ${n}`); out.push(`${page.split("-")[0]} ${n}`); }
+  // changing by hand from SSC (signature) to a NEET photo and back
+  const w = await open("/exam-photo-resizer/"); await add(w); ok(tick(w), "SSC signature starts without cleaning"); choose(w, { preset: "neet" }); await hand(w, "[name=kind][value=photo]"); ok(!tick(w), "cleaning stays on for the photo");
+  await hand(w, "[name=kind][value=thumb]"); ok(tick(w), "no cleaning for the thumb"); await hand(w, "[name=clean]"); await hand(w, "[name=kind][value=photo]"); await hand(w, "[name=clean]"); await hand(w, "[name=kind][value=thumb]"); ok(!tick(w), "own choice for the thumb is lost"); await hand(w, "[name=kind][value=photo]"); ok(tick(w), "own choice for the photo is lost");
+  await add(w); ok(tick(w), "own choice is lost after Change"); const bw = await colour(w); ok(bw < 4, "chosen black and white gives colour " + bw); await press(w, "Start over"); await add(w); choose(w, { preset: "neet", kind: "photo" }); ok(!tick(w), "next job still cleans the photo"); const n = await colour(w); ok(n > 15, "next photo has colour " + n);
+  return out.join(", ") + `; SSC to NEET by hand ${n}`;
+});
 t("Exam pictures: every preset gives the official size, KB and DPI", async () => {
   const want = { "ssc sign": [709, 236, 10, 20, 300], "upsc photo": [413, 531, 20, 200, 300], "upsc sign": [500, 500, 20, 100, 300], "ibps photo": [200, 230, 20, 50, 200], "ibps thumb": [240, 240, 20, 50, 200], "ibps decl": [800, 400, 50, 100, 200], "sbi sign": [140, 60, 10, 20, 200],
     "neet photo": [413, 531, 10, 200, 300], "neet sign": [600, 200, 10, 100, 300], "neet thumb": [1000, 700, 50, 200, 200], "jee sign": [600, 200, 10, 100, 300], "cuet sign": [600, 200, 10, 50, 300], "rrb sign": [560, 240, 30, 49, 200], "ssc photo": [709, 236, 10, 20, 300] };
