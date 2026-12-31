@@ -234,6 +234,7 @@
     if (t.endsWith("%")) v = v / 100;
     return v;
   }
+  const tableSheet = (rows) => { const ws = window.XLSX.utils.aoa_to_sheet(rows); Object.values(ws).forEach((c) => { const f = c && c.t === "n" && YP.longFormat(c.v); if (f) c.z = f; }); return ws; }; // phone numbers and IDs show in full
   async function pageTable(page) {
     const tc = await page.getTextContent({ normalizeWhitespace: true });
     const vp = page.getViewport({ scale: 1 });
@@ -292,7 +293,7 @@
           any += rows.length;
           if (o.layout === "one") { if (all.length && rows.length) all.push([]); all.push(...rows); }
           else if (rows.length) {
-            const ws = XLSX.utils.aoa_to_sheet(rows);
+            const ws = tableSheet(rows);
             ws["!cols"] = autoCols(rows);
             XLSX.utils.book_append_sheet(wb, ws, "Page " + (idx[k] + 1));
           }
@@ -300,7 +301,7 @@
         }
         doc.destroy();
         if (!any) throw new Error(`No text found in “${f.name}”. If it's a scan, run OCR Image to Text first.`);
-        if (o.layout === "one") { const ws = XLSX.utils.aoa_to_sheet(all); ws["!cols"] = autoCols(all); XLSX.utils.book_append_sheet(wb, ws, "Data"); }
+        if (o.layout === "one") { const ws = tableSheet(all); ws["!cols"] = autoCols(all); XLSX.utils.book_append_sheet(wb, ws, "Data"); }
         const out = XLSX.write(wb, { bookType: "xlsx", type: "array", compression: true });
         outs.push({ name: YP.baseName(f.name) + ".xlsx", blob: new Blob([out], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }) });
       }

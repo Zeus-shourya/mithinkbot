@@ -38,6 +38,8 @@
   YP.nextFrame = () => new Promise((r) => requestAnimationFrame(() => setTimeout(r, 0)));
   /* number → text as Excel shows it (needs SheetJS). SheetJS can't read Indian grouping (#,##,##0): format with #,##0, then move the commas. An unknown format shows the plain value */
   const INDIAN = /#+(,##)+,##0/, lakh = (d) => d.replace(/,/g, "").replace(/(\d)(?=(\d\d)+\d$)/g, "$1,");
+  /* Excel shows numbers of 12 or more digits as 9.19877E+11 unless the cell has a format: this gives the format, or null when none is needed */
+  YP.longFormat = (n) => { const m = /^-?(\d{12,})(?:\.(\d+))?$/.exec(String(n)); return m ? "0" + (m[2] ? "." + "0".repeat(m[2].length) : "") : null; };
   YP.isIndianFormat = (f) => INDIAN.test(f || "");
   YP.numText = (f, v) => {
     const S = window.XLSX.SSF;
