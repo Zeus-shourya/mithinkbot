@@ -60,7 +60,7 @@
     authV.addEventListener("click", (e) => { const b = e.target.closest("[data-mode]"); if (b) setMode(b.dataset.mode); if (e.target.closest("[data-forgot]")) setMode("reset"); });
 
     const show = () => {
-      if (YP.auth.user) { authV.hidden = true; dashV.hidden = false; dashboard(); }
+      if (YP.auth.user) { const fromForm = !authV.hidden; authV.hidden = true; dashV.hidden = false; if (fromForm) scrollTo({ top: 0, behavior: "instant" }); dashboard(); }
       else { dashV.hidden = true; authV.hidden = false; setMode(params.get("mode") === "signup" ? "signup" : "login"); }
     };
     const afterAuth = () => { const next = params.get("next"); if (next && /^[\w\-/]+$/.test(next)) location.href = YP.root + next; else show(); };

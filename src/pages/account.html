@@ -76,12 +76,13 @@
     </div>
   </section>
 
-  <section class="container" data-dash-view hidden>
-    <div class="page-hero" style="text-align:left;padding-bottom:10px">
+  <section data-dash-view hidden>
+    <div class="page-hero" style="text-align:left;padding-bottom:10px"><div class="container">
       <span class="kicker">My account</span>
       <h1 style="font-size:clamp(1.8rem,4vw,2.8rem)">Hi, <span class="grad-text" data-uname></span> 👋</h1>
       <p class="lead" style="margin:0" data-usub></p>
-    </div>
+    </div></div>
+    <div class="container">
     <div class="form-msg ok" data-dash-note hidden style="margin-bottom:18px">This account now opens with Google. To keep it safe, the old password was switched off. If you want a password too, log out and choose “Forgot password?”.</div>
     <div class="stat-grid" style="margin-bottom:22px">
       <div class="stat"><b data-s-tasks>–</b><span>tasks completed</span></div>
@@ -105,6 +106,7 @@
           <div class="row"><button class="btn btn-primary" type="submit">Save changes</button><button class="btn btn-ghost" type="button" data-logout>{{i_logout}} Log out</button></div>
         </form>
       </div>
+    </div>
     </div>
   </section>
 </main>

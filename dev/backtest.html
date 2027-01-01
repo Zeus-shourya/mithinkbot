@@ -16,6 +16,8 @@
 <script>
 const R = (window.__results = []);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+// the element as soon as it is on the page, also when the computer is busy
+const see = async (w, sel) => { for (let i = 0; i < 250; i++) { const el = w.document.querySelector(sel); if (el) return el; await sleep(80); } throw new Error("never appeared: " + sel); };
 let frame;
 async function open(path, width = 1200) {
   if (frame) frame.remove();
@@ -186,7 +188,7 @@ t("Compress PDF: text-only file never gets bigger", async () => {
 });
 t("Rotate PDF: page 2 → 90°", async () => {
   const w = await open("/rotate-pdf/");
-  const r = await w.T.run([await w.T.pdf(3, "r.pdf")], {}, async () => { await sleep(1200); w.document.querySelector('[aria-label="Rotate page 2 right"]').click(); });
+  const r = await w.T.run([await w.T.pdf(3, "r.pdf")], {}, async () => { (await see(w, '[aria-label="Rotate page 2 right"]')).click(); });
   ok(r.state === "done", errToast(w));
   const d = await w.YP.lib.openPdfjs(w.YP.ws.outputs[0].blob);
   ok((await d.getPage(2)).rotate === 90 && (await d.getPage(1)).rotate === 0, "rotation wrong");
@@ -600,7 +602,7 @@ t("Back to options: settings, chosen pages, logo and crop area stay, the same fi
     const two = await go(); ok(one.length === two.length && one.every(([n, s], i) => n === two[i][0] && Math.abs(s - two[i][1]) <= Math.max(300, s * 0.02)), `${slug}: ${one} → ${two}`); done.push(`${slug} ${one.length}`);
   };
   await twice("compress-pdf", async (w) => [await w.T.pdf(3, "a.pdf")], () => ({ level: "target", target: "60" }));
-  await twice("split-pdf", async (w) => [await w.T.pdf(4, "a.pdf")], () => ({ mode: "select", selout: "each" }), (w) => [0, 2].forEach((i) => w.document.querySelector(`.page-tile[data-i="${i}"]`).click()));
+  await twice("split-pdf", async (w) => [await w.T.pdf(4, "a.pdf")], () => ({ mode: "select", selout: "each" }), async (w) => { for (const i of [0, 2]) (await see(w, `.page-tile[data-i="${i}"]`)).click(); });
   await twice("add-watermark", async (w) => [await w.T.pdf(2, "a.pdf")], async (w) => ({ type: "image", img: await logoFile(w), scale: 60 }));
   await twice("image-cropper", async (w) => [await w.T.jpg(900, 600, "a.jpg")], () => ({ q: 60 }), async (w) => { for (let i = 0; i < 60 && !(w.YP.ws.cropper && w.YP.ws.cropper.ready); i++) await sleep(80); w.document.querySelector('[data-r="1"]').click(); w.YP.ws.cropper.setData({ x: 100, y: 50, width: 300 }); });
   return done.join(", ");
