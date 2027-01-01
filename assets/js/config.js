@@ -17,7 +17,7 @@ window.YP_CONFIG = {
   /* "Continue with Google" on the login page: this website's number at Google
      (Google Cloud › Google Auth Platform › Clients). Public, not a secret.
      Leave blank to hide the button. */
-  GOOGLE_CLIENT_ID: "",
+  GOOGLE_CLIENT_ID: "731641082446-0va8t7udrl49nt0ns274c1540bgt9i72.apps.googleusercontent.com",
 
   /* Anonymous tool-usage events (tool name, file count, sizes, duration).
      File names and contents are never sent. */
