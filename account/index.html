@@ -34,7 +34,7 @@
 <link rel="preload" as="style" id="yp-fonts" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap"></noscript>
 <script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
-<link rel="stylesheet" href="../assets/css/app.css?v=1798718770">
+<link rel="stylesheet" href="../assets/css/app.css?v=1798804084">
 
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": "Log in or Sign up — MiThinkBot", "url": "https://mithinkbot.com/account/", "description": "Create a free MiThinkBot account to keep your tool history and preferences, or log in to your account.", "inLanguage": "en-IN", "isPartOf": {"@id": "https://mithinkbot.com/#website"}, "publisher": {"@type": "Organization", "@id": "https://mithinkbot.com/#organization", "name": "MiThinkBot", "alternateName": ["mithinkbot", "Mi Think Bot"], "sameAs": ["https://www.instagram.com/mithinkbot/"], "url": "https://mithinkbot.com/", "email": "mithinkbot@gmail.com", "description": "Free website with 135 tools for PDF, Office files, images and text. Files are processed in the visitor's browser and never uploaded.", "contactPoint": {"@type": "ContactPoint", "email": "mithinkbot@gmail.com", "contactType": "customer support"}, "logo": {"@type": "ImageObject", "url": "https://mithinkbot.com/assets/img/icon-512.png", "width": 512, "height": 512}}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://mithinkbot.com/"}, {"@type": "ListItem", "position": 2, "name": "Log in or Sign up", "item": "https://mithinkbot.com/account/"}]}]}</script>
 </head>
@@ -99,7 +99,15 @@
           <button type="button" role="tab" data-mode="login" aria-pressed="true">Log in</button>
           <button type="button" role="tab" data-mode="signup" aria-pressed="false">Create account</button>
         </div>
-        <div class="form-msg" hidden data-msg></div>
+        <div class="form-msg" hidden data-msg role="alert"></div>
+
+        <div class="auth-wait" data-google-wait hidden><span class="loader-dots"><i></i><i></i><i></i></span><h2>Logging you in…</h2><p>Google has sent you back. This takes a few seconds.</p></div>
+        <div class="google-box" data-google-box hidden>
+          <button class="btn-google" type="button" data-google><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span>Continue with Google</span></button>
+          <p class="google-app" data-google-app hidden><b></b><span></span></p>
+          <p class="google-terms" data-google-terms>By continuing you agree to the <a href="../terms/" target="_blank">Terms</a> and the <a href="../privacy/" target="_blank">Privacy Policy</a>.</p>
+          <div class="or"><span>or use your email</span></div>
+        </div>
 
         <form data-form="login" novalidate>
           <h2 style="font-size:1.6rem">Welcome back 👋</h2>
@@ -121,7 +129,7 @@
               <label><input type="radio" name="role" value="Business"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x='4' y='2' width='16' height='20' rx='2'/><path d='M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01'/></svg>Business</label>
             </div>
           </div>
-          <div class="row">
+          <div class="row" style="align-items:flex-end">
             <div class="field"><label for="su-org">College / company <span class="muted">(optional)</span></label><input class="input" id="su-org" name="org" autocomplete="organization"></div>
             <div class="field"><label for="su-phone">Phone <span class="muted">(optional)</span></label><input class="input" id="su-phone" name="phone" type="tel" autocomplete="tel"></div>
           </div>
@@ -141,7 +149,6 @@
           <button class="btn btn-primary btn-lg btn-block" type="submit">Continue <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d='M5 12h14'/><path d='m12 5 7 7-7 7'/></svg></button>
           <button class="btn btn-ghost btn-block" type="button" data-mode="login" style="margin-top:8px">Back to log in</button>
         </form>
-        <p class="muted" style="font-size:.78rem;margin-top:18px" data-backend-note></p>
       </div>
     </div>
   </section>
@@ -152,6 +159,7 @@
       <h1 style="font-size:clamp(1.8rem,4vw,2.8rem)">Hi, <span class="grad-text" data-uname></span> 👋</h1>
       <p class="lead" style="margin:0" data-usub></p>
     </div>
+    <div class="form-msg ok" data-dash-note hidden style="margin-bottom:18px">This account now opens with Google. To keep it safe, the old password was switched off. If you want a password too, log out and choose “Forgot password?”.</div>
     <div class="stat-grid" style="margin-bottom:22px">
       <div class="stat"><b data-s-tasks>–</b><span>tasks completed</span></div>
       <div class="stat"><b data-s-files>–</b><span>files processed</span></div>
@@ -209,18 +217,18 @@
       </ul></div>
     </div>
     <div class="foot-bottom">
-      <span>© 2026 MiThinkBot. All rights reserved.<span data-docs-row hidden> · <b data-docs></b> documents done so far</span></span>
+      <span>© 2027 MiThinkBot. All rights reserved.<span data-docs-row hidden> · <b data-docs></b> documents done so far</span></span>
       <span>Made for students, job seekers &amp; businesses · Processed locally with open-source engines</span>
     </div>
   </div>
 </footer>
 <div class="toasts" id="toasts" aria-live="polite"></div>
 
-<script src="../assets/js/config.js?v=1798718770" defer></script>
-<script src="../assets/js/registry.js?v=1798718770" defer></script>
-<script src="../assets/js/core.js?v=1798718770" defer></script>
-<script src="../assets/js/auth.js?v=1798718770" defer></script>
+<script src="../assets/js/config.js?v=1798804084" defer></script>
+<script src="../assets/js/registry.js?v=1798804084" defer></script>
+<script src="../assets/js/core.js?v=1798804084" defer></script>
+<script src="../assets/js/auth.js?v=1798804084" defer></script>
 
-<script src="../assets/js/pages.js?v=1798718770" defer></script>
+<script src="../assets/js/pages.js?v=1798804084" defer></script>
 </body>
 </html>

@@ -1,9 +1,9 @@
 /* ==========================================================================
    MiThinkBot auth + data API
    One protocol, three backends:
-     • Python dev server  (server.py → data/MiThinkBot-Data.xlsx)
-     • Google Apps Script (backend/google-apps-script.gs → Google Sheet)
-     • local              (browser localStorage, for offline/demo use)
+     • online  the live account service (ONLINE_URL in config.js)
+     • api     the local dev server (server.py)
+     • local   this browser only (offline and demo use)
    ========================================================================== */
 (function () {
   "use strict";
@@ -32,10 +32,11 @@
   function pickBackend() {
     const b = CFG.BACKEND || "auto";
     if (b === "local") return { kind: "local" };
-    if (b === "sheets") return CFG.SHEETS_URL ? { kind: "remote", url: CFG.SHEETS_URL, name: "Google Sheets" } : { kind: "local" };
-    if (b === "api") return { kind: "remote", url: CFG.API_URL, name: "API" };
-    if (isLocalHost) return { kind: "remote", url: CFG.API_URL || "/api", name: "Local Excel server", fallback: true };
-    if (CFG.SHEETS_URL) return { kind: "remote", url: CFG.SHEETS_URL, name: "Google Sheets" };
+    const online = CFG.ONLINE_URL || CFG.SHEETS_URL; // the second name was used until January 2027
+    if (b === "online") return online ? { kind: "remote", url: online } : { kind: "local" };
+    if (b === "api") return { kind: "remote", url: CFG.API_URL };
+    if (isLocalHost) return { kind: "remote", url: CFG.API_URL || "/api", fallback: true };
+    if (online) return { kind: "remote", url: online };
     return { kind: "local" };
   }
   let BACKEND = pickBackend();
@@ -80,6 +81,7 @@
           const token = crypto.randomUUID(); db.sessions[token] = u.email; L.save(db);
           return { ok: true, token, user: L.pub(u) };
         }
+        case "google": throw new Error("Google login needs the online account service. Please use your email.");
         case "me": if (!me) throw new Error("Session expired."); return { ok: true, user: L.pub(me) };
         case "logout": delete db.sessions[p.token]; L.save(db); return { ok: true };
         case "update_profile": if (!me) throw new Error("Please log in again."); Object.assign(me, { name: p.name, role: p.role, org: p.org, phone: p.phone }); L.save(db); return { ok: true, user: L.pub(me) };
@@ -118,8 +120,6 @@
       throw err;
     }
   };
-  YP.backendName = () => (BACKEND.kind === "local" ? "this browser (local mode)" : BACKEND.name);
-
   /* ---------- session ---------- */
   const saved = YP.store.get("session", null);
   const auth = (YP.auth = { token: saved && saved.token, user: saved && saved.user });
@@ -137,11 +137,44 @@
     const r = await YP.api("login", { email: email.trim().toLowerCase(), passHash: await passHash(email, pw), token: "" });
     setSession(r.token, r.user); YP.track("login"); return r.user;
   };
+
+  /* ---------- Continue with Google ----------
+     Our own button opens Google's page, and Google sends the visitor back to /account/ with a signed note behind the "#".
+     No Google login script runs on this site: the login starts only when the button is pressed.
+     Google signs sha256(secret) into the note and only this tab knows the secret, so a copied note is useless. */
+  const GKEY = "yp-google", secretText = () => Array.from(crypto.getRandomValues(new Uint8Array(24)), (b) => b.toString(16).padStart(2, "0")).join("");
+  auth.hasGoogle = () => !!CFG.GOOGLE_CLIENT_ID && BACKEND.kind === "remote";
+  auth.startGoogle = async (next = "") => {
+    const secret = secretText(), state = secretText();
+    try { sessionStorage.setItem(GKEY, JSON.stringify({ secret, state, next })); }
+    catch (e) { throw new Error("Your browser blocks storage for this site, so Google login can't work. Please allow it, or use your email."); }
+    location.assign("https://accounts.google.com/o/oauth2/v2/auth?" + new URLSearchParams({
+      client_id: CFG.GOOGLE_CLIENT_ID, redirect_uri: new URL(ROOT + "account/", location.href).href, response_type: "id_token",
+      scope: "openid email profile", nonce: await sha256(secret), state, prompt: "select_account"
+    }));
+  };
+  /* back from Google: the answer leaves the address bar at once, before anything else can read or keep it */
+  auth.googleAnswer = (() => {
+    const h = new URLSearchParams(location.hash.slice(1));
+    if (document.body.dataset.page !== "account" || !h.get("state") || !(h.get("id_token") || h.get("error"))) return null;
+    history.replaceState(null, "", location.pathname);
+    let mine = null;
+    try { mine = JSON.parse(sessionStorage.getItem(GKEY)); sessionStorage.removeItem(GKEY); } catch (e) {}
+    return { note: h.get("id_token"), error: h.get("error"), known: !!mine && mine.state === h.get("state"), secret: mine && mine.secret, next: (mine && mine.next) || "" };
+  })();
+  auth.finishGoogle = async (a) => {
+    if (a.error) throw new Error(a.error === "access_denied" ? "Google login was cancelled. You can try again or use your email." : "Google could not log you in. Please try again or use your email.");
+    if (!a.known) throw new Error("This Google login has expired. Please press Continue with Google again.");
+    const r = await YP.api("google", { credential: a.note, nonce: a.secret, token: "" });
+    setSession(r.token, r.user); YP.track(r.created ? "sign_up" : "login", { method: "google" }); return r;
+  };
+
   auth.logout = async () => { try { await YP.api("logout", {}); } catch (e) {} setSession(null, null); YP.toast("You've been logged out."); };
   auth.refresh = async () => {
-    if (!auth.token) return;
-    try { const r = await YP.api("me", {}); setSession(auth.token, r.user); }
-    catch (e) { if (!/connection|reach/i.test(e.message)) setSession(null, null); }
+    const t = auth.token;
+    if (!t) return;
+    try { const r = await YP.api("me", {}); if (auth.token === t) setSession(t, r.user); }
+    catch (e) { if (auth.token === t && !/connection|reach/i.test(e.message)) setSession(null, null); } // a newer login stays
   };
   auth.passHash = passHash;
   auth.setSession = setSession;

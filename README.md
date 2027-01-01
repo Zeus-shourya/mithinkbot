@@ -12,10 +12,9 @@ magenta `#D90368`, cream `#F1E9DA`, navy `#2E294E`, periwinkle `#9DACFF`).
 py server.py          # http://localhost:4431  (admin key printed in the console)
 ```
 
-`server.py` serves the site **and** the accounts/data API, writing everything to
-`data/MiThinkBot-Data.xlsx` (Users, Logins, ToolUsage, Contact, Newsletter).
-For the live site (GitHub Pages) use the Google Sheets backend — see
-[`backend/SETUP.md`](backend/SETUP.md).
+`server.py` serves the site **and** a local copy of the account service for testing
+(its data stays in `data/`, which is never published). The live site talks to its own
+online account service (`ONLINE_URL` in `assets/js/config.js`).
 
 ## Edit content / rebuild
 
@@ -41,7 +40,7 @@ py build.py
 * Exam sizes live in `EXAMS` in `assets/js/tools/smart.js`. Read the official notice before changing one, and update `CHECKED` in `build.py` and the date in the guide.
 * `py dev/seo-audit.py` checks titles, descriptions, links, structured data and duplicates. Run it after every build.
 * `py dev/make-og.py` redraws the share images. `py dev/indexnow.py` tells Bing and others which pages changed (run after publishing).
-* The document counter on the site is a real number: successful runs in the usage sheet (`?action=stats`).
+* The document counter on the site is a real number: successful runs counted by the account service (`?action=stats`).
 
 ## Tools and engines
 
@@ -77,7 +76,9 @@ background-removal model and OCR language data, which download once on first use
 
 ## Testing
 
-`py dev/run-tests.py 7` (with `py server.py` running) runs every check in several Edge windows in about 80 seconds.
+`py -X utf8 dev/test-google.py` checks “Continue with Google” from the button to the dashboard with a pretend Google (nothing is sent to the real one).
+
+`py dev/run-tests.py 3` (with `py server.py` running) runs every check in several Edge windows in about 80 seconds.
 
 `dev/backtest-new.js` holds the checks for the newer tools. They use real Word, Excel and
 PowerPoint files from `dev/samples/` (made by `dev/make-samples.ps1`).

@@ -58,7 +58,7 @@ for (const part of [0, 1, 2, 3]) t(`All pages ${part + 1} of 4: SEO basics, no J
   const tools = (await fetch("/assets/js/registry.js").then((r) => r.text())).match(/"slug": ?"[^"]+"/g).map((s) => s.match(/"([^"]+)"$/)[1] + "/");
   const bad = [], all = [...new Set(PAGES.concat(tools, (await fetch("/sitemap.xml").then((r) => r.text())).match(/<loc>[^<]+/g).map((u) => u.replace(/<loc>https?:\/\/[^/]+\//, ""))))].filter((_, i) => i % 4 === part);
   for (const p of all) {
-    const w = await open("/" + p, 375);
+    const w = await open("/" + p, 360); // the most common Android width
     const d = w.document;
     const issues = [];
     if (!d.title || d.title.length < 10) issues.push("title");
@@ -67,7 +67,7 @@ for (const part of [0, 1, 2, 3]) t(`All pages ${part + 1} of 4: SEO basics, no J
     if (d.querySelectorAll("h1").length !== 1) issues.push("h1 x" + d.querySelectorAll("h1").length);
     try { JSON.parse(d.querySelector('script[type="application/ld+json"]').textContent); } catch (e) { issues.push("jsonld"); }
     await sleep(250);
-    if (d.documentElement.scrollWidth > 380) issues.push("overflow " + d.documentElement.scrollWidth);
+    if (d.documentElement.scrollWidth > 360) issues.push("overflow " + d.documentElement.scrollWidth);
     if (w.__errors.length) issues.push("js: " + w.__errors.join(";"));
     if (tools.includes(p) && !(w.YP && w.YP.ws)) issues.push("workspace missing");
     if (issues.length) bad.push("/" + p + " → " + issues.join(", "));

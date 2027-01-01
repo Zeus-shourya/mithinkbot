@@ -10,7 +10,6 @@
   const msg = (root, text, type = "err") => { const m = $("[data-msg]", root); if (!m) return YP.toast(text, type); m.hidden = !text; m.className = "form-msg " + type; m.textContent = text || ""; };
   const busy = (btn, on, label) => { if (!btn) return; if (on) { btn.dataset.l = btn.innerHTML; btn.innerHTML = '<span class="loader-dots"><i></i><i></i><i></i></span>'; btn.disabled = true; } else { btn.innerHTML = label || btn.dataset.l; btn.disabled = false; } };
   const validEmail = (e) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
-  $$("[data-backend-note]").forEach((el) => (el.textContent = `Data is stored in: ${YP.backendName()}.`));
   document.addEventListener("click", (e) => {
     const b = e.target.closest("[data-showpw]"); if (!b) return;
     const inp = b.parentNode.querySelector("input"); inp.type = inp.type === "password" ? "text" : "password";
@@ -18,14 +17,46 @@
 
   /* ============================================================ account */
   if (page === "account") {
-    const authV = $("[data-auth-view]"), dashV = $("[data-dash-view]");
+    const authV = $("[data-auth-view]"), dashV = $("[data-dash-view]"), tabs = $(".auth-tabs", authV), gbox = $("[data-google-box]", authV), gbtn = $("[data-google]", gbox), wait = $("[data-google-wait]", authV);
     const params = new URLSearchParams(location.search);
     const setMode = (m) => {
-      $$("[data-form]", authV).forEach((f) => (f.hidden = f.dataset.form !== m));
-      $$(".auth-tabs [data-mode]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.mode === m));
-      msg(authV, "");
-      const first = $(`[data-form="${m}"] input`, authV); first && setTimeout(() => first.focus(), 30);
+      const form = $(`[data-form="${m}"]`, authV);
+      $$("[data-form]", authV).forEach((f) => (f.hidden = f !== form));
+      $$("[data-mode]", tabs).forEach((b) => b.setAttribute("aria-pressed", b.dataset.mode === m));
+      wait.hidden = true; tabs.hidden = false; msg(authV, "");
+      gbox.hidden = m === "reset" || !YP.auth.hasGoogle();
+      if (!gbox.hidden) $("h2", form).after(gbox); // one button for both forms
+      // on phones the keyboard would cover the Google button
+      if (matchMedia("(hover: hover) and (pointer: fine)").matches) setTimeout(() => $("input", form).focus(), 30);
     };
+
+    /* Continue with Google. Google refuses to open inside other apps (Instagram, Facebook ...), so there we say what to do instead */
+    const ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua);
+    const app = (/Instagram/.test(ua) && "Instagram") || (/FBA[NV]|FB_IAB/.test(ua) && "Facebook") || (/Snapchat/.test(ua) && "Snapchat") || (/LinkedInApp/.test(ua) && "LinkedIn") || (/TikTok|musical_ly|Bytedance/i.test(ua) && "TikTok")
+      || ((/; wv\)/.test(ua) || /\bLine\//.test(ua) || (ios && !/Safari\//.test(ua) && !navigator.standalone)) && "another app") || "";
+    if (app) {
+      gbtn.hidden = true; $("[data-google-terms]", gbox).hidden = true;
+      const note = $("[data-google-app]", gbox), b = ios ? "Safari" : "Chrome"; note.hidden = false;
+      $("b", note).textContent = app === "another app" ? "You are inside another app." : `You are inside ${app}.`;
+      $("span", note).textContent = ` Google login doesn't open here. Tap the dots at the top and choose “Open in ${b}” or “Open in browser”. Or use your email below.`;
+    } else if (YP.auth.hasGoogle()) // Google wants its own lettering on this button; only these letters are loaded
+      document.head.append(h("link", { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Google+Sans:wght@500&display=swap&text=" + encodeURIComponent("Continue with Google") }));
+    gbtn.addEventListener("click", async () => {
+      msg(authV, ""); gbtn.disabled = true;
+      try { await YP.auth.startGoogle(params.get("next") || ""); setTimeout(() => (gbtn.disabled = false), 4000); }
+      catch (err) { gbtn.disabled = false; msg(authV, err.message); }
+    });
+    addEventListener("pageshow", (e) => { if (e.persisted) gbtn.disabled = false; }); // came back with the Back button
+    async function googleBack(a) {
+      authV.hidden = false; dashV.hidden = tabs.hidden = true; wait.hidden = false; $$("[data-form]", authV).forEach((f) => (f.hidden = true));
+      try {
+        const r = await YP.auth.finishGoogle(a), name = r.user.name.split(" ")[0];
+        YP.toast(r.created ? `Your account is ready. Welcome, ${name}!` : `Welcome back, ${name}!`, "ok");
+        if (a.next) params.set("next", a.next);
+        $("[data-dash-note]").hidden = !r.passwordClosed;
+        afterAuth();
+      } catch (err) { setMode("login"); msg(authV, err.message); }
+    }
     authV.addEventListener("click", (e) => { const b = e.target.closest("[data-mode]"); if (b) setMode(b.dataset.mode); if (e.target.closest("[data-forgot]")) setMode("reset"); });
 
     const show = () => {
@@ -86,9 +117,11 @@
     async function dashboard() {
       const u = YP.auth.user;
       $("[data-uname]").textContent = u.name.split(" ")[0];
-      $("[data-usub]").textContent = `${u.role || "Member"}${u.org ? " · " + u.org : ""} · member since ${(u.created || "").slice(0, 10)}`;
+      const who = [u.role, u.org].filter(Boolean).join(" · ");
+      $("[data-usub]").textContent = `${who ? who + " · member" : "Member"} since ${(u.created || "").slice(0, 10)}`;
       const pf = $('[data-form="profile"]');
-      pf.name.value = u.name || ""; pf.role.value = u.role || "Student"; pf.org.value = u.org || ""; pf.phone.value = u.phone || "";
+      if (!u.role && !$('[value=""]', pf.role)) pf.role.prepend(new Option("Choose…", "")); // Google doesn't tell us this
+      pf.name.value = u.name || ""; pf.role.value = u.role || ""; pf.org.value = u.org || ""; pf.phone.value = u.phone || "";
       try {
         const { items } = await YP.api("history", {});
         const names = Object.fromEntries((window.YP_TOOLS || []).map((t) => [t.slug, t.name]));
@@ -112,8 +145,8 @@
       catch (err) { YP.toast(err.message, "err"); }
       busy(btn, false);
     });
-    document.addEventListener("yp:auth", () => { if (!YP.auth.user) show(); });
-    show();
+    document.addEventListener("yp:auth", () => { if (!YP.auth.user && wait.hidden) show(); });
+    if (YP.auth.googleAnswer) googleBack(YP.auth.googleAnswer); else show();
   }
 
   /* ============================================================ contact */

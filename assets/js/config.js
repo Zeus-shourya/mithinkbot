@@ -3,18 +3,21 @@
    ========================================================================== */
 window.YP_CONFIG = {
   /* ---------------------------------------------------------------------
-     BACKEND (accounts + data collection into a spreadsheet)
-       "auto"  → on localhost uses the Python dev server's /api
-                 (writes data/MiThinkBot-Data.xlsx); elsewhere uses SHEETS_URL
-                 if set, otherwise falls back to "local" (browser only).
-       "sheets"→ always use the Google Apps Script web app in SHEETS_URL
-       "api"   → always use API_URL (e.g. a hosted copy of server.py)
+     BACKEND (accounts, messages and the document counter)
+       "auto"  → on localhost the dev server's /api (server.py); elsewhere
+                 ONLINE_URL if set, otherwise "local" (this browser only)
+       "online"→ always ONLINE_URL
+       "api"   → always API_URL (e.g. a hosted copy of server.py)
        "local" → no server; accounts live only in this browser
-     See backend/SETUP.md.
      --------------------------------------------------------------------- */
   BACKEND: "auto",
-  SHEETS_URL: "https://script.google.com/macros/s/AKfycbyTj9SwEuf3EzDuuHO-cf81wtz_9QcFq8FxOnN-BfMA5smoq44-S2rZU3xcQUpEDoF3Mg/exec",
+  ONLINE_URL: "https://script.google.com/macros/s/AKfycbyTj9SwEuf3EzDuuHO-cf81wtz_9QcFq8FxOnN-BfMA5smoq44-S2rZU3xcQUpEDoF3Mg/exec",
   API_URL: "/api",
+
+  /* "Continue with Google" on the login page: this website's number at Google
+     (Google Cloud › Google Auth Platform › Clients). Public, not a secret.
+     Leave blank to hide the button. */
+  GOOGLE_CLIENT_ID: "",
 
   /* Anonymous tool-usage events (tool name, file count, sizes, duration).
      File names and contents are never sent. */

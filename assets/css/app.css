@@ -668,6 +668,19 @@ input[type="range"] { width: 100%; accent-color: var(--pink-neon); }
 .auth-art li .ico { color: #FF7AB8; margin-top: 3px; }
 .auth-form { padding: clamp(24px, 4vw, 48px); }
 .auth-tabs { margin-bottom: 22px; }
+.google-box { margin: 4px 0 18px; }
+/* Google's own rules for this button: white, grey line, dark text, the logo in its colours and never stretched */
+.btn-google { display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; min-height: 56px; padding: 0 20px; border: 1px solid #747775; border-radius: 999px; background: #fff; color: #1F1F1F; font: 500 1.05rem/1.2 "Google Sans", Roboto, var(--font); transition: background .2s, box-shadow .2s; }
+.btn-google svg { width: 22px; height: 22px; flex: none; }
+.btn-google:hover { background: #F7F8F8; box-shadow: 0 1px 3px rgba(60, 64, 67, .3), 0 4px 10px -4px rgba(60, 64, 67, .3); }
+.btn-google:focus-visible { border-radius: 999px; box-shadow: var(--ring); }
+.btn-google:disabled { opacity: .6; cursor: default; }
+.google-terms { font-size: .78rem; color: var(--muted); text-align: center; margin: 10px 0 0; }
+.google-app { font-size: .88rem; margin: 0; padding: 12px 14px; border-radius: 12px; background: var(--bg-tint); }
+.or { display: flex; align-items: center; gap: 14px; margin-top: 18px; font-size: .84rem; color: var(--muted); }
+.or::before, .or::after { content: ""; flex: 1; height: 1px; background: var(--border-2); }
+.auth-wait { text-align: center; padding: 56px 0; }
+.auth-wait h2 { font-size: 1.5rem; margin: 18px 0 6px; } .auth-wait p { margin: 0; }
 .role-pick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .role-pick label { border: 1px solid var(--border-2); border-radius: 12px; padding: 10px 6px; text-align: center; font-size: .8rem; font-weight: 600; cursor: pointer; display: grid; gap: 4px; justify-items: center; color: var(--text-2); transition: all .2s; }
 .role-pick input { position: absolute; opacity: 0; }
@@ -871,6 +884,13 @@ table.data tr:last-child td { border-bottom: 0; }
   .pager-stage { padding: 10px; }
   .at-grid { grid-template-columns: minmax(0, 1fr); }
 }
+/* narrow phones (360 px is the most common Android width): the top bar must fit, or every page slides sideways */
+@media (max-width: 379px) {
+  .nav { gap: 8px; } .nav-actions { gap: 3px; }
+  .nav-actions .auth-slot .btn-primary { padding: 0 9px; font-size: .82rem; }
+  .site-header .brand { font-size: 1rem; gap: 5px; }
+}
+@media (max-width: 339px) { .nav-actions [data-theme-toggle] { display: none; } }
 .checked { display: flex; gap: 8px; align-items: flex-start; padding: 11px 14px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--border); font-size: .88rem; } .checked .ico { width: 18px; height: 18px; flex: none; margin-top: 2px; color: var(--success); }
 /* guides */
 .guide-hero { text-align: left; padding-bottom: 6px; } .guide-hero .lead { margin-inline: 0; } .byline { font-size: .88rem; color: var(--muted); margin: 10px 0 0; }

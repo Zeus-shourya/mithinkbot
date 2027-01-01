@@ -9,18 +9,21 @@ stored in data/store.json and mirrored to data/MiThinkBot-Data.xlsx (one sheet e
 Passwords are hashed in the browser (SHA-256) and hashed again here with a
 per-user salt; they are never written to the Excel file.
 
-Pure standard library — no pip installs needed. The same JSON protocol is
-implemented for Google Sheets in backend/google-apps-script.gs.
+Pure standard library — no pip installs needed. The live site's account
+service speaks the same JSON protocol.
 """
 import argparse
+import base64
 import datetime as dt
 import hashlib
 import hmac
 import json
 import os
+import re
 import secrets
 import sys
 import threading
+import urllib.request
 import zipfile
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
@@ -74,7 +77,7 @@ def reset_email_html(name, code, site):
 def send_reset_email(to, name, code):
     cfg = mail_config()
     if not cfg:
-        print(f"  >> Password reset code for {to}: {code}   (email not set up — see backend/SETUP.md, 'Reset emails')")
+        print(f"  >> Password reset code for {to}: {code}   (email not set up — save data/mail.json first)")
         return False
     import smtplib
     from email.message import EmailMessage
@@ -255,13 +258,82 @@ def admin_key():
         return json.load(f)["adminKey"]
 
 
+# ---------------------------------------------------------------- Continue with Google
+GOOGLE_KEYS = {}  # Google's public keys by number (in memory)
+
+
+def google_client_id():
+    """The same number the website uses: GOOGLE_CLIENT_ID in assets/js/config.js."""
+    with open(os.path.join(ROOT, "assets", "js", "config.js"), encoding="utf-8") as f:
+        m = re.search(r'GOOGLE_CLIENT_ID:\s*"([^"]*)"', f.read())
+    return os.environ.get("YP_GOOGLE_CLIENT_ID") or (m.group(1) if m else "")
+
+
+def unb64(s):
+    return base64.urlsafe_b64decode(s + "=" * (-len(s) % 4))
+
+
+def google_key(kid):
+    if kid not in GOOGLE_KEYS:
+        test = os.environ.get("YP_GOOGLE_KEYS")  # a file with made-up keys, for tests only
+        if test:
+            with open(test, encoding="utf-8") as f:
+                keys = json.load(f)["keys"]
+        else:
+            with urllib.request.urlopen("https://www.googleapis.com/oauth2/v3/certs", timeout=10) as r:
+                keys = json.load(r)["keys"]
+        GOOGLE_KEYS.update({k["kid"]: k for k in keys if k.get("kty") == "RSA"})
+    return GOOGLE_KEYS.get(kid)
+
+
+def google_user(p):
+    """Who pressed "Continue with Google"? The note must be signed by Google (RS256), made for this website, fresh,
+    and carry sha256 of a secret only that browser knows. The live account service does exactly the same."""
+    no = ApiError("Google login did not work. Please press Continue with Google again.")
+    cid = google_client_id()
+    if not cid:
+        raise ApiError("Google login is not switched on yet. Please use your email.")
+    note = str(p.get("credential") or "")
+    if len(note) > 6000 or not re.fullmatch(r"[\w-]+\.[\w-]+\.[\w-]+", note, re.ASCII):
+        raise no
+    a, b, c = note.split(".")
+    try:
+        head, claims, sig = json.loads(unb64(a)), json.loads(unb64(b)), unb64(c)
+    except ValueError:
+        raise no
+    t = dt.datetime.now().timestamp()
+    if not isinstance(head, dict) or not isinstance(claims, dict):
+        raise no
+    if head.get("alg") != "RS256" or claims.get("aud") != cid or claims.get("iss") not in ("https://accounts.google.com", "accounts.google.com"):
+        raise no
+    if not p.get("nonce") or claims.get("nonce") != hashlib.sha256(str(p["nonce"]).encode()).hexdigest():
+        raise no
+    if float(claims.get("exp") or 0) < t - 60 or float(claims.get("iat") or 0) > t + 300:
+        raise ApiError("This Google login is too old. Please press Continue with Google again.")
+    key = google_key(head.get("kid"))
+    if not key:
+        raise no
+    n, e = int.from_bytes(unb64(key["n"]), "big"), int.from_bytes(unb64(key["e"]), "big")
+    size = (n.bit_length() + 7) // 8
+    tail = bytes.fromhex("003031300d060960864801650304020105000420") + hashlib.sha256(f"{a}.{b}".encode()).digest()
+    want = b"\x00\x01" + b"\xff" * (size - 2 - len(tail)) + tail
+    if size < 256 or len(sig) != size or pow(int.from_bytes(sig, "big"), e, n).to_bytes(size, "big") != want:
+        raise no
+    email = str(claims.get("email") or "").strip().lower()
+    if not claims.get("sub") or "@" not in email or claims.get("email_verified") not in (True, "true"):
+        raise ApiError("Google has not confirmed the email address of this account. Please use your email and a password.")
+    return {"sub": str(claims["sub"]), "email": clean(email, 120), "name": clean(claims.get("name"), 80) or email.split("@")[0],
+            "sure": email.endswith(("@gmail.com", "@googlemail.com")) or bool(claims.get("hd"))}
+
+
 def docs_done(db):
-    """Documents done so far: files of every successful run (same rule as the Google Sheets backend)."""
+    """Documents done so far: files of every successful run (same rule as the live site)."""
     return sum(max(1, int(r[4] or 0)) for r in db["rows"]["ToolUsage"] if r[9] == "ok")
 
 
 def handle(p):
     action = p.get("action")
+    g = google_user(p) if action == "google" else None
     with LOCK:
         db = load()
         me = session_user(db, p.get("token"))
@@ -303,7 +375,8 @@ def handle(p):
                 FAILS[email] = recent + [now_ts]
                 db["rows"]["Logins"].append([t, email, "failed login", dev, vid])
                 save(db)
-                raise ApiError("Wrong email or password.")
+                raise ApiError("This account opens with Google. Press Continue with Google, or choose Forgot password to make a password."
+                               if u and not u["hash"] else "Wrong email or password.")
             FAILS.pop(email, None)
             u["lastLogin"] = t
             u["logins"] = u.get("logins", 0) + 1
@@ -311,6 +384,27 @@ def handle(p):
             token = new_session(db, email)
             save(db)
             return {"ok": True, "token": token, "user": public(u)}
+
+        if action == "google":
+            u = next((x for x in db["users"].values() if x.get("google") == g["sub"]), None)
+            made = closed = False
+            if not u:
+                u = db["users"].get(g["email"])
+                if u:
+                    if not g["sure"]:
+                        raise ApiError("This email already has an account here. Please log in with your password, or choose Forgot password.")
+                    closed, u["hash"] = bool(u["hash"]), ""
+                    db["sessions"] = {k: s for k, s in db["sessions"].items() if s["email"] != g["email"]}
+                else:
+                    made = True
+                    u = db["users"][g["email"]] = {"id": "U" + secrets.token_hex(4).upper(), "name": g["name"], "email": g["email"], "role": "", "org": "",
+                                                   "phone": "", "created": t, "logins": 0, "consent": False, "salt": secrets.token_hex(8), "hash": ""}
+                u["google"] = g["sub"]
+            u["lastLogin"], u["logins"] = t, u.get("logins", 0) + 1
+            db["rows"]["Logins"].append([t, u["email"], "google signup" if made else "google linked" if closed else "google login", dev, vid])
+            token = new_session(db, u["email"])
+            save(db)
+            return {"ok": True, "token": token, "user": public(u), "created": made, "passwordClosed": closed}
 
         if action == "me":
             if not me:
@@ -522,5 +616,5 @@ if __name__ == "__main__":
     print(f"  Excel data file : {XLSX}")
     print(f"  Admin page      : http://localhost:{a.port}/admin/   (admin key: {key})")
     mc = mail_config()
-    print(f"  Reset emails    : {'sent from ' + mc['user'] if mc else 'NOT set up (codes print here) — see backend/SETUP.md'}")
+    print(f"  Reset emails    : {'sent from ' + mc['user'] if mc else 'NOT set up (codes print here) — needs data/mail.json'}")
     Server(("127.0.0.1", a.port), Handler).serve_forever()
